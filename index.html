@@ -9,15 +9,16 @@
 <meta name="theme-color" content="#F2E8D6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Assistant:wght@300;400;600;700;800&family=Karantina:wght@400;700&family=Suez+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bona+Nova:ital,wght@0,400;0,700;1,400&family=Miriam+Libre:wght@400;700&family=Playpen+Sans+Hebrew:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#F2E8D6; --paper-2:#E9DCC4; --paper-3:#FBF6EC; --ink:#1A1930; --ink-2:#3B3850;
-  --muted:#6E6656; --line:#CDBEA3; --thread:#D23F2A; --thread-dark:#A82E1D;
-  --teal:#0E6A64; --teal-soft:#D5E7E2; --thread-ink:#B0301C; --mustard:#E7B23A; --mustard-soft:#F6E3B3;
+  /* muslin + indigo thread: an atelier notebook, not a poster */
+  --paper:#F1EEE7; --paper-2:#E4DED2; --paper-3:#FBFAF6; --ink:#1E1C2A; --ink-2:#3A3746;
+  --muted:#625D55; --line:#CFC6B6; --thread:#3346A8; --thread-dark:#24337E;
+  --teal:#0E6A64; --teal-soft:#D5E7E2; --thread-ink:#2C3D96; --pin:#D9475B; --mustard:#E7B23A; --mustard-soft:#F6E3B3;
   --plum:#5B2A4E; --ok:#2F7D4F; --radius:18px;
-  --f-display:"Karantina","Suez One",serif; --f-head:"Suez One",serif;
-  --f-body:"Assistant",system-ui,sans-serif; --f-hand:"Amatic SC","Karantina",cursive;
+  --f-display:"Bona Nova","Frank Ruhl Libre",Georgia,serif; --f-head:"Bona Nova","Frank Ruhl Libre",Georgia,serif;
+  --f-body:"Miriam Libre","Arial Hebrew",system-ui,sans-serif; --f-hand:"Playpen Sans Hebrew","Comic Sans MS",cursive;
   --shadow:0 1px 0 rgba(26,25,48,.06),0 10px 30px -12px rgba(26,25,48,.28);
 }
 *{box-sizing:border-box}
@@ -26,9 +27,8 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body)
 /* pattern-paper texture: 1cm grid + fine dots + grain */
 body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:
-   repeating-linear-gradient(0deg,transparent 0 39px,rgba(120,96,60,.10) 39px 40px),
-   repeating-linear-gradient(90deg,transparent 0 39px,rgba(120,96,60,.10) 39px 40px),
-   radial-gradient(rgba(120,96,60,.16) 1px,transparent 1.2px) 0 0/20px 20px,
+   repeating-linear-gradient(0deg,rgba(90,80,60,.035) 0 1px,transparent 1px 3px),
+   repeating-linear-gradient(90deg,rgba(90,80,60,.035) 0 1px,transparent 1px 3px),
    var(--paper);}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
@@ -47,8 +47,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .top{position:sticky;top:0;z-index:30;background:rgba(242,232,214,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px dashed var(--line)}
 .top .wrap{display:flex;align-items:center;gap:14px;height:64px}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none}
-.logo b{font-family:var(--f-display);font-size:38px;line-height:1;letter-spacing:.5px;font-weight:700}
-.logo small{font-family:var(--f-hand);font-size:20px;color:var(--thread-ink);margin-top:8px}
+.logo b{font-family:var(--f-display);font-size:30px;line-height:1;font-weight:700}
+.logo small{font-family:var(--f-hand);font-size:14px;color:var(--muted);margin-top:6px}
 .top nav{margin-inline-start:auto;display:flex;gap:4px}
 .top nav a{text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:600;font-size:15px}
 .top nav a:hover,.top nav a[aria-current]{background:var(--ink);color:var(--paper-3)}
@@ -69,7 +69,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* ---------- tour bar ---------- */
 .tour{position:fixed;inset-inline:0;bottom:0;z-index:40;background:var(--ink);color:var(--paper-3);padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
 .tour .wrap{display:flex;align-items:center;gap:10px}
-.tour .lbl{font-family:var(--f-hand);font-size:24px;color:var(--mustard);white-space:nowrap}
+.tour .lbl{font-family:var(--f-hand);font-size:17px;color:var(--mustard);white-space:nowrap}
 .tour .chips{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;padding-block:2px}
 .tour .chips::-webkit-scrollbar{display:none}
 .tour a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);white-space:nowrap}
@@ -81,7 +81,7 @@ main{padding-bottom:110px;min-height:70vh}
 .note{position:relative;background:#FFF1A8;color:#3A3415;font-size:15px;line-height:1.45;padding:14px 16px 12px;border-radius:2px;
   box-shadow:0 12px 20px -14px rgba(0,0,0,.45);transform:rotate(-1.2deg);max-width:420px;margin:18px 0}
 .note::before{content:"";position:absolute;top:-9px;right:22px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a7a,var(--thread) 60%,#7a1f12);box-shadow:0 2px 3px rgba(0,0,0,.3)}
-.note>b:first-child{font-family:var(--f-hand);font-size:22px;display:block;line-height:1;margin-bottom:4px;color:#7A5A00}
+.note>b:first-child{font-family:var(--f-hand);font-size:17px;font-weight:600;display:block;line-height:1;margin-bottom:4px;color:#7A5A00}
 .note.alt{transform:rotate(1deg);background:#D9F0E8}
 .note.alt>b:first-child{color:var(--teal)}
 body.hide-notes .note{display:none}
@@ -98,9 +98,9 @@ body.hide-notes .note{display:none}
 /* ---------- hero ---------- */
 .hero{position:relative;padding:56px 0 26px;overflow:hidden}
 .hero .grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
-.kicker{font-family:var(--f-hand);font-size:30px;color:var(--thread-ink);line-height:1;margin:0 0 6px}
-h1.big{font-family:var(--f-display);font-weight:700;font-size:clamp(64px,10.5vw,148px);line-height:.86;margin:0;letter-spacing:-.5px}
-h1.big em{font-style:normal;color:var(--thread-ink);position:relative;white-space:nowrap}
+.kicker{font-family:var(--f-hand);font-size:22px;font-weight:400;color:var(--thread-ink);line-height:1.2;margin:0 0 10px}
+h1.big{font-family:var(--f-display);font-weight:700;font-size:clamp(46px,7vw,96px);line-height:1.02;margin:0;text-wrap:balance}
+h1.big em{font-style:italic;font-weight:400;color:var(--thread-ink);position:relative;white-space:nowrap}
 h1.big em::after{content:"";position:absolute;inset-inline:0;bottom:.06em;height:.09em;
   background:repeating-linear-gradient(90deg,var(--thread) 0 14px,transparent 14px 22px);animation:stitch 1.6s .5s both}
 @keyframes stitch{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
@@ -118,12 +118,13 @@ h1.big em::after{content:"";position:absolute;inset-inline:0;bottom:.06em;height
   .search .btn{margin-top:6px}
 }
 .pattern-mark{position:absolute;pointer-events:none;opacity:.55}
+@media (max-width:860px){.pattern-mark{display:none}}
 .reveal{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes rise{to{opacity:1;transform:none}}
 
 /* ---------- thread map ---------- */
 .map{position:relative;background:var(--paper-3);border:2px solid var(--ink);border-radius:28px;padding:14px 8px 8px;box-shadow:var(--shadow)}
-.map .maph{font-family:var(--f-hand);font-size:28px;margin:0 12px;line-height:1}
+.map .maph{font-family:var(--f-hand);font-size:19px;font-weight:600;margin:0 12px;line-height:1}
 .map svg{width:100%;height:auto;max-height:520px}
 .map .knot{cursor:pointer}
 .map .knot circle{transition:r .2s}
@@ -134,7 +135,7 @@ h1.big em::after{content:"";position:absolute;inset-inline:0;bottom:.06em;height
 
 /* ---------- sections ---------- */
 section{padding-block:28px}
-.h2{font-family:var(--f-head);font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:0 0 6px;font-weight:400}
+.h2{font-family:var(--f-head);font-size:clamp(28px,3.8vw,42px);line-height:1.1;margin:0 0 6px;font-weight:700}
 .sub{color:var(--muted);margin:0 0 24px;font-size:18px}
 .row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
@@ -147,7 +148,7 @@ section{padding-block:28px}
 .cat:hover{transform:translateY(-6px) rotate(-1deg)}
 .cat .tex{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(1.05)}
 .cat .tex::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,18,36,.88),rgba(20,18,36,.05) 60%)}
-.cat svg{position:absolute;top:16px;right:16px;width:46px;height:46px;stroke:#fff;fill:none;stroke-width:1.8;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+.cat svg{position:absolute;top:16px;right:16px;width:46px;height:46px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:url(#rough) drop-shadow(0 2px 4px rgba(0,0,0,.4))}
 .cat b{position:relative;color:#fff;font-family:var(--f-head);font-size:22px;line-height:1.1}
 .cat small{position:relative;color:#F6E3B3;font-weight:600}
 
@@ -156,7 +157,7 @@ section{padding-block:28px}
 @media (max-width:860px){.steps{grid-template-columns:1fr}}
 .step{position:relative;background:var(--paper-3);border-radius:var(--radius);padding:26px 22px 22px;border:2px dashed var(--ink)}
 .step::before{counter-increment:s;content:counter(s);position:absolute;top:-22px;right:18px;width:46px;height:46px;border-radius:50%;
-  background:var(--thread);color:#fff;font:400 30px/46px var(--f-display);text-align:center;box-shadow:0 0 0 4px var(--paper)}
+  background:var(--thread);color:#fff;font:700 24px/46px var(--f-display);text-align:center;box-shadow:0 0 0 4px var(--paper)}
 .step h3{font-family:var(--f-head);font-weight:400;font-size:22px;margin:6px 0}
 .step p{margin:0;color:var(--ink-2)}
 .code-chip{display:inline-block;font:800 14px ui-monospace,Menlo,monospace;background:var(--ink);color:var(--mustard);padding:2px 8px;border-radius:6px;direction:ltr}
@@ -171,11 +172,11 @@ section{padding-block:28px}
 .tag::before{content:"";position:absolute;top:14px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px var(--line)}
 .tag .who{display:flex;gap:12px;align-items:center;margin-top:6px}
 .avatar{flex:none;width:58px;height:58px;border-radius:50%;background-size:cover;background-position:center;border:3px solid var(--paper-3);box-shadow:0 0 0 2px var(--ink);
-  display:grid;place-items:center;font:400 26px var(--f-display);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+  display:grid;place-items:center;font:600 24px var(--f-hand);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .tag h3{font-family:var(--f-head);font-weight:400;font-size:21px;line-height:1.15;margin:0}
 .tag .place{font-size:14px;color:var(--muted);font-weight:600}
 .score{display:flex;align-items:center;gap:8px;margin:12px 0 8px}
-.score .num{font:700 34px/1 var(--f-display);color:var(--ink)}
+.score .num{font:700 32px/1 var(--f-display);color:var(--ink)}
 .needles{display:inline-flex;gap:2px}
 .needles i{width:16px;height:4px;border-radius:4px;background:var(--line);position:relative;display:block}
 .needles i.on{background:var(--thread)}
@@ -217,7 +218,7 @@ section{padding-block:28px}
 .gallery figure:first-child{grid-row:1/3}
 .gallery figcaption{position:absolute;inset-inline:8px;bottom:8px;background:rgba(251,246,236,.92);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:700}
 @media (max-width:600px){.gallery{height:320px}}
-.pro-name{font-family:var(--f-display);font-weight:700;font-size:clamp(52px,7vw,92px);line-height:.9;margin:8px 0}
+.pro-name{font-family:var(--f-display);font-weight:700;font-size:clamp(38px,5.4vw,68px);line-height:1.05;margin:8px 0;text-wrap:balance}
 .crit{display:grid;gap:10px;margin:18px 0}
 .crit div{display:grid;grid-template-columns:130px 1fr 34px;gap:10px;align-items:center;font-weight:700;font-size:15px}
 .bar{height:12px;border-radius:12px;background:var(--paper-2);overflow:hidden;position:relative}
@@ -294,21 +295,21 @@ textarea.input{min-height:110px;resize:vertical}
 .rate button.on{background:var(--thread);border-color:var(--thread-ink);color:#fff}
 @media (max-width:520px){.rate{grid-template-columns:1fr}}
 .success{text-align:center;padding:30px 10px}
-.success .big-ok{font:700 96px/1 var(--f-display);color:var(--ok)}
+.success .big-ok{font:600 72px/1 var(--f-hand);color:var(--ok)}
 
 /* ---------- inspiration ---------- */
 .insp-hero{position:relative;border-radius:32px;overflow:hidden;background:var(--plum);color:#fff;padding:56px 32px;margin-top:26px}
 .insp-hero::before{content:"";position:absolute;inset:0;opacity:.35;background:
   radial-gradient(circle at 20% 30%,#E7B23A 0 2px,transparent 3px) 0 0/34px 34px,
   radial-gradient(circle at 70% 60%,#fff 0 1.5px,transparent 2.5px) 0 0/26px 26px}
-.insp-hero h1,.insp-hero h2{position:relative;font-family:var(--f-display);font-size:clamp(70px,11vw,150px);line-height:.85;margin:0}
+.insp-hero h1,.insp-hero h2{position:relative;font-family:var(--f-display);font-size:clamp(46px,7vw,96px);line-height:1;margin:0;font-weight:700}
 .insp-hero p{position:relative;font-size:20px;max-width:560px}
 .kits{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 @media (max-width:980px){.kits{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:600px){.kits{grid-template-columns:1fr}}
 .kit{background:var(--paper-3);border-radius:24px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
 .kit .piece{background:#F7EFDF;padding:16px;border-bottom:1px dashed var(--line);position:relative}
-.kit .piece svg{width:100%;height:170px}
+.kit .piece svg{width:100%;height:170px;filter:url(#rough)}
 .kit .piece .pn{position:absolute;top:10px;right:14px;font:700 11px ui-monospace,Menlo,monospace;color:var(--muted)}
 .kit .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
 .kit h3{margin:0;font-family:var(--f-head);font-weight:400;font-size:24px}
@@ -336,6 +337,22 @@ textarea.input{min-height:110px;resize:vertical}
 .store-table tr td:last-child{border-radius:12px 0 0 12px}
 .yes{color:var(--ok);font-weight:800}.no{color:var(--thread-ink);font-weight:800}
 
+/* human touches */
+.handnote{position:relative;background:#FFFDF7;border-radius:4px;padding:22px 24px 18px;box-shadow:0 14px 30px -18px rgba(30,28,42,.45);transform:rotate(-.8deg);max-width:560px;
+  background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(51,70,168,.12) 31px 32px);background-position:0 14px}
+.handnote::before{content:"";position:absolute;top:-8px;right:40px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f4a3ae,var(--pin) 60%,#7d1d2a);box-shadow:0 2px 3px rgba(0,0,0,.3)}
+.handnote p{font-family:var(--f-hand);font-weight:300;font-size:19px;line-height:32px;margin:0;color:#2b2f55}
+.handnote .sig{font-family:var(--f-hand);font-weight:600;font-size:20px;color:var(--thread-ink);margin-top:6px;display:block}
+.handnote small{display:block;font-family:var(--f-body);color:var(--muted);font-size:12px;margin-top:4px}
+.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media (max-width:900px){.voices{grid-template-columns:1fr}}
+.voices .handnote:nth-child(2){transform:rotate(.9deg)}.voices .handnote:nth-child(3){transform:rotate(-.4deg)}
+.story{display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-items:center;background:var(--paper-3);border-radius:28px;padding:32px;border:1px solid var(--line)}
+@media (max-width:860px){.story{grid-template-columns:1fr;padding:22px}}
+.story .scene{aspect-ratio:4/3;border-radius:18px;background-size:cover;background-position:center;position:relative}
+.story .scene::after{content:"החנות באשקלון";position:absolute;bottom:12px;right:12px;font-family:var(--f-hand);background:#FFFDF7;padding:4px 12px;border-radius:999px;font-size:15px}
+.hoop{border:5px solid #C89A62!important;box-shadow:0 0 0 2px #8E6537,inset 0 0 0 2px rgba(255,255,255,.5)!important}
+.sketch{filter:url(#rough)}
 /* accessibility */
 .skip{position:absolute;top:-60px;right:12px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:0 0 12px 12px;font-weight:800;text-decoration:none}
 .skip:focus{top:0}
@@ -350,7 +367,7 @@ html.a-big{font-size:120%}
 html.a-big body{font-size:20px}
 html.a-contrast body{background:#fff;color:#000}
 html.a-contrast body::before,html.a-contrast body::after{display:none}
-html.a-contrast{--paper:#fff;--paper-2:#eee;--paper-3:#fff;--ink:#000;--ink-2:#000;--muted:#222;--line:#000;--thread:#9E1B0B;--thread-ink:#9E1B0B;--teal:#00453F;--teal-soft:#fff;--mustard-soft:#fff}
+html.a-contrast{--pin:#9E1B0B;--paper:#fff;--paper-2:#eee;--paper-3:#fff;--ink:#000;--ink-2:#000;--muted:#222;--line:#000;--thread:#9E1B0B;--thread-ink:#9E1B0B;--teal:#00453F;--teal-soft:#fff;--mustard-soft:#fff}
 html.a-contrast .cat .tex::after{background:rgba(0,0,0,.78)}
 html.a-contrast .pill{border:1px solid #000}
 html.a-links a{text-decoration:underline!important;text-underline-offset:3px;text-decoration-thickness:2px!important}
@@ -358,7 +375,7 @@ html.a-links a:not(.btn){background:#FFF1A8!important;color:#000!important}
 html.a-still *,html.a-still *::before,html.a-still *::after{animation:none!important;transition:none!important}
 html.a-still .reveal{opacity:1;transform:none}
 html.a-still #thread{display:none}
-html.a-readable{--f-display:"Assistant",sans-serif;--f-head:"Assistant",sans-serif;--f-hand:"Assistant",sans-serif}
+html.a-readable{--f-display:"Miriam Libre",sans-serif;--f-head:"Miriam Libre",sans-serif;--f-hand:"Miriam Libre",sans-serif}
 html.a-readable h1.big,html.a-readable .pro-name,html.a-readable .insp-hero h1{font-weight:800;letter-spacing:0;line-height:1.1}
 /* club opt-in */
 .club{display:flex;gap:12px;align-items:flex-start;border:2px dashed var(--mustard);background:linear-gradient(135deg,#FFF6DA,#FBF6EC);border-radius:16px;padding:14px;font-size:15px;cursor:pointer}
@@ -373,7 +390,7 @@ html.a-readable h1.big,html.a-readable .pro-name,html.a-readable .insp-hero h1{f
 .rung{position:relative;padding:18px 16px 16px;background:var(--paper-3);border-top:8px solid var(--c);min-height:190px}
 .rung:first-child{border-radius:0 16px 16px 0}.rung:last-child{border-radius:16px 0 0 16px}
 @media (max-width:800px){.rung{border-radius:16px!important}}
-.rung::before{counter-increment:l;content:counter(l);font:400 44px/1 var(--f-display);color:var(--c)}
+.rung::before{counter-increment:l;content:counter(l);font:700 36px/1 var(--f-display);color:var(--c)}
 .rung h3{margin:4px 0 6px;font-family:var(--f-head);font-weight:400;font-size:20px}
 .rung p{margin:0;font-size:14px;color:var(--ink-2)}
 .rung .you{margin-top:8px;font-size:13px;font-weight:700;color:var(--teal)}
@@ -396,16 +413,17 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 <body>
 <a class="skip" href="#app" onclick="event.preventDefault();document.getElementById('app').focus()">דלגו לתוכן</a>
 <div class="sr" aria-live="polite" id="announcer"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></svg>
 <svg id="thread" viewBox="0 0 34 1000" preserveAspectRatio="none" aria-hidden="true">
   <defs><mask id="tm"><path id="threadMask" d="" stroke="#fff" stroke-width="6" fill="none"/></mask></defs>
-  <path id="threadPath" d="" stroke="#D23F2A" stroke-width="2.6" fill="none" stroke-dasharray="9 7" stroke-linecap="round" mask="url(#tm)"/>
+  <path id="threadPath" d="" stroke="#3346A8" stroke-width="2.6" fill="none" stroke-dasharray="9 7" stroke-linecap="round" mask="url(#tm)"/>
   <g id="needle"><path d="M0,-30 L2.2,4 Q0,9 -2.2,4 Z" fill="#8a8a96"/><ellipse cx="0" cy="-22" rx=".9" ry="3.4" fill="#F2E8D6"/></g>
 </svg>
 
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#/" aria-label="חוט מקשר, לדף הבית">
-      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32 L30 6" stroke="#1A1930" stroke-width="3" stroke-linecap="round"/><ellipse cx="27.5" cy="9" rx="1.4" ry="3.2" transform="rotate(40 27.5 9)" fill="#F2E8D6" stroke="#1A1930" stroke-width="1.4"/><path d="M27 9 C 40 18, 6 22, 14 34 S 34 30, 36 38" stroke="#D23F2A" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32 L30 6" stroke="#1A1930" stroke-width="3" stroke-linecap="round"/><ellipse cx="27.5" cy="9" rx="1.4" ry="3.2" transform="rotate(40 27.5 9)" fill="#F2E8D6" stroke="#1A1930" stroke-width="1.4"/><path d="M27 9 C 40 18, 6 22, 14 34 S 34 30, 36 38" stroke="#3346A8" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
       <b>חוט מקשר</b><small>שם עבודה</small>
     </a>
     <nav aria-label="ראשי">
@@ -542,7 +560,7 @@ function tagCard(t){
   const sc=t.score?`<span class="num">${t.score.toFixed(1)}</span>${needles(t.score)}<small>${t.rc} ביקורות מאומתות</small>`:`<span class="pill new">חדשה באתר</span><small>עוד אין ביקורות</small>`;
   return `<div class="tag-wrap reveal"><a class="tag" href="#/t/${t.id}">
    <span class="demo-flag">דוגמה</span>
-   <div class="who"><span class="avatar" aria-hidden="true" style="${fabBg(t.fab[0],1)}">${esc(t.n[0])}</span>
+   <div class="who"><span class="avatar hoop" aria-hidden="true" style="${fabBg(t.fab[0],1)}">${esc(t.n[0])}</span>
      <div><h3>${esc(t.n)}</h3><div class="place">${cityN(t.city)} · ${esc(t.area)}</div></div></div>
    <div class="score">${sc}</div>
    <div class="pills"><span class="pill warm">${PLACE[t.place]}</span>${t.cats.slice(0,2).map(c=>`<span class="pill">${catN(c)}</span>`).join("")}</div>
@@ -558,13 +576,13 @@ function threadMap(active){
   const counts={};T.forEach(t=>counts[t.city]=(counts[t.city]||0)+1);
   const knots=pts.map(c=>{const n=counts[c.s]||0,on=c.s===active,lx=c.x>60?-8:8,anchor=c.x>60?"end":"start";
     return `<g class="knot${n?"":" dim"}${on?" on":""}" ${n?`role="link" tabindex="0" data-city="${c.s}" aria-label="${c.n}: ${n} תופרות"`:""}>
-      <circle class="k" cx="${c.x}" cy="${c.y}" r="${n?5.5:2.6}" fill="${n?(on?"#0E6A64":"#D23F2A"):"#B9AC93"}" stroke="#FBF6EC" stroke-width="1.5"/>
+      <circle class="k" cx="${c.x}" cy="${c.y}" r="${n?5.5:2.6}" fill="${n?(on?"#0E6A64":"#3346A8"):"#B9AC93"}" stroke="#FBF6EC" stroke-width="1.5"/>
       ${n?`<text class="count" x="${c.x}" y="${c.y+2.8}" text-anchor="middle">${n}</text>`:""}
       <text x="${c.x+lx}" y="${c.y+3.2}" text-anchor="${anchor}">${c.n}</text></g>`}).join("");
   return `<div class="map"><h2 class="maph">החוט שעובר בכל הארץ</h2>
    <svg viewBox="-30 0 150 405" role="img" aria-label="מפת ערים עם תופרות">
     <path d="${d}" fill="none" stroke="#1A1930" stroke-opacity=".18" stroke-width="6" stroke-linecap="round"/>
-    <path d="${d}" fill="none" stroke="#D23F2A" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="90" to="0" dur="6s" repeatCount="indefinite"/></path>
+    <path d="${d}" fill="none" stroke="#3346A8" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="90" to="0" dur="6s" repeatCount="indefinite"/></path>
     ${knots}</svg></div>`;
 }
 function bindMap(root){root.querySelectorAll(".knot[data-city]").forEach(k=>{
@@ -574,7 +592,7 @@ function bindMap(root){root.querySelectorAll(".knot[data-city]").forEach(k=>{
 /* pattern pieces for purim kits */
 function piece(shape){
   const st='stroke="#1A1930" stroke-width="1.6" fill="#FBF6EC"';
-  const sa='stroke="#D23F2A" stroke-width="1" fill="none" stroke-dasharray="5 4"';
+  const sa='stroke="#3346A8" stroke-width="1" fill="none" stroke-dasharray="5 4"';
   const grain='<g stroke="#1A1930" stroke-width="1"><path d="M100 50 V125"/><path d="M95 58 L100 50 L105 58 M95 117 L100 125 L105 117" fill="none"/></g>';
   const P={
    tunic:`<path d="M40 20 H160 V150 H40 Z" ${st}/><path d="M85 20 Q100 40 115 20" ${st}/><path d="M33 13 H167 V157 H33 Z" ${sa}/>`,
@@ -595,8 +613,8 @@ V.home=()=>`
   <svg class="pattern-mark" style="top:20px;left:-30px;width:300px" viewBox="0 0 300 300" aria-hidden="true"><path d="M20 40 H260 L280 260 H10 Z" fill="none" stroke="#1A1930" stroke-width="1.4" stroke-dasharray="7 5"/><text x="40" y="80" font-family="monospace" font-size="13" fill="#1A1930">גזרה 07 · חלק A</text><text x="40" y="100" font-family="monospace" font-size="11" fill="#6E6656">גזור 2 · כולל תפר 1 ס״מ</text><path d="M150 120 V230 M143 130 l7 -10 7 10 M143 220 l7 10 7 -10" stroke="#1A1930" fill="none"/></svg>
   <div class="wrap grid">
     <div>
-      <p class="kicker">מדריך תופרות ותופרים בכל הארץ</p>
-      <h1 class="big">מצאו את התופרת<br>ש<em>תבין</em> בדיוק<br>מה אתם רוצים.</h1>
+      <p class="kicker">יש תופרת טובה קרוב יותר ממה שנדמה לכם</p>
+      <h1 class="big">מצאו את התופרת<br>ש<em>באמת</em> תבין אתכם.</h1>
       <p class="lead">מחפשים לפי עיר וסוג עבודה, קוראים ביקורות של לקוחות אמיתיים, ושולחים וואטסאפ ישר לתופרת. בלי תיווך ובלי עמלה.</p>
       <form class="search" id="heroSearch">
         <label><span>מה צריך לתפור?</span><select name="cat"><option value="">כל סוגי העבודה</option>${CATS.map(c=>`<option value="${c.s}">${c.n}</option>`).join("")}</select></label>
@@ -621,6 +639,29 @@ V.home=()=>`
     <div class="step"><h3>מדרגים</h3><p>רק מי שיש לו קוד פנייה יכול לכתוב ביקורת. כך כל ביקורת באה מלקוח אמיתי.</p></div>
   </div>
   ${note("הערת אפיון","זה המנגנון של מידרג, בלי לשמור טלפון: <b>הקוד</b> מחליף את אימות הנייד. כסף לא עובר דרך האתר.",true)}
+</div></section>
+<section><div class="wrap">
+  <div class="story">
+    <div class="scene" role="img" aria-label="מדפי בדים בחנות" style="${fabBg("כותנה",2)}"></div>
+    <div>
+      <p class="kicker">למה הקמנו את זה</p>
+      <h2 class="h2">כל יום מישהו נכנס לחנות ושואל: "אתם מכירים תופרת?"</h2>
+      <div class="handnote" style="margin-top:18px">
+        <p>אנחנו מוכרים בדים כבר שנים. ראינו כמה אנשים מתאהבים בבד, ואז נתקעים כי אין להם מי שיתפור. אז החלטנו לחבר בין כולם. בלי עמלות, בלי תיווך. רק תופרות טובות ואנשים שצריכים אותן.</p>
+        <span class="sig">הצוות של תפר החיים, אשקלון</span>
+        <small>החנות שמפעילה את חוט מקשר</small>
+      </div>
+    </div>
+  </div>
+  ${note("הערת אפיון","כאן תבוא תמונה אמיתית מהחנות, ואפשר שהחתימה תהיה של אנג'לה. זה הטאץ' האנושי: <b>אנשים אמיתיים מאחורי האתר</b>.",true)}
+</div></section>
+<section><div class="wrap">
+  <p class="kicker">מה אומרים אחרי</p><h2 class="h2">כתבו לנו בכתב יד, כמעט</h2><p class="sub">ביקורות לדוגמה, כמו שייראו באתר.</p>
+  <div class="voices">
+    <div class="handnote"><p>הבת שלי רצתה להיות אליס. סיגל שאלה עליה שאלות, לא רק מידות. ביום פורים היא לא הסכימה להוריד את השמלה.</p><span class="sig">מאיה, אשדוד</span></div>
+    <div class="handnote"><p>קניתי בד יפה לפני שנה והוא חיכה בארון. מצאתי פה תופרת שתי רחובות ממני. איך לא ידעתי עליה?</p><span class="sig">דנה, באר שבע</span></div>
+    <div class="handnote"><p>החליפה לחתונה של הבן ישבה בול. דוד אמר "תבוא עוד פעם למדידה", ובאמת זה עשה את ההבדל.</p><span class="sig">אבי, תל אביב</span></div>
+  </div>
 </div></section>
 <section><div class="wrap">
   <div class="row"><div><h2 class="h2">על הלוח עכשיו</h2><p class="sub">אנשים שמחפשים תופרת. התופרות עונות עם הצעת מחיר.</p></div><a class="btn btn-ghost" href="#/board/new">פרסמו מודעה עם תמונה</a></div>
@@ -688,7 +729,7 @@ V.tailor=id=>{
       <span class="pill ink">דוגמה · לא תופרת אמיתית</span>
       <h1 class="pro-name">${esc(t.n)}</h1>
       <div class="pills" style="margin-bottom:12px"><span class="pill warm">${PLACE[t.place]}</span><span class="pill">${cityN(t.city)} · ${esc(t.area)}</span><span class="pill">${t.yrs} שנות ניסיון</span>${t.lang.map(l=>`<span class="pill">${l}</span>`).join("")}</div>
-      <p style="font-size:19px">${esc(t.bio)}</p>
+      <div class="handnote" style="margin:14px 0 6px"><p>${esc(t.bio)}</p><span class="sig">${esc(t.n.split(" · ")[0])}</span><small>במילים שלה או שלו, כמו שכתבו לנו</small></div>
       ${t.score?`<div class="score"><span class="num" style="font-size:56px">${t.score.toFixed(1)}</span><div>${needles(t.score)}<br><small>${t.rc} ביקורות מאומתות · ממוצע 50 האחרונות</small></div></div>
       <div class="crit">${CRIT.map((c,i)=>`<div>${c}<span class="bar"><i style="width:${t.crit[i]/5*100}%;animation-delay:${i*.1}s"></i></span><span>${t.crit[i].toFixed(1)}</span></div>`).join("")}</div>`
       :`<p><span class="pill new">חדשה באתר</span> עוד אין ביקורות. הלקוחות הראשונים יקבעו את הציון.</p>`}
@@ -852,7 +893,7 @@ V.terms=()=>`<div class="wrap" style="max-width:1000px">
   <div class="ladder">
    <div class="rung" style="--c:#E7B23A"><h3>תשומת לב</h3><p>ציון מתחת ל־3.8 אחרי 8 ביקורות, או 2 תלונות מאומתות ב־90 יום.</p><div class="you">↩ הודעה פרטית. אפשר להגיב ולתקן.</div></div>
    <div class="rung" style="--c:#E08A2E"><h3>תקופת שיפור</h3><p>בלי שיפור אחרי 60 יום, הפרופיל יורד לתחתית הרשימה.</p><div class="you">↩ אפשר לבקש שיחה ולהראות תיקונים.</div></div>
-   <div class="rung" style="--c:#D23F2A"><h3>השעיה</h3><p>ציון מתחת ל־3.3, או 4 תלונות מאומתות ב־90 יום. הפרופיל מוסתר.</p><div class="you">↩ ערעור תוך 14 יום.</div></div>
+   <div class="rung" style="--c:#3346A8"><h3>השעיה</h3><p>ציון מתחת ל־3.3, או 4 תלונות מאומתות ב־90 יום. הפרופיל מוסתר.</p><div class="you">↩ ערעור תוך 14 יום.</div></div>
    <div class="rung" style="--c:#1A1930"><h3>הוצאה</h3><p>בלי שיפור, או שהערעור נדחה. הפרופיל נמחק.</p><div class="you">↩ בקשה חוזרת אחרי 6 חודשים.</div></div>
   </div>
   <h2 class="h2" style="margin-top:30px">הוצאה מיידית</h2>
