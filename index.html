@@ -336,6 +336,33 @@ textarea.input{min-height:110px;resize:vertical}
 .store-table tr td:last-child{border-radius:12px 0 0 12px}
 .yes{color:var(--ok);font-weight:800}.no{color:var(--thread);font-weight:800}
 
+/* club opt-in */
+.club{display:flex;gap:12px;align-items:flex-start;border:2px dashed var(--mustard);background:linear-gradient(135deg,#FFF6DA,#FBF6EC);border-radius:16px;padding:14px;font-size:15px;cursor:pointer}
+.club input{width:22px;height:22px;accent-color:var(--thread);margin-top:2px;flex:none}
+.club b{font-family:var(--f-head);font-weight:400;font-size:18px;display:block;line-height:1.2}
+.club small{color:var(--muted);display:block;margin-top:2px}
+.club .ad{display:inline-block;font-size:11px;font-weight:800;border:1px solid var(--muted);border-radius:4px;padding:0 5px;margin-inline-start:6px;color:var(--muted);vertical-align:middle}
+.req{color:var(--thread)}
+/* quality ladder */
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:l;margin:20px 0}
+@media (max-width:800px){.ladder{grid-template-columns:1fr 1fr;gap:12px}}
+.rung{position:relative;padding:18px 16px 16px;background:var(--paper-3);border-top:8px solid var(--c);min-height:190px}
+.rung:first-child{border-radius:0 16px 16px 0}.rung:last-child{border-radius:16px 0 0 16px}
+@media (max-width:800px){.rung{border-radius:16px!important}}
+.rung::before{counter-increment:l;content:counter(l);font:400 44px/1 var(--f-display);color:var(--c)}
+.rung h4{margin:4px 0 6px;font-family:var(--f-head);font-weight:400;font-size:20px}
+.rung p{margin:0;font-size:14px;color:var(--ink-2)}
+.rung .you{margin-top:8px;font-size:13px;font-weight:700;color:var(--teal)}
+.redlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;padding:0;list-style:none}
+.redlist li{background:var(--paper-3);border-radius:12px;padding:12px 14px;border-inline-start:5px solid var(--thread);font-weight:600;font-size:15px}
+.clause{background:var(--ink);color:var(--paper-3);border-radius:20px;padding:22px;font-size:17px;position:relative}
+.clause::before{content:"״";position:absolute;top:-18px;right:18px;font:400 90px/1 var(--f-display);color:var(--mustard)}
+.law{display:grid;gap:8px}
+.law div{display:grid;grid-template-columns:200px 1fr 90px;gap:12px;background:var(--paper-3);border-radius:12px;padding:12px 14px;font-size:15px;align-items:center}
+.law b{font-size:14px}
+.risk{font-weight:800;font-size:13px;text-align:center;border-radius:999px;padding:3px 8px}
+.risk.lo{background:#E1F1E6;color:var(--ok)}.risk.md{background:var(--mustard-soft);color:#7A5400}.risk.hi{background:#F8D9D3;color:var(--thread-dark)}
+@media (max-width:700px){.law div{grid-template-columns:1fr auto}.law div span:nth-child(2){grid-column:1/-1;grid-row:2}}
 footer{padding:40px 0 130px;border-top:1px dashed var(--line);margin-top:40px;color:var(--muted);font-size:15px}
 footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 
@@ -371,7 +398,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
   <div class="wrap">
     <div><b style="font-family:var(--f-display);font-size:28px;color:var(--ink)">חוט מקשר</b><br>מדריך תופרות ותופרים. <span class="sponsor"><i></i> בחסות תפר החיים</span></div>
     <div>זה דף הדגמה. כל השמות, הביקורות והמחירים הם <b>דוגמה בלבד</b>.<br>תמונות הבדים והקישורים: <a href="https://teferahaim.co.il/?utm_source=chut-mekasher&utm_medium=referral&utm_campaign=demo" target="_blank" rel="noopener">teferahaim.co.il</a></div>
-    <div><a href="#/about">אודות ושקיפות</a></div>
+    <div><a href="#/about">אודות ושקיפות</a><br><a href="#/terms">תקנון ומדיניות איכות</a></div>
   </div>
 </footer>
 
@@ -632,6 +659,7 @@ V.tailor=id=>{
         <button class="btn btn-wa" data-wa="${t.id}">שלחו וואטסאפ ל${esc(t.n.split(" · ")[0])}</button>
         <a class="btn btn-ghost" href="#/board/new">בקשו הצעה עם תמונה</a>
       </div>
+      <p style="margin:10px 0 0;font-size:14px"><a href="#/terms" style="color:var(--muted)">⚑ דווחו על בעיה עם בעל המקצוע</a></p>
       ${note("הערת אפיון","הכפתור <b>לא מגלה לנו את הטלפון שלכם</b>. האתר שומר רק קוד פנייה, שם התופרת ותאריך.",true)}
     </div>
    </div>
@@ -689,11 +717,14 @@ V.newpost=()=>`<div class="wrap" style="max-width:760px">
     <label class="field"><span>תקציב (לא חובה)</span><input class="input" placeholder="₪"></label>
     <label class="field"><span>יש כבר בד?</span><select class="input"><option>עוד לא, אשמח להמלצה</option><option>כן, יש לי</option></select></label>
    </div>
+   <label class="field"><span>מייל לעדכון כשתופרת עונה <span class="req">*</span></span><input class="input" type="email" required placeholder="name@example.com" style="direction:ltr;text-align:right"><small>רק לעדכונים על המודעה. נמחק עם המודעה אחרי 30 יום.</small></label>
    <label class="check"><input type="checkbox" required> הבנתי שהמודעה, התמונה וההצעות יימחקו אוטומטית אחרי 30 יום.</label>
+   <label class="club"><input type="checkbox"><span><b>וגם: 10% הנחה על הבד לעבודה הזו</b>הצטרפו למועדון של תפר החיים וקבלו הטבות ועדכונים במייל.<span class="ad">פרסומת</span><small>לא חובה. אפשר להסיר בכל רגע, בלחיצה אחת.</small></span></label>
    <button class="btn btn-red">פרסמו מודעה</button>
    <small style="color:var(--muted)">לא צריך טלפון ולא צריך סיסמה. תקבלו קישור פרטי לניהול המודעה.</small>
   </form>
-  ${note("הערת אפיון","הגנה מבוטים (Turnstile), הקטנת תמונה ומחיקת נתוני מיקום מהתמונה לפני שמירה.")}
+  ${note("הערת אפיון","<b>שני מיילים, שתי מטרות.</b> מייל השירות (\"תופרת ענתה\") נמחק אחרי 30 יום. רק מי שסימן את התיבה הצהובה עובר למועדון של תפר החיים. מי שענה \"עוד אין לי בד\" הוא הליד הכי חם.")}
+  ${note("הערת אפיון","הגנה מבוטים (Turnstile), הקטנת תמונה ומחיקת נתוני מיקום מהתמונה לפני שמירה.",true)}
  </div>`;
 
 V.inspiration=()=>`<div class="wrap">
@@ -742,12 +773,17 @@ V.join=()=>`<div class="wrap">
      <div class="field"><span>תחומים</span><div class="chips" id="jCats">${CATS.map((c,i)=>`<button type="button" class="chip" data-v="${c.s}" aria-pressed="${i<2}">${c.n}</button>`).join("")}</div></div>
      <label class="field"><span>וואטסאפ לפניות</span><input class="input" placeholder="05X-XXXXXXX" style="direction:ltr;text-align:right"></label>
      <label class="field"><span>3–6 תמונות של עבודות</span><input class="input" type="file" accept="image/*" multiple></label>
-     <label class="check"><input type="checkbox" required> אני מסכים/ה לתקנון ולפרסום הפרטים בפרופיל.</label>
-     <label class="check"><input type="checkbox" required> ידוע לי שהאתר לא צד לעסקה ולא ממליץ. הלקוחות מדרגים.</label>
+     <label class="field"><span>מייל לקבלת פניות והצעות עבודה <span class="req">*</span></span><input class="input" type="email" required placeholder="studio@example.com" style="direction:ltr;text-align:right"><small>לכאן נשלח מודעות מהלוח שמתאימות לך. גם קישור הכניסה לעריכת הפרופיל.</small></label>
+     <label class="check"><input type="checkbox" required> <span>אני מסכים/ה ל<a href="#/terms">תקנון</a> ולמדיניות הפרטיות. <span class="req">*</span></span></label>
+     <label class="check"><input type="checkbox" required> <span>אני מסכים/ה לפרסום הפרטים בפרופיל הציבורי. <span class="req">*</span></span></label>
+     <label class="check"><input type="checkbox" required> <span>אני מסכים/ה לקבל במייל פניות והצעות עבודה מלקוחות. <span class="req">*</span></span></label>
+     <label class="check"><input type="checkbox" required> <span>ידוע לי שהאתר לא צד לעסקה ולא ממליץ. הלקוחות מדרגים, ויש <a href="#/terms">מדיניות איכות</a>. <span class="req">*</span></span></label>
+     <label class="club"><input type="checkbox"><span><b>המועדון המקצועי של תפר החיים: 10% קבוע על בדים</b>וגם קרדיט על לקוחות שקונים עם הקופון שלך, ועדכונים על בדים חדשים במייל.<span class="ad">פרסומת</span><small>לא חובה. ההופעה במדריך חינם גם בלי זה. אפשר להסיר בכל רגע.</small></span></label>
      <button class="btn btn-red">שלחו לאישור</button>
     </form></div>
    <div style="position:sticky;top:90px"><p class="kicker" style="font-size:26px">כך הפרופיל שלכם ייראה:</p><div id="jPreview"></div>
-    ${note("הערת אפיון","אחרי השליחה: טיוטת פרופיל נוצרת אוטומטית, ואנחנו לוחצים <b>\"אשר\"</b>. העריכה אחר כך עם קישור במייל, בלי סיסמה.",true)}</div>
+    ${note("הערת אפיון","אחרי השליחה: טיוטת פרופיל נוצרת אוטומטית, ואנחנו לוחצים <b>\"אשר\"</b>. העריכה אחר כך עם קישור במייל, בלי סיסמה.",true)}
+    ${note("למה הדיוור לא חובה?","חוק הספאם דורש הסכמה <b>מפורשת</b>, ולפי מקורות משניים היא לא יכולה להיות תנאי להרשמה. גם הסכמה שהיא חובה ניתנת לביטול בכל רגע. הפיצוי: עד ₪1,000 להודעה. לכן <b>לא מחייבים, אלא נותנים סיבה</b>: 10% קבוע וקרדיט. לבדוק עם עורך דין.")}</div>
   </div></div>`;
 
 V.about=()=>`<div class="wrap" style="max-width:900px">
@@ -759,16 +795,48 @@ V.about=()=>`<div class="wrap" style="max-width:900px">
   <table class="store-table"><thead><tr><th>מידע</th><th>נשמר?</th><th>כמה זמן</th></tr></thead><tbody>
    <tr><td>הטלפון שלכם כשאתם שולחים וואטסאפ</td><td class="no">לא</td><td>השיחה ישירה ביניכם לתופרת</td></tr>
    <tr><td>קוד פנייה (תופרת + תאריך)</td><td class="yes">כן</td><td>90 יום</td></tr>
-   <tr><td>נייד לתזכורת ביקורת</td><td class="yes">רק אם בחרתם</td><td>נמחק אחרי שליחת התזכורת</td></tr>
+   <tr><td>מייל לתזכורת ביקורת</td><td class="yes">רק אם בחרתם</td><td>נמחק אחרי שליחת התזכורת</td></tr>
    <tr><td>מודעה ותמונה בלוח</td><td class="yes">כן</td><td>30 יום</td></tr>
+   <tr><td>מייל לעדכון "תופרת ענתה"</td><td class="yes">כן, רק לעדכונים</td><td>30 יום, עם המודעה</td></tr>
+   <tr><td>מייל למועדון של תפר החיים</td><td class="yes">רק אם סימנתם את התיבה</td><td>עד שתבקשו להסיר</td></tr>
    <tr><td>פרופיל תופרת</td><td class="yes">כן, בהסכמה</td><td>עד בקשת מחיקה</td></tr>
    <tr><td>פרטי אשראי ותשלומים</td><td class="no">לא קיימים באתר</td><td>—</td></tr>
   </tbody></table>
   ${note("הערת אפיון","שורת \"בחסות\" ועמוד השקיפות מגינים מפני טענה של <b>פרסומת סמויה</b>. לבדוק עם עורך דין לפני ההשקה.")}
  </div>`;
 
+V.terms=()=>`<div class="wrap" style="max-width:1000px">
+  <p class="kicker" style="margin-top:30px">תקנון ומדיניות איכות · טיוטה</p><h1 class="pro-name">כללים גלויים.<br>לכולם.</h1>
+  <p style="font-size:19px">הלקוחות מדרגים, והמערכת פועלת לפי כללים שכולם רואים. אנחנו <b>לא מוחקים ביקורת רק כי היא שלילית</b>. אנחנו כן מוציאים מהמדריך מי שפוגע בלקוחות או במדריך.</p>
+  ${note("הערת אפיון","טיוטה לעורך דין, לא ייעוץ משפטי. הנוסח המלא בקובץ <code>tofrot/terms-draft.md</code>.")}
+  <h2 class="h2" style="margin-top:20px">כשיש בעיית איכות: ארבעה שלבים</h2>
+  <p class="sub">כל שלב כולל הודעה פרטית וזכות תגובה. המספרים לדוגמה, וכדאי לכייל אותם בפיילוט.</p>
+  <div class="ladder">
+   <div class="rung" style="--c:#E7B23A"><h4>תשומת לב</h4><p>ציון מתחת ל־3.8 אחרי 8 ביקורות, או 2 תלונות מאומתות ב־90 יום.</p><div class="you">↩ הודעה פרטית. אפשר להגיב ולתקן.</div></div>
+   <div class="rung" style="--c:#E08A2E"><h4>תקופת שיפור</h4><p>בלי שיפור אחרי 60 יום, הפרופיל יורד לתחתית הרשימה.</p><div class="you">↩ אפשר לבקש שיחה ולהראות תיקונים.</div></div>
+   <div class="rung" style="--c:#D23F2A"><h4>השעיה</h4><p>ציון מתחת ל־3.3, או 4 תלונות מאומתות ב־90 יום. הפרופיל מוסתר.</p><div class="you">↩ ערעור תוך 14 יום.</div></div>
+   <div class="rung" style="--c:#1A1930"><h4>הוצאה</h4><p>בלי שיפור, או שהערעור נדחה. הפרופיל נמחק.</p><div class="you">↩ בקשה חוזרת אחרי 6 חודשים.</div></div>
+  </div>
+  <h2 class="h2" style="margin-top:30px">הוצאה מיידית</h2>
+  <p class="sub">עם הודעה בכתב, סיבה וזכות ערעור תוך 14 יום.</p>
+  <ul class="redlist"><li>ביקורות מזויפות או לחץ על לקוח למחוק ביקורת</li><li>הונאה: כסף בלי עבודה, בגדים שנעלמו</li><li>הטרדה, איומים או אפליה</li><li>מידע כוזב בפרופיל או תמונות של אחרים</li><li>פרסום כוזב או מבזה על האתר או על נותן החסות</li><li>פעילות לא חוקית</li></ul>
+  <h2 class="h2" style="margin-top:30px">הסעיף על פגיעה במוניטין</h2>
+  <div class="clause">המפעיל רשאי להפסיק את ההשתתפות של בעל מקצוע שפרסם, בכל ערוץ, טענות עובדתיות כוזבות או תוכן מבזה על האתר, על המפעיל או על נותן החסות, או שפעל באופן שפוגע במוניטין שלהם. לפני ההפסקה נשלח הודעה בכתב, ובעל המקצוע רשאי להגיב תוך 7 ימים.</div>
+  ${note("למה לא \"כל ביקורת על תפר החיים\"?","סעיף רחב מדי נראה כמו השתקה, פוגע באמינות של מדריך \"ניטרלי\", ועלול להיחשב <b>תנאי מקפח</b> בחוזה אחיד. הסעיף חל רק על תופרות. <b>ביקורות של לקוחות לא נמחקות</b> בגלל שהן מזכירות את תפר החיים.",true)}
+  <h2 class="h2" style="margin-top:30px">בדיקה מול החוק הישראלי</h2>
+  <div class="law">
+   <div><b>חוק הגנת הצרכן, סעיף 2</b><span>אין הטעיה: שורת "בחסות תפר החיים" ועמוד שקיפות.</span><span class="risk lo">נמוך</span></div>
+   <div><b>הנחיות הרשות על ביקורות</b><span>ביקורת רק עם קוד פנייה, הכול מוצג עם תאריך, כפתור דיווח.</span><span class="risk lo">נמוך</span></div>
+   <div><b>חוק החוזים האחידים</b><span>עילות הסרה מוגדרות, התראה, ערעור, 30 יום לפני שינוי תקנון. לא "שיקול דעת בלעדי".</span><span class="risk md">בינוני</span></div>
+   <div><b>חוק התקשורת, סעיף 30א</b><span>דיוור רק בתיבה נפרדת שלא מסומנת מראש. "פרסומת" בנושא. הסרה בלחיצה.</span><span class="risk hi">גבוה אם חובה</span></div>
+   <div><b>חוק הגנת הפרטיות, תיקון 13</b><span>מטרה לכל מידע, מחיקה אוטומטית, מדיניות פרטיות, אבטחת מידע.</span><span class="risk md">בינוני</span></div>
+   <div><b>חוק איסור לשון הרע</b><span>סינון אוטומטי, דיווח, הסרה מהירה של תוכן פוגעני.</span><span class="risk md">בינוני</span></div>
+   <div><b>תקנות נגישות השירות</b><span>אתר נגיש לפי ת"י 5568 והצהרת נגישות.</span><span class="risk md">בינוני</span></div>
+  </div>
+ </div>`;
+
 /* ============ ROUTER ============ */
-const TOUR=[["#/","דף הבית"],["#/search?city=beer-sheva&cat=tikunim","עיר × תחום"],["#/t/miriam-studio","פרופיל תופרת"],["#/t/shir-new","תופרת חדשה"],["#/board","לוח מודעות"],["#/board/p1","הצעות למודעה"],["#/board/new","פרסום מודעה"],["#/inspiration/purim","השראה: פורים"],["#/prices","מחירון"],["#/review/T4821","כתיבת ביקורת"],["#/join","הצטרפות"],["#/about","שקיפות"]];
+const TOUR=[["#/","דף הבית"],["#/search?city=beer-sheva&cat=tikunim","עיר × תחום"],["#/t/miriam-studio","פרופיל תופרת"],["#/t/shir-new","תופרת חדשה"],["#/board","לוח מודעות"],["#/board/p1","הצעות למודעה"],["#/board/new","פרסום מודעה"],["#/inspiration/purim","השראה: פורים"],["#/prices","מחירון"],["#/review/T4821","כתיבת ביקורת"],["#/join","הצטרפות"],["#/terms","תקנון ואיכות"],["#/about","שקיפות"]];
 function route(){
   const h=location.hash||"#/";const [path,qs]=h.slice(1).split("?");const q=new URLSearchParams(qs||"");const parts=path.split("/").filter(Boolean);
   let html;
@@ -783,6 +851,7 @@ function route(){
   else if(parts[0]==="review")html=V.review(parts[1]||"T4821");
   else if(parts[0]==="join")html=V.join();
   else if(parts[0]==="about")html=V.about();
+  else if(parts[0]==="terms")html=V.terms();
   else html=V.home();
   const app=$("#app");app.innerHTML=html;window.scrollTo({top:0,behavior:"instant"});
   document.querySelectorAll(".top nav a").forEach(a=>a.toggleAttribute("aria-current",h.startsWith(a.getAttribute("href").split("?")[0])));
@@ -801,7 +870,7 @@ function bind(app){
   app.querySelectorAll(".rate .opts").forEach(o=>o.querySelectorAll("button").forEach((b,i,all)=>b.addEventListener("click",()=>all.forEach((x,j)=>x.classList.toggle("on",j<=i)))));
   const ph=$("#photo",app);if(ph)ph.addEventListener("change",()=>{const f=ph.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{let im=$("#drop img");if(!im){im=new Image();$("#drop").prepend(im)}im.src=r.result};r.readAsDataURL(f)});
   const pf=$("#postForm",app);if(pf)pf.addEventListener("submit",e=>{e.preventDefault();pf.outerHTML=`<div class="form success"><div class="big-ok">✓</div><h2 class="h2">המודעה באוויר</h2><p>שמרו את הקישור הפרטי. רק בו תראו את ההצעות.</p><p class="keep"><a href="#/board/p1">chut-mekasher.co.il/m/8f3k-29qa</a></p><p style="color:var(--muted)">תופרות מהאזור קיבלו התראה. המודעה תימחק אוטומטית בעוד 30 יום.</p><a class="btn btn-ink" href="#/board/p1">לראות איך נראות הצעות</a></div>`});
-  const rf=$("#revForm",app);if(rf)rf.addEventListener("submit",e=>{e.preventDefault();rf.outerHTML=`<div class="form success"><div class="big-ok">✓</div><h2 class="h2">תודה! הביקורת עלתה.</h2><p>הקוד <span class="code-chip">#T4821</span> נוצל ולא יעבוד שוב.</p><a class="btn btn-ink" href="#/t/miriam-studio">לפרופיל של מרים</a></div>`});
+  const rf=$("#revForm",app);if(rf)rf.addEventListener("submit",e=>{e.preventDefault();rf.outerHTML=`<div class="form success"><div class="big-ok">✓</div><h2 class="h2">תודה! הביקורת עלתה.</h2><p>הקוד <span class="code-chip">#T4821</span> נוצל ולא יעבוד שוב.</p><label class="club" style="text-align:right;margin:16px 0"><input type="checkbox"><span><b>תודה שעזרתם לאחרים: 10% לבד לפרויקט הבא</b>הצטרפו למועדון של תפר החיים.<span class="ad">פרסומת</span><small>לא חובה. אפשר להסיר בכל רגע.</small></span></label><a class="btn btn-ink" href="#/t/miriam-studio">לפרופיל של מרים</a></div>`});
   const jf=$("#joinForm",app);if(jf){["input","change"].forEach(ev=>jf.addEventListener(ev,joinPreview));joinPreview();jf.addEventListener("submit",e=>{e.preventDefault();jf.outerHTML=`<div class="form success"><div class="big-ok">✓</div><h2 class="h2">קיבלנו!</h2><p>הפרופיל נוצר כטיוטה. אחרי אישור תקבלו מייל עם קישור לעריכה.</p></div>`})}
 }
 function joinPreview(){
@@ -817,8 +886,9 @@ function openWa(id){
    <h3>כך תיראה ההודעה</h3><p style="margin:0;color:var(--muted)">בהדגמה לא נפתח וואטסאפ אמיתי.</p>
    <div class="wa-bubble">שלום ${esc(t.n.split(" · ")[0])}, ראיתי אותך ב"חוט מקשר". אני צריך/ה עזרה עם… <b>קוד פנייה: <bdi dir="ltr">#${code}</bdi></b><small>21:04 ✓✓</small></div>
    <div class="keep">שמרו את הקישור לביקורת אחרי העבודה:<br><a href="#/review/${code}" onclick="this.closest('dialog').close()">chut-mekasher.co.il/r/${code}</a></div>
-   <p style="font-size:14px;margin:14px 0 4px"><b>רוצים תזכורת?</b> השאירו נייד. נשלח הודעה אחת בעוד שבועיים ונמחק את המספר.</p>
-   <div class="optin"><input type="tel" placeholder="05X-XXXXXXX" aria-label="נייד לתזכורת"><button class="btn btn-ink btn-sm" onclick="this.textContent='✓ נרשם';this.disabled=true">כן, תזכירו לי</button></div>
+   <p style="font-size:14px;margin:14px 0 4px"><b>רוצים תזכורת לדרג?</b> השאירו מייל. נשלח הודעה אחת בעוד שבועיים ונמחק אותו. (לא חובה)</p>
+   <div class="optin"><input type="email" placeholder="name@example.com" aria-label="מייל לתזכורת"><button class="btn btn-ink btn-sm" onclick="this.textContent='✓ נרשם';this.disabled=true">תזכירו לי</button></div>
+   <label class="club" style="margin-top:12px"><input type="checkbox"><span><b>10% על הבד לעבודה הזו</b>הצטרפו למועדון של תפר החיים.<span class="ad">פרסומת</span><small>לא חובה. אפשר להסיר בכל רגע.</small></span></label>
    <p style="font-size:13px;color:var(--muted);margin-top:12px">האתר שמר: קוד <bdi dir="ltr">#${code}</bdi>, ${esc(t.n)}, תאריך. זה הכול.</p>`;
   $("#waDlg").showModal();
 }
