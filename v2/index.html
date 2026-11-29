@@ -1,0 +1,1035 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cut">
+<meta name="robots" content="noindex,nofollow">
+<title>חוט מקשר · הדגמה (עיצוב ב)</title>
+<meta name="description" content="הדגמה של מדריך תופרות ותופרים: חיפוש לפי עיר ותחום, ביקורות מאומתות, לוח מודעות והשראה. כל הנתונים לדוגמה.">
+<meta name="theme-color" content="#F2E8D6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bona+Nova:ital,wght@0,400;0,700;1,400&family=Miriam+Libre:wght@400;700&family=Playpen+Sans+Hebrew:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* muslin + indigo thread: an atelier notebook, not a poster */
+  --paper:#F1EEE7; --paper-2:#E4DED2; --paper-3:#FBFAF6; --ink:#1E1C2A; --ink-2:#3A3746;
+  --muted:#625D55; --line:#CFC6B6; --thread:#3346A8; --thread-dark:#24337E;
+  --teal:#0E6A64; --teal-soft:#D5E7E2; --thread-ink:#2C3D96; --pin:#D9475B; --mustard:#E7B23A; --mustard-soft:#F6E3B3;
+  --plum:#5B2A4E; --ok:#2F7D4F; --radius:18px;
+  --f-display:"Bona Nova","Frank Ruhl Libre",Georgia,serif; --f-head:"Bona Nova","Frank Ruhl Libre",Georgia,serif;
+  --f-body:"Miriam Libre","Arial Hebrew",system-ui,sans-serif; --f-hand:"Playpen Sans Hebrew","Comic Sans MS",cursive;
+  --shadow:0 1px 0 rgba(26,25,48,.06),0 10px 30px -12px rgba(26,25,48,.28);
+}
+*{box-sizing:border-box}
+html{color-scheme:light;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;overflow-x:hidden}
+/* pattern-paper texture: 1cm grid + fine dots + grain */
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   repeating-linear-gradient(0deg,rgba(90,80,60,.035) 0 1px,transparent 1px 3px),
+   repeating-linear-gradient(90deg,rgba(90,80,60,.035) 0 1px,transparent 1px 3px),
+   var(--paper);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--thread);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- scroll thread (signature) ---------- */
+#thread{position:fixed;top:0;right:6px;height:100vh;width:34px;z-index:5;pointer-events:none}
+@media (max-width:700px){#thread{right:0;width:22px;opacity:.75}}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:30;background:rgba(242,232,214,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px dashed var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo b{font-family:var(--f-display);font-size:30px;line-height:1;font-weight:700}
+.logo small{font-family:var(--f-hand);font-size:14px;color:var(--muted);margin-top:6px}
+.top nav{margin-inline-start:auto;display:flex;gap:4px}
+.top nav a{text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:600;font-size:15px}
+.top nav a:hover,.top nav a[aria-current]{background:var(--ink);color:var(--paper-3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;text-decoration:none;
+  padding:13px 22px;border-radius:999px;font-weight:700;font-size:16px;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:active{transform:translateY(1px)}
+.btn-ink{background:var(--ink);color:var(--paper-3)}
+.btn-ink:hover{background:var(--ink-2)}
+.btn-red{background:var(--thread);color:#fff;box-shadow:0 6px 0 var(--thread-dark)}
+.btn-red:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--thread-dark)}
+.btn-wa{background:#17804A;color:#fff;box-shadow:0 6px 0 #0F5E36}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 8px 0 #156B3F}
+.btn-ghost{background:transparent;border:2px dashed var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--paper-3)}
+.btn-sm{padding:8px 14px;font-size:14px}
+@media (max-width:860px){.top nav{display:none}.a11y-btn{margin-inline-start:auto}}
+
+/* ---------- tour bar ---------- */
+.tour{position:fixed;inset-inline:0;bottom:0;z-index:40;background:var(--ink);color:var(--paper-3);padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+.tour .wrap{display:flex;align-items:center;gap:10px}
+.tour .lbl{font-family:var(--f-hand);font-size:17px;color:var(--mustard);white-space:nowrap}
+.tour .chips{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;padding-block:2px}
+.tour .chips::-webkit-scrollbar{display:none}
+.tour a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);white-space:nowrap}
+.tour a[aria-current]{background:var(--mustard);color:var(--ink);border-color:var(--mustard)}
+.tour .vswitch{flex:none;background:#fff;color:#1A1930;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:800;text-decoration:none;border:0!important}
+.tour .notes-toggle{flex:none;background:transparent;border:1px dashed var(--mustard);color:var(--mustard);border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer;font-weight:700}
+main{padding-bottom:110px;min-height:70vh}
+
+/* ---------- spec notes (sticky notes) ---------- */
+.note{position:relative;background:#FFF1A8;color:#3A3415;font-size:15px;line-height:1.45;padding:14px 16px 12px;border-radius:2px;
+  box-shadow:0 12px 20px -14px rgba(0,0,0,.45);transform:rotate(-1.2deg);max-width:420px;margin:18px 0}
+.note::before{content:"";position:absolute;top:-9px;right:22px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a7a,var(--thread) 60%,#7a1f12);box-shadow:0 2px 3px rgba(0,0,0,.3)}
+.note>b:first-child{font-family:var(--f-hand);font-size:17px;font-weight:600;display:block;line-height:1;margin-bottom:4px;color:#7A5A00}
+.note.alt{transform:rotate(1deg);background:#D9F0E8}
+.note.alt>b:first-child{color:var(--teal)}
+body.hide-notes .note{display:none}
+
+/* ---------- tape measure divider ---------- */
+.tape{height:34px;background:
+  repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 10px) bottom/100% 9px no-repeat,
+  repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 50px) bottom/100% 16px no-repeat,
+  var(--mustard);
+  border-block:2px solid #C8901C;position:relative;overflow:hidden;margin-block:56px}
+.tape span{position:absolute;top:3px;font:700 12px var(--f-body);color:var(--ink)}
+.tape.tilt{transform:rotate(-1.4deg) scale(1.03)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:56px 0 26px;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.kicker{font-family:var(--f-hand);font-size:22px;font-weight:400;color:var(--thread-ink);line-height:1.2;margin:0 0 10px}
+h1.big{font-family:var(--f-display);font-weight:700;font-size:clamp(46px,7vw,96px);line-height:1.02;margin:0;text-wrap:balance}
+h1.big em{font-style:italic;font-weight:400;color:var(--thread-ink);position:relative;white-space:nowrap}
+h1.big em::after{content:"";position:absolute;inset-inline:0;bottom:.06em;height:.09em;
+  background:repeating-linear-gradient(90deg,var(--thread) 0 14px,transparent 14px 22px);animation:stitch 1.6s .5s both}
+@keyframes stitch{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+.lead{font-size:21px;max-width:560px;color:var(--ink-2);margin:20px 0 26px}
+.search{display:grid;grid-template-columns:1fr 1fr auto;gap:0;background:var(--paper-3);border:2px solid var(--ink);border-radius:22px;padding:6px;box-shadow:8px 8px 0 var(--ink);max-width:680px}
+.search label{display:flex;flex-direction:column;padding:6px 14px;border-inline-start:1px dashed var(--line)}
+.search label:first-child{border:0}
+.search span{font-size:12px;font-weight:800;letter-spacing:.5px;color:var(--muted)}
+.search select{border:0;background:transparent;font-size:18px;font-weight:700;padding:2px 0;cursor:pointer;appearance:none;-webkit-appearance:none}
+.search .btn{border-radius:16px;padding-inline:26px}
+@media (max-width:860px){
+  .hero .grid{grid-template-columns:1fr}
+  .search{grid-template-columns:1fr;box-shadow:5px 5px 0 var(--ink)}
+  .search label{border-inline-start:0;border-top:1px dashed var(--line)}
+  .search .btn{margin-top:6px}
+}
+.pattern-mark{position:absolute;pointer-events:none;opacity:.55}
+@media (max-width:860px){.pattern-mark{display:none}}
+.reveal{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* ---------- thread map ---------- */
+.map{position:relative;background:var(--paper-3);border:2px solid var(--ink);border-radius:28px;padding:14px 8px 8px;box-shadow:var(--shadow)}
+.map .maph{font-family:var(--f-hand);font-size:19px;font-weight:600;margin:0 12px;line-height:1}
+.map svg{width:100%;height:auto;max-height:520px}
+.map .knot{cursor:pointer}
+.map .knot circle{transition:r .2s}
+.map .knot:hover circle.k,.map .knot.on circle.k{r:7}
+.map text{font:700 9.5px var(--f-body);fill:var(--ink)}
+.map .dim text{fill:#6E6656;font-weight:600}
+.map .count{font:800 8px var(--f-body);fill:#fff}
+
+/* ---------- sections ---------- */
+section{padding-block:28px}
+.h2{font-family:var(--f-head);font-size:clamp(28px,3.8vw,42px);line-height:1.1;margin:0 0 6px;font-weight:700}
+.sub{color:var(--muted);margin:0 0 24px;font-size:18px}
+.row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* categories as fabric swatches with pinking edges */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:860px){.cats{grid-template-columns:repeat(2,1fr)}}
+.cat{position:relative;text-decoration:none;aspect-ratio:1/1.05;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;
+  --zz:conic-gradient(from -45deg at bottom,#0000,#000 1deg 90deg,#0000 91deg) 50%/14px 100%;
+  -webkit-mask:var(--zz);mask:var(--zz);transition:transform .25s}
+.cat:hover{transform:translateY(-6px) rotate(-1deg)}
+.cat .tex{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(1.05)}
+.cat .tex::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,18,36,.88),rgba(20,18,36,.05) 60%)}
+.cat svg{position:absolute;top:16px;right:16px;width:46px;height:46px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:url(#rough) drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+.cat b{position:relative;color:#fff;font-family:var(--f-head);font-size:22px;line-height:1.1}
+.cat small{position:relative;color:#F6E3B3;font-weight:600}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+@media (max-width:860px){.steps{grid-template-columns:1fr}}
+.step{position:relative;background:var(--paper-3);border-radius:var(--radius);padding:26px 22px 22px;border:2px dashed var(--ink)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-22px;right:18px;width:46px;height:46px;border-radius:50%;
+  background:var(--thread);color:#fff;font:700 24px/46px var(--f-display);text-align:center;box-shadow:0 0 0 4px var(--paper)}
+.step h3{font-family:var(--f-head);font-weight:400;font-size:22px;margin:6px 0}
+.step p{margin:0;color:var(--ink-2)}
+.code-chip{display:inline-block;font:800 14px ui-monospace,Menlo,monospace;background:var(--ink);color:var(--mustard);padding:2px 8px;border-radius:6px;direction:ltr}
+
+/* ---------- hang tag tailor card ---------- */
+.tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px 22px}
+.tag{position:relative;background:var(--paper-3);border-radius:10px 10px 22px 22px;padding:32px 18px 18px;text-decoration:none;display:block;
+  clip-path:polygon(50% 0,100% 12%,100% 100%,0 100%,0 12%);box-shadow:var(--shadow);transition:transform .25s}
+.tag-wrap{position:relative;padding-top:30px;filter:drop-shadow(0 10px 14px rgba(26,25,48,.18))}
+.tag-wrap::before{content:"";position:absolute;top:0;left:50%;width:2px;height:44px;background:var(--thread);transform-origin:top;transform:rotate(8deg)}
+.tag-wrap:hover .tag{transform:rotate(-2deg) translateY(-4px)}
+.tag::before{content:"";position:absolute;top:14px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px var(--line)}
+.tag .who{display:flex;gap:12px;align-items:center;margin-top:6px}
+.avatar{flex:none;width:58px;height:58px;border-radius:50%;background-size:cover;background-position:center;border:3px solid var(--paper-3);box-shadow:0 0 0 2px var(--ink);
+  display:grid;place-items:center;font:600 24px var(--f-hand);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.tag h3{font-family:var(--f-head);font-weight:400;font-size:21px;line-height:1.15;margin:0}
+.tag .place{font-size:14px;color:var(--muted);font-weight:600}
+.score{display:flex;align-items:center;gap:8px;margin:12px 0 8px}
+.score .num{font:700 32px/1 var(--f-display);color:var(--ink)}
+.needles{display:inline-flex;gap:2px}
+.needles i{width:16px;height:4px;border-radius:4px;background:var(--line);position:relative;display:block}
+.needles i.on{background:var(--thread)}
+.needles i::after{content:"";position:absolute;left:2px;top:1px;width:3px;height:2px;border-radius:2px;background:var(--paper-3)}
+.score small{color:var(--muted);font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--teal-soft);color:var(--teal)}
+.pill.warm{background:var(--mustard-soft);color:#7A5400}
+.pill.new{background:var(--thread);color:#fff}
+.pill.ink{background:var(--ink);color:var(--paper-3)}
+.demo-flag{position:absolute;top:22px;left:14px;font:700 11px var(--f-body);letter-spacing:.5px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--paper)}
+.mini-swatches{display:flex;gap:6px;margin-top:12px}
+.mini-swatches span{width:100%;height:46px;border-radius:6px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+
+/* ---------- results layout ---------- */
+.layout{display:grid;grid-template-columns:290px 1fr;gap:30px;align-items:start}
+@media (max-width:980px){.layout{grid-template-columns:1fr}}
+.side{position:sticky;top:84px;display:flex;flex-direction:column;gap:16px}
+@media (max-width:980px){.side{position:static}}
+.panel{background:var(--paper-3);border-radius:var(--radius);padding:18px;border:1px solid var(--line)}
+.panel h2,.panel h4{margin:0 0 10px;font-family:var(--f-head);font-weight:400;font-size:19px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--ink);background:transparent;padding:6px 12px;border-radius:999px;cursor:pointer;font-weight:700;font-size:14px;text-decoration:none}
+.chip[aria-pressed=true],.chip.on{background:var(--ink);color:var(--paper-3)}
+.crumbs{font-size:14px;color:var(--muted);margin:26px 0 6px}
+.crumbs a{text-decoration:none;border-bottom:1px dashed}
+.pricebox{background:var(--ink);color:var(--paper-3);border-radius:var(--radius);padding:18px}
+.pricebox h4{color:var(--mustard)}
+.pricebox li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed rgba(255,255,255,.18);padding:6px 0;font-size:15px}
+.pricebox ul{list-style:none;margin:0;padding:0}
+.pricebox b{font-family:var(--f-display);font-size:22px;font-weight:400;color:var(--mustard)}
+.empty{padding:40px;border:2px dashed var(--line);border-radius:var(--radius);text-align:center;color:var(--muted)}
+
+/* ---------- profile ---------- */
+.pro-hero{display:grid;grid-template-columns:1fr 1.1fr;gap:34px;align-items:start;padding-top:26px}
+@media (max-width:900px){.pro-hero{grid-template-columns:1fr}}
+.gallery{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:440px}
+.gallery figure{margin:0;position:relative;overflow:hidden;border-radius:14px;background-size:cover;background-position:center}
+.gallery figure:first-child{grid-row:1/3}
+.gallery figcaption{position:absolute;inset-inline:8px;bottom:8px;background:rgba(251,246,236,.92);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:700}
+@media (max-width:600px){.gallery{height:320px}}
+.pro-name{font-family:var(--f-display);font-weight:700;font-size:clamp(38px,5.4vw,68px);line-height:1.05;margin:8px 0;text-wrap:balance}
+.crit{display:grid;gap:10px;margin:18px 0}
+.crit div{display:grid;grid-template-columns:130px 1fr 34px;gap:10px;align-items:center;font-weight:700;font-size:15px}
+.bar{height:12px;border-radius:12px;background:var(--paper-2);overflow:hidden;position:relative}
+.bar i{position:absolute;inset-block:0;right:0;border-radius:12px;background:repeating-linear-gradient(90deg,var(--teal) 0 10px,#2A8C84 10px 14px);
+  animation:fill 1.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fill{from{width:0!important}}
+.reviews{display:grid;gap:16px}
+.review{background:var(--paper-3);border-radius:var(--radius);padding:18px 20px;border-inline-start:6px solid var(--teal)}
+.review.low{border-color:var(--mustard)}
+.review header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
+.review header small{color:var(--muted);font-weight:600}
+.review p{margin:8px 0 0}
+.reply{margin-top:12px;background:var(--paper);border-radius:12px;padding:10px 14px;font-size:15px}
+.reply b{color:var(--teal)}
+.verified{font-size:12px;font-weight:800;color:#256B42;background:#E1F1E6;padding:2px 8px;border-radius:999px}
+.fab-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:700px){.fab-strip{grid-template-columns:repeat(2,1fr)}}
+.fab{text-decoration:none;background:var(--paper-3);border-radius:14px;overflow:hidden;border:1px solid var(--line);transition:transform .2s}
+.fab:hover{transform:translateY(-4px)}
+.fab span{display:block;aspect-ratio:1;background-size:cover;background-position:center}
+.fab div{padding:8px 10px;font-size:14px;font-weight:700;line-height:1.25}
+.fab small{display:block;color:var(--thread-ink);font-weight:800}
+.sponsor{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--muted)}
+.sponsor i{width:8px;height:8px;border-radius:50%;background:#db2777}
+
+/* ---------- modal ---------- */
+dialog{border:0;padding:0;border-radius:24px;max-width:min(460px,calc(100% - 24px));background:var(--paper-3);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(26,25,48,.55);backdrop-filter:blur(3px)}
+.dlg{padding:24px}
+.dlg h3{font-family:var(--f-head);font-weight:400;font-size:26px;margin:0 0 8px}
+.wa-bubble{background:#DCF8C6;border-radius:14px 14px 4px 14px;padding:12px 14px;margin:14px 0;font-size:15px;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.wa-bubble small{display:block;text-align:left;color:#55664F;font-size:11px;margin-top:4px}
+.keep{border:2px dashed var(--thread);border-radius:14px;padding:12px 14px;font-size:15px}
+.keep a{font-weight:800;color:var(--thread-ink);word-break:break-all}
+.dlg .close{position:absolute;top:10px;left:12px;border:0;background:transparent;font-size:28px;cursor:pointer;line-height:1}
+.optin{display:flex;gap:8px;margin-top:12px}
+.optin input{flex:1;min-width:0;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;direction:ltr;text-align:right}
+
+/* ---------- board ---------- */
+.board{column-count:3;column-gap:20px}
+@media (max-width:980px){.board{column-count:2}}
+@media (max-width:600px){.board{column-count:1}}
+.post{break-inside:avoid;margin-bottom:20px;background:var(--paper-3);border-radius:4px;padding:12px 12px 16px;box-shadow:var(--shadow);text-decoration:none;display:block;position:relative;transition:transform .2s}
+.post:nth-child(3n+1){transform:rotate(-1.2deg)}
+.post:nth-child(3n+2){transform:rotate(.9deg)}
+.post:hover{transform:rotate(0) scale(1.02);z-index:2}
+.post::before{content:"";position:absolute;top:-10px;left:50%;margin-left:-28px;width:56px;height:20px;background:rgba(231,178,58,.75);transform:rotate(-3deg)}
+.post .ph{aspect-ratio:4/3;background-size:cover;background-position:center;border-radius:2px;margin-bottom:10px}
+.post h3{margin:0;font-family:var(--f-head);font-weight:400;font-size:20px;line-height:1.2}
+.post .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.post .offers{position:absolute;top:22px;left:22px;background:var(--thread);color:#fff;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px}
+.offer{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:var(--paper-3);border-radius:var(--radius);padding:14px 16px;border:1px solid var(--line)}
+.offer .price{font:400 30px/1 var(--f-display);color:var(--thread-ink)}
+@media (max-width:600px){.offer{grid-template-columns:auto 1fr}.offer .btn{grid-column:1/-1}}
+
+/* ---------- forms ---------- */
+.form{display:grid;gap:16px;background:var(--paper-3);border-radius:24px;padding:24px;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.field{display:grid;gap:6px}
+.field>span{font-weight:800;font-size:15px}
+.field small{color:var(--muted)}
+.input{border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;width:100%}
+.input:focus{border-color:var(--ink);outline:0}
+textarea.input{min-height:110px;resize:vertical}
+.drop{border:2px dashed var(--ink);border-radius:18px;padding:22px;text-align:center;cursor:pointer;background:var(--paper);position:relative;overflow:hidden;min-height:150px;display:grid;place-items:center}
+.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:600px){.two{grid-template-columns:1fr}}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.check input{width:20px;height:20px;accent-color:var(--thread-ink);margin-top:3px;flex:none}
+.rate{display:grid;grid-template-columns:140px 1fr;gap:10px;align-items:center}
+.rate .opts{display:flex;gap:6px}
+.rate button{width:40px;height:40px;border-radius:12px;border:2px solid var(--ink);background:#fff;cursor:pointer;font-weight:800}
+.rate button.on{background:var(--thread);border-color:var(--thread-ink);color:#fff}
+@media (max-width:520px){.rate{grid-template-columns:1fr}}
+.success{text-align:center;padding:30px 10px}
+.success .big-ok{font:600 72px/1 var(--f-hand);color:var(--ok)}
+
+/* ---------- inspiration ---------- */
+.insp-hero{position:relative;border-radius:32px;overflow:hidden;background:var(--plum);color:#fff;padding:56px 32px;margin-top:26px}
+.insp-hero::before{content:"";position:absolute;inset:0;opacity:.35;background:
+  radial-gradient(circle at 20% 30%,#E7B23A 0 2px,transparent 3px) 0 0/34px 34px,
+  radial-gradient(circle at 70% 60%,#fff 0 1.5px,transparent 2.5px) 0 0/26px 26px}
+.insp-hero h1,.insp-hero h2{position:relative;font-family:var(--f-display);font-size:clamp(46px,7vw,96px);line-height:1;margin:0;font-weight:700}
+.insp-hero p{position:relative;font-size:20px;max-width:560px}
+.kits{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media (max-width:980px){.kits{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.kits{grid-template-columns:1fr}}
+.kit{background:var(--paper-3);border-radius:24px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.kit .piece{background:#F7EFDF;padding:16px;border-bottom:1px dashed var(--line);position:relative}
+.kit .piece svg{width:100%;height:170px;filter:url(#rough)}
+.kit .piece .pn{position:absolute;top:10px;right:14px;font:700 11px ui-monospace,Menlo,monospace;color:var(--muted)}
+.kit .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.kit h3{margin:0;font-family:var(--f-head);font-weight:400;font-size:24px}
+.kit .m{font:400 22px var(--f-display);color:var(--thread-ink)}
+.kit .sw{display:flex;gap:8px}
+.kit .sw a{flex:1;aspect-ratio:1;border-radius:10px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);position:relative}
+.kit .sw a:hover{outline:3px solid var(--thread)}
+
+/* ---------- prices ---------- */
+.ptable{display:grid;gap:10px}
+.prow{display:grid;grid-template-columns:220px 1fr 120px;gap:14px;align-items:center;background:var(--paper-3);border-radius:14px;padding:12px 16px;border:1px solid var(--line)}
+.range{position:relative;height:14px;background:var(--paper-2);border-radius:14px}
+.range i{position:absolute;inset-block:0;border-radius:14px;background:linear-gradient(90deg,var(--mustard),var(--thread))}
+.range b{position:absolute;top:-6px;width:4px;height:26px;background:var(--ink);border-radius:4px}
+.prow .val{font:400 26px/1 var(--f-display);text-align:left}
+.prow small{display:block;color:var(--muted);font-size:13px}
+@media (max-width:700px){.prow{grid-template-columns:1fr 90px}.range{grid-column:1/-1;grid-row:2}}
+
+/* ---------- about ---------- */
+.store-table{width:100%;border-collapse:separate;border-spacing:0 8px}
+.store-table td,.store-table th{padding:12px 14px;text-align:right;vertical-align:top}
+.store-table th{font-size:13px;color:var(--muted)}
+.store-table tr td{background:var(--paper-3)}
+.store-table tr td:first-child{border-radius:0 12px 12px 0;font-weight:700}
+.store-table tr td:last-child{border-radius:12px 0 0 12px}
+.yes{color:var(--ok);font-weight:800}.no{color:var(--thread-ink);font-weight:800}
+
+/* human touches */
+.handnote{position:relative;background:#FFFDF7;border-radius:4px;padding:22px 24px 18px;box-shadow:0 14px 30px -18px rgba(30,28,42,.45);transform:rotate(-.8deg);max-width:560px;
+  background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(51,70,168,.12) 31px 32px);background-position:0 14px}
+.handnote::before{content:"";position:absolute;top:-8px;right:40px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f4a3ae,var(--pin) 60%,#7d1d2a);box-shadow:0 2px 3px rgba(0,0,0,.3)}
+.handnote p{font-family:var(--f-hand);font-weight:300;font-size:19px;line-height:32px;margin:0;color:#2b2f55}
+.handnote .sig{font-family:var(--f-hand);font-weight:600;font-size:20px;color:var(--thread-ink);margin-top:6px;display:block}
+.handnote small{display:block;font-family:var(--f-body);color:var(--muted);font-size:12px;margin-top:4px}
+.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media (max-width:900px){.voices{grid-template-columns:1fr}}
+.voices .handnote:nth-child(2){transform:rotate(.9deg)}.voices .handnote:nth-child(3){transform:rotate(-.4deg)}
+.story{display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-items:center;background:var(--paper-3);border-radius:28px;padding:32px;border:1px solid var(--line)}
+@media (max-width:860px){.story{grid-template-columns:1fr;padding:22px}}
+.story .scene{aspect-ratio:4/3;border-radius:18px;background-size:cover;background-position:center;position:relative}
+.story .scene::after{content:"החנות באשקלון";position:absolute;bottom:12px;right:12px;font-family:var(--f-hand);background:#FFFDF7;padding:4px 12px;border-radius:999px;font-size:15px}
+.hoop{border:5px solid #C89A62!important;box-shadow:0 0 0 2px #8E6537,inset 0 0 0 2px rgba(255,255,255,.5)!important}
+.sketch{filter:url(#rough)}
+/* accessibility */
+.skip{position:absolute;top:-60px;right:12px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:0 0 12px 12px;font-weight:800;text-decoration:none}
+.skip:focus{top:0}
+.a11y-btn{margin-inline-start:8px;flex:none;width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);background:var(--paper-3);cursor:pointer;display:grid;place-items:center}
+.a11y-panel{position:fixed;top:72px;left:16px;z-index:60;width:min(300px,calc(100% - 32px));background:var(--paper-3);border:2px solid var(--ink);border-radius:20px;padding:16px;box-shadow:8px 8px 0 var(--ink)}
+.a11y-panel[hidden]{display:none}
+.a11y-panel h2{font-family:var(--f-head);font-weight:400;font-size:22px;margin:0 0 10px}
+.a11y-panel button{display:flex;justify-content:space-between;align-items:center;width:100%;margin:6px 0;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:700;text-align:right}
+.a11y-panel button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.a11y-panel a{font-weight:700}
+html.a-big{font-size:120%}
+html.a-big body{font-size:20px}
+html.a-contrast body{background:#fff;color:#000}
+html.a-contrast body::before,html.a-contrast body::after{display:none}
+html.a-contrast{--pin:#9E1B0B;--paper:#fff;--paper-2:#eee;--paper-3:#fff;--ink:#000;--ink-2:#000;--muted:#222;--line:#000;--thread:#9E1B0B;--thread-ink:#9E1B0B;--teal:#00453F;--teal-soft:#fff;--mustard-soft:#fff}
+html.a-contrast .cat .tex::after{background:rgba(0,0,0,.78)}
+html.a-contrast .pill{border:1px solid #000}
+html.a-links a{text-decoration:underline!important;text-underline-offset:3px;text-decoration-thickness:2px!important}
+html.a-links a:not(.btn){background:#FFF1A8!important;color:#000!important}
+html.a-still *,html.a-still *::before,html.a-still *::after{animation:none!important;transition:none!important}
+html.a-still .reveal{opacity:1;transform:none}
+html.a-still #thread{display:none}
+html.a-readable{--f-display:"Miriam Libre",sans-serif;--f-head:"Miriam Libre",sans-serif;--f-hand:"Miriam Libre",sans-serif}
+html.a-readable h1.big,html.a-readable .pro-name,html.a-readable .insp-hero h1{font-weight:800;letter-spacing:0;line-height:1.1}
+/* club opt-in */
+.club{display:flex;gap:12px;align-items:flex-start;border:2px dashed var(--mustard);background:linear-gradient(135deg,#FFF6DA,#FBF6EC);border-radius:16px;padding:14px;font-size:15px;cursor:pointer}
+.club input{width:22px;height:22px;accent-color:var(--thread-ink);margin-top:2px;flex:none}
+.club b{font-family:var(--f-head);font-weight:400;font-size:18px;display:block;line-height:1.2}
+.club small{color:var(--muted);display:block;margin-top:2px}
+.club .ad{display:inline-block;font-size:11px;font-weight:800;border:1px solid var(--muted);border-radius:4px;padding:0 5px;margin-inline-start:6px;color:var(--muted);vertical-align:middle}
+.req{color:var(--thread-ink)}
+/* quality ladder */
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:l;margin:20px 0}
+@media (max-width:800px){.ladder{grid-template-columns:1fr 1fr;gap:12px}}
+.rung{position:relative;padding:18px 16px 16px;background:var(--paper-3);border-top:8px solid var(--c);min-height:190px}
+.rung:first-child{border-radius:0 16px 16px 0}.rung:last-child{border-radius:16px 0 0 16px}
+@media (max-width:800px){.rung{border-radius:16px!important}}
+.rung::before{counter-increment:l;content:counter(l);font:700 36px/1 var(--f-display);color:var(--c)}
+.rung h3{margin:4px 0 6px;font-family:var(--f-head);font-weight:400;font-size:20px}
+.rung p{margin:0;font-size:14px;color:var(--ink-2)}
+.rung .you{margin-top:8px;font-size:13px;font-weight:700;color:var(--teal)}
+.redlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;padding:0;list-style:none}
+.redlist li{background:var(--paper-3);border-radius:12px;padding:12px 14px;border-inline-start:5px solid var(--thread);font-weight:600;font-size:15px}
+.clause{background:var(--ink);color:var(--paper-3);border-radius:20px;padding:22px;font-size:17px;position:relative}
+.clause::before{content:"״";position:absolute;top:-18px;right:18px;font:400 90px/1 var(--f-display);color:var(--mustard)}
+.law{display:grid;gap:8px}
+.law div{display:grid;grid-template-columns:200px 1fr 90px;gap:12px;background:var(--paper-3);border-radius:12px;padding:12px 14px;font-size:15px;align-items:center}
+.law b{font-size:14px}
+.risk{font-weight:800;font-size:13px;text-align:center;border-radius:999px;padding:3px 8px}
+.risk.lo{background:#E1F1E6;color:var(--ok)}.risk.md{background:var(--mustard-soft);color:#7A5400}.risk.hi{background:#F8D9D3;color:var(--thread-dark)}
+@media (max-width:700px){.law div{grid-template-columns:1fr auto}.law div span:nth-child(2){grid-column:1/-1;grid-row:2}}
+footer{padding:40px 0 130px;border-top:1px dashed var(--line);margin-top:40px;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#app" onclick="event.preventDefault();document.getElementById('app').focus()">דלגו לתוכן</a>
+<div class="sr" aria-live="polite" id="announcer"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></svg>
+<svg id="thread" viewBox="0 0 34 1000" preserveAspectRatio="none" aria-hidden="true">
+  <defs><mask id="tm"><path id="threadMask" d="" stroke="#fff" stroke-width="6" fill="none"/></mask></defs>
+  <path id="threadPath" d="" stroke="#3346A8" stroke-width="2.6" fill="none" stroke-dasharray="9 7" stroke-linecap="round" mask="url(#tm)"/>
+  <g id="needle"><path d="M0,-30 L2.2,4 Q0,9 -2.2,4 Z" fill="#8a8a96"/><ellipse cx="0" cy="-22" rx=".9" ry="3.4" fill="#F2E8D6"/></g>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#/" aria-label="חוט מקשר, לדף הבית">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32 L30 6" stroke="#1A1930" stroke-width="3" stroke-linecap="round"/><ellipse cx="27.5" cy="9" rx="1.4" ry="3.2" transform="rotate(40 27.5 9)" fill="#F2E8D6" stroke="#1A1930" stroke-width="1.4"/><path d="M27 9 C 40 18, 6 22, 14 34 S 34 30, 36 38" stroke="#3346A8" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+      <b>חוט מקשר</b><small>שם עבודה</small>
+    </a>
+    <nav aria-label="ראשי">
+      <a href="#/search">מצאו תופרת</a>
+      <a href="#/board">לוח מודעות</a>
+      <a href="#/inspiration/purim">השראה</a>
+      <a href="#/prices">כמה זה עולה?</a>
+      <a href="#/join">הצטרפות לתופרות</a>
+    </nav>
+    <button class="a11y-btn" id="a11yBtn" aria-expanded="false" aria-controls="a11yPanel" aria-label="תפריט נגישות"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="#1A1930"><circle cx="12" cy="4" r="2.2"/><path d="M4 7.5l8 1.5 8-1.5.5 2-6 1.3V14l2.6 7-2 .8L12 15.5 8.9 21.8l-2-.8L9.5 14v-3.2l-6-1.3z"/></svg></button>
+  </div>
+</header>
+
+<div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="תפריט נגישות" hidden>
+  <h2>נגישות</h2>
+  <button data-a="a-big" aria-pressed="false">הגדלת טקסט <span aria-hidden="true">A+</span></button>
+  <button data-a="a-contrast" aria-pressed="false">ניגודיות גבוהה <span aria-hidden="true">◐</span></button>
+  <button data-a="a-links" aria-pressed="false">הדגשת קישורים <span aria-hidden="true">🔗</span></button>
+  <button data-a="a-still" aria-pressed="false">עצירת אנימציות <span aria-hidden="true">⏸</span></button>
+  <button data-a="a-readable" aria-pressed="false">גופן קריא <span aria-hidden="true">Aa</span></button>
+  <p style="margin:10px 0 0;font-size:14px"><a href="#/accessibility">הצהרת נגישות</a></p>
+</div>
+<main id="app" tabindex="-1"></main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="font-family:var(--f-display);font-size:28px;color:var(--ink)">חוט מקשר</b><br>מדריך תופרות ותופרים. <span class="sponsor"><i></i> מופעל על ידי תפר החיים</span></div>
+    <div>זה דף הדגמה. כל השמות, הביקורות והמחירים הם <b>דוגמה בלבד</b>.<br>תמונות הבדים והקישורים: <a href="https://teferahaim.co.il/?utm_source=chut-mekasher&utm_medium=referral&utm_campaign=demo" target="_blank" rel="noopener">teferahaim.co.il</a></div>
+    <div><a href="#/about">אודות ושקיפות</a><br><a href="#/terms">תקנון ומדיניות איכות</a><br><a href="#/accessibility">הצהרת נגישות</a></div>
+  </div>
+</footer>
+
+<nav class="tour" aria-label="סיור במסכים">
+  <div class="wrap">
+    <span class="lbl">סיור:</span>
+    <div class="chips" id="tourChips"></div>
+    <a class="vswitch" href="../" onclick="this.href='../'+location.hash">← לעיצוב הקודם</a>
+  </div>
+</nav>
+
+<dialog id="waDlg"><div class="dlg" id="waBody"></div></dialog>
+
+<script>
+"use strict";
+/* ============ DATA (all sample) ============ */
+const UTM="?utm_source=chut-mekasher&utm_medium=referral&utm_campaign=demo";
+let FAB={}; // filled from fabrics-sample.json
+const CATS=[
+ {s:"tikunim",n:"תיקונים ושינויים",d:"קיצור, הצרה, רוכסן",f:"ג'ינס ודריל",ic:'<path d="M14 14l20 20M34 14L14 34"/><circle cx="11" cy="11" r="5"/><circle cx="37" cy="11" r="5"/>'},
+ {s:"custom",n:"תפירה בהזמנה אישית",d:"בגד אחד, רק בשבילך",f:"פשתן",ic:'<path d="M8 40L36 8"/><ellipse cx="34" cy="10" rx="2" ry="4" transform="rotate(42 34 10)"/><path d="M33 11c10 8-22 10-14 22s20-2 22 8"/>'},
+ {s:"erev",n:"ערב וכלה",d:"שמלות, חליפות, אירועים",f:"סאטן ומשי",ic:'<path d="M18 6h12l-2 8 8 28H12l8-28z"/><path d="M20 14h8"/>'},
+ {s:"purim",n:"תחפושות ואירועים",d:"פורים, הצגות, נושא",f:"מחורז ופייטים",ic:'<path d="M6 18c6-6 12-6 18 0 6-6 12-6 18 0-2 10-8 14-18 8-10 6-16 2-18-8z"/><circle cx="15" cy="20" r="2.5"/><circle cx="33" cy="20" r="2.5"/>'},
+ {s:"kids",n:"ילדים ובר/בת מצווה",d:"מידות קטנות, חגיגות גדולות",f:"טול ורשת",ic:'<path d="M16 8l-8 6 4 6 4-2v22h16V18l4 2 4-6-8-6c-2 4-6 5-8 5s-6-1-8-5z"/>'},
+ {s:"home",n:"וילונות וריפוד",d:"טקסטיל לבית",f:"ריפוד",ic:'<path d="M6 8h36M10 8c0 16 4 26 8 32M38 8c0 16-4 26-8 32M18 40h12"/><path d="M24 8v32"/>'},
+ {s:"uniform",n:"מדים ובגדי עבודה",d:"סמלים, התאמות, תיקונים",f:"כותנה",ic:'<path d="M16 8l-10 8 5 7 5-3v20h16V20l5 3 5-7-10-8h-4l-4 6-4-6z"/><path d="M28 24h4"/>'},
+ {s:"class",n:"סדנאות ושיעורים",d:"ללמוד לתפור בעצמך",f:"צמר",ic:'<rect x="14" y="10" width="20" height="28" rx="3"/><path d="M12 10h24M12 38h24M14 18h20M14 24h20M14 30h20"/>'}
+];
+const CITIES=[ // x: west→east, y: north→south (abstract)
+ {s:"kiryat-shmona",n:"קריית שמונה",x:88,y:10},{s:"nahariya",n:"נהריה",x:40,y:30},{s:"safed",n:"צפת",x:80,y:38},
+ {s:"karmiel",n:"כרמיאל",x:62,y:48},{s:"tiberias",n:"טבריה",x:88,y:62},{s:"haifa",n:"חיפה",x:30,y:68},
+ {s:"afula",n:"עפולה",x:66,y:84},{s:"hadera",n:"חדרה",x:28,y:120},{s:"netanya",n:"נתניה",x:22,y:140},
+ {s:"kfar-saba",n:"כפר סבא",x:38,y:156},{s:"tel-aviv",n:"תל אביב",x:16,y:172},{s:"rishon",n:"ראשון לציון",x:22,y:188},
+ {s:"jerusalem",n:"ירושלים",x:74,y:196},{s:"ashdod",n:"אשדוד",x:12,y:210},{s:"ashkelon",n:"אשקלון",x:8,y:228},
+ {s:"beer-sheva",n:"באר שבע",x:50,y:266},{s:"dimona",n:"דימונה",x:74,y:286},{s:"mitzpe",n:"מצפה רמון",x:58,y:334},{s:"eilat",n:"אילת",x:70,y:396}
+];
+const cityN=s=>(CITIES.find(c=>c.s===s)||{}).n||s;
+const catN=s=>(CATS.find(c=>c.s===s)||{}).n||s;
+const PLACE={studio:"סטודיו",home:"עובדת מהבית · רק אזור",mobile:"מגיעה אליכם"};
+const T=[ // tailors (fictional)
+ {id:"miriam-studio",n:"סטודיו מרים",city:"beer-sheva",area:"שכונה ד׳",place:"studio",cats:["erev","custom","purim"],lang:["עברית","רוסית"],yrs:22,fab:["סאטן ומשי","תחרה וגיפור","קטיפה","ברוקרד ולורקס"],score:4.9,rc:38,
+  bio:"שמלות ערב ובת מצווה כבר 22 שנה. אוהבת עבודות עם תחרה וגיפור, ותמיד עושה מדידה שנייה לפני הגימור.",
+  crit:[4.9,5,4.7,4.9,4.6]},
+ {id:"olga-tikunim",n:"אולגה · תיקונים מהירים",city:"beer-sheva",area:"רמות",place:"home",cats:["tikunim","uniform"],lang:["עברית","רוסית","אוקראינית"],yrs:15,fab:["ג'ינס ודריל","כותנה","פשתן","קרפ"],score:4.7,rc:61,
+  bio:"קיצור מכנסיים, הצרה ורוכסנים, לרוב תוך 48 שעות. עובדת מהבית ברמות, בתיאום מראש.",crit:[4.8,4.6,4.9,4.7,4.8]},
+ {id:"david-hayat",n:"דוד החייט",city:"tel-aviv",area:"פלורנטין",place:"studio",cats:["custom","tikunim","erev"],lang:["עברית","אנגלית","צרפתית"],yrs:30,fab:["צמר","פשתן","קטיפה","סאטן ומשי"],score:4.8,rc:112,
+  bio:"חליפות בהתאמה אישית ושינויים לבגדים יקרים. 30 שנה בסטודיו בפלורנטין.",crit:[4.9,4.9,4.5,4.6,4.4]},
+ {id:"noy-erev",n:"נוי · שמלות ערב",city:"tel-aviv",area:"צפון הישן",place:"studio",cats:["erev","kids"],lang:["עברית","אנגלית"],yrs:9,fab:["שיפון ואורגנזה","טול ורשת","סאטן ומשי","מחורז ופייטים"],score:4.6,rc:27,
+  bio:"שמלות ערב, שושבינות ובת מצווה. אוהבת שכבות של שיפון וטול.",crit:[4.7,4.8,4.3,4.7,4.4]},
+ {id:"sigal-purim",n:"סיגל · תחפושות שתופרות חלומות",city:"ashdod",area:"רובע ט״ו",place:"home",cats:["purim","kids","custom"],lang:["עברית"],yrs:12,fab:["מחורז ופייטים","לבד","טול ורשת","פליז ופרווה"],score:4.9,rc:44,
+  bio:"כל פורים מחדש: גלימות, טוניקות, חצאיות טול. עובדת לפי תמונה שאתם שולחים.",crit:[4.9,4.8,5,5,4.9]},
+ {id:"lena-home",n:"לנה · וילונות וריפוד",city:"haifa",area:"כרמל",place:"mobile",cats:["home","tikunim"],lang:["עברית","רוסית"],yrs:18,fab:["ריפוד","פשתן","קטיפה","דמוי עור"],score:4.5,rc:19,
+  bio:"מגיעה אליכם למדידה. וילונות, כריות, ריפוד כיסאות.",crit:[4.6,4.5,4.2,4.7,4.5]},
+ {id:"tamar-jlm",n:"תמר · תפירה צנועה ואופנתית",city:"jerusalem",area:"בית הכרם",place:"studio",cats:["custom","erev","kids"],lang:["עברית","אנגלית","יידיש"],yrs:14,fab:["קרפ","שיפון ואורגנזה","צמר","תחרה וגיפור"],score:4.8,rc:53,
+  bio:"שמלות לחגים ולאירועים, גזרות צנועות ומחמיאות.",crit:[4.8,4.9,4.6,4.9,4.7]},
+ {id:"yossi-uniform",n:"יוסי · מדים וסמלים",city:"netanya",area:"מרכז",place:"studio",cats:["uniform","tikunim"],lang:["עברית","אמהרית"],yrs:25,fab:["כותנה","ג'ינס ודריל","טטרה ופלנל","קרפ"],score:4.4,rc:72,
+  bio:"תפירת סמלים, התאמת מדים, תיקונים לבגדי עבודה. עבודה מהירה.",crit:[4.5,4.3,4.6,4.2,4.6]},
+ {id:"adi-class",n:"עדי · סדנת תפירה",city:"karmiel",area:"מזרח",place:"studio",cats:["class","custom"],lang:["עברית","ערבית"],yrs:7,fab:["כותנה","פשתן","לבד","צמר"],score:5.0,rc:12,
+  bio:"קורס מתחילות ומתחילים: 6 מפגשים, מכונה לכל משתתף, יוצאים עם בגד.",crit:[5,5,5,5,4.9]},
+ {id:"shir-new",n:"שיר · תופרת צעירה",city:"rishon",area:"מערב",place:"home",cats:["tikunim","purim","kids"],lang:["עברית"],yrs:2,fab:["טול ורשת","כותנה","לבד","מחורז ופייטים"],score:null,rc:0,
+  bio:"בוגרת שנקר, מתחילה לעבוד מהבית. מחירי היכרות בחודש הראשון.",crit:null}
+];
+const CRIT=["דיוק במידות","גימור","עמידה בזמנים","יחס","מחיר מול תמורה"];
+const REV=[
+ {who:"רונית ב.",d:"14/11/2026",s:5,t:"שמלת בת מצווה מתחרה. מרים עשתה שתי מדידות ושינתה קצת את הגזרה כדי שיהיה נוח לרקוד. מושלם.",paid:"₪1,450",fab:"תפר החיים"},
+ {who:"אלון",d:"02/11/2026",s:4,t:"עבודה יפה מאוד. היה עיכוב של יומיים, אבל היא עדכנה מראש.",paid:"₪900",fab:"חנות אחרת",reply:"תודה אלון! העיכוב היה בגלל רוכסן מיוחד שהזמנו. שמחה שיצא טוב."},
+ {who:"מאיה ק.",d:"21/10/2026",s:5,t:"קנינו בד באתר לפי ההמלצה שלה, והיא תפרה חצאית עיגול לפורים. הבת שלי לא הורידה אותה.",paid:"₪220",fab:"תפר החיים"},
+ {who:"ש.",d:"09/10/2026",s:3,t:"התוצאה בסדר, אבל המחיר היה גבוה ממה שציפיתי.",paid:"₪600",fab:"היה לי בבית",low:true,reply:"תודה על הכנות. ההצעה כללה בטנה מלאה; בפעם הבאה אפרט את זה מראש."}
+];
+const POSTS=[
+ {id:"p1",t:"מחפשת תופרת לתחפושת אליס לבת 7",city:"ashdod",when:"עד 10/03",budget:"₪150–250",fab:"טול ורשת",fi:2,offers:3,age:"לפני שעתיים",d:"יש לי תמונה של מה שהיא רוצה. שמלה כחולה עם סינר לבן. אפשר גם שאקנה את הבד."},
+ {id:"p2",t:"קיצור 4 מכנסי ג׳ינס",city:"beer-sheva",when:"השבוע",budget:"₪25–35 לזוג",fab:"ג'ינס ודריל",fi:2,offers:5,age:"לפני 5 שעות",d:"קיצור עם תפר מקורי."},
+ {id:"p3",t:"שמלת ערב לחתונה של אחי, בד כבר יש",city:"tel-aviv",when:"עד 20/01",budget:"₪800–1,200",fab:"סאטן ומשי",fi:3,offers:2,age:"אתמול",d:"סאטן ירוק כהה, גזרה פשוטה עם שסע."},
+ {id:"p4",t:"וילונות לסלון, 3 מטר רוחב",city:"haifa",when:"לא דחוף",budget:"פתוח",fab:"ריפוד",fi:1,offers:1,age:"לפני יומיים",d:"צריכה גם עזרה בבחירת בד."},
+ {id:"p5",t:"תחפושת זוגית: אל ואלה יוונים",city:"jerusalem",when:"עד 15/03",budget:"₪400–600",fab:"שיפון ואורגנזה",fi:0,offers:4,age:"לפני 3 ימים",d:"טוניקות פשוטות עם חגורה מוזהבת."},
+ {id:"p6",t:"תיקון מעיל צמר אהוב",city:"netanya",when:"השבוע",budget:"₪80–150",fab:"צמר",fi:2,offers:2,age:"לפני 4 ימים",d:"קרע בכיס ובבטנה."}
+];
+const PRICES=[ // sample numbers for the demo
+ {j:"קיצור מכנסיים",lo:25,mid:35,hi:55,n:84},{j:"קיצור ג׳ינס (תפר מקורי)",lo:35,mid:45,hi:70,n:41},
+ {j:"החלפת רוכסן",lo:35,mid:50,hi:90,n:63},{j:"הצרת שמלה",lo:60,mid:110,hi:220,n:37},
+ {j:"תיקון קרע",lo:20,mid:40,hi:80,n:52},{j:"חצאית עיגול לפורים (ילדה)",lo:120,mid:180,hi:280,n:18},
+ {j:"תחפושת גלימה עם ברדס",lo:150,mid:240,hi:380,n:12},{j:"שמלת ערב מאפס",lo:700,mid:1300,hi:2600,n:9},
+ {j:"וילון (לפי מטר רוחב)",lo:60,mid:95,hi:160,n:15},{j:"שיעור תפירה (מפגש)",lo:90,mid:140,hi:220,n:11}
+];
+const KITS=[
+ {n:"טוניקה יוונית",m:"1.5–2.5",lvl:"קל",fab:"שיפון ואורגנזה",tip:"אלה, אל, פילוסוף. עם חגורת זהב.",shape:"tunic"},
+ {n:"שכמייה",m:"1–1.8",lvl:"קל מאוד",fab:"סאטן ומשי",tip:"גיבורי־על, מלכות, ערפד.",shape:"cape"},
+ {n:"גלימה עם ברדס",m:"2.5–3.5",lvl:"בינוני",fab:"קטיפה",tip:"קוסמים, נזירה, רכיבה ביער.",shape:"cloak"},
+ {n:"חצאית עיגול",m:"1–2",lvl:"קל",fab:"סאטן ומשי",tip:"ריקוד, שנות ה־50, נסיכה.",shape:"circle"},
+ {n:"חצאית טול שכבות",m:"3–5",u:"מטר טול",lvl:"קל",fab:"טול ורשת",tip:"בלרינה, פיה, כוכבת פופ.",shape:"tulle"},
+ {n:"שמלה ארוכה פשוטה",m:"2.5–3.5",lvl:"בינוני",fab:"מחורז ופייטים",tip:"נצנוץ של כוכבת, מלכת הלילה.",shape:"dress"}
+];
+
+/* ============ HELPERS ============ */
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fab=(type,i=0)=>{const l=FAB[type]||[];return l.length?l[i%l.length]:null};
+const fabBg=(type,i=0)=>{const f=fab(type,i);return f?`background-image:url('${f.i}')`:`background:${["#B23A48","#3D5A80","#6B8F71","#C98B2B"][i%4]}`};
+const tailorBy=id=>T.find(t=>t.id===id);
+const needles=s=>{let h='<span class="needles" aria-hidden="true">';for(let i=1;i<=5;i++)h+=`<i class="${s>=i-.25?"on":""}"></i>`;return h+"</span>"};
+const note=()=>""; // spec notes removed from the demo (Ofir, 29/11)
+let codeSeq=4821;
+
+function tagCard(t){
+  const sc=t.score?`<span class="num">${t.score.toFixed(1)}</span>${needles(t.score)}<small>${t.rc} ביקורות מאומתות</small>`:`<span class="pill new">חדשה באתר</span><small>עוד אין ביקורות</small>`;
+  return `<div class="tag-wrap reveal"><a class="tag" href="#/t/${t.id}">
+   <span class="demo-flag">דוגמה</span>
+   <div class="who"><span class="avatar hoop" aria-hidden="true" style="${fabBg(t.fab[0],1)}">${esc(t.n[0])}</span>
+     <div><h3>${esc(t.n)}</h3><div class="place">${cityN(t.city)} · ${esc(t.area)}</div></div></div>
+   <div class="score">${sc}</div>
+   <div class="pills"><span class="pill warm">${PLACE[t.place]}</span>${t.cats.slice(0,2).map(c=>`<span class="pill">${catN(c)}</span>`).join("")}</div>
+   <div class="mini-swatches" aria-hidden="true">${t.fab.slice(0,4).map((f,i)=>`<span style="${fabBg(f,i)}" title="${esc(f)}"></span>`).join("")}</div>
+  </a></div>`;
+}
+
+/* thread map of Israel: knots are cities */
+function threadMap(active){
+  const pts=[...CITIES].sort((a,b)=>a.y-b.y);
+  let d=`M${pts[0].x},${pts[0].y}`;
+  for(let i=1;i<pts.length;i++){const p=pts[i-1],c=pts[i];const my=(p.y+c.y)/2;d+=` C${p.x},${my} ${c.x},${my} ${c.x},${c.y}`}
+  const counts={};T.forEach(t=>counts[t.city]=(counts[t.city]||0)+1);
+  const knots=pts.map(c=>{const n=counts[c.s]||0,on=c.s===active,lx=c.x>60?-8:8,anchor=c.x>60?"end":"start";
+    return `<g class="knot${n?"":" dim"}${on?" on":""}" ${n?`role="link" tabindex="0" data-city="${c.s}" aria-label="${c.n}: ${n} תופרות"`:""}>
+      <circle class="k" cx="${c.x}" cy="${c.y}" r="${n?5.5:2.6}" fill="${n?(on?"#0E6A64":"#3346A8"):"#B9AC93"}" stroke="#FBF6EC" stroke-width="1.5"/>
+      ${n?`<text class="count" x="${c.x}" y="${c.y+2.8}" text-anchor="middle">${n}</text>`:""}
+      <text x="${c.x+lx}" y="${c.y+3.2}" text-anchor="${anchor}">${c.n}</text></g>`}).join("");
+  return `<div class="map"><h2 class="maph">החוט שעובר בכל הארץ</h2>
+   <svg viewBox="-30 0 150 405" role="img" aria-label="מפת ערים עם תופרות">
+    <path d="${d}" fill="none" stroke="#1A1930" stroke-opacity=".18" stroke-width="6" stroke-linecap="round"/>
+    <path d="${d}" fill="none" stroke="#3346A8" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="90" to="0" dur="6s" repeatCount="indefinite"/></path>
+    ${knots}</svg></div>`;
+}
+function bindMap(root){root.querySelectorAll(".knot[data-city]").forEach(k=>{
+  const go=()=>{const cat=(new URLSearchParams(location.hash.split("?")[1]||"")).get("cat")||"";location.hash=`#/search?city=${k.dataset.city}${cat?"&cat="+cat:""}`};
+  k.addEventListener("click",go);k.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})})}
+
+/* pattern pieces for purim kits */
+function piece(shape){
+  const st='stroke="#1A1930" stroke-width="1.6" fill="#FBF6EC"';
+  const sa='stroke="#3346A8" stroke-width="1" fill="none" stroke-dasharray="5 4"';
+  const grain='<g stroke="#1A1930" stroke-width="1"><path d="M100 50 V125"/><path d="M95 58 L100 50 L105 58 M95 117 L100 125 L105 117" fill="none"/></g>';
+  const P={
+   tunic:`<path d="M40 20 H160 V150 H40 Z" ${st}/><path d="M85 20 Q100 40 115 20" ${st}/><path d="M33 13 H167 V157 H33 Z" ${sa}/>`,
+   cape:`<path d="M20 150 A80 80 0 0 1 180 150 Z" ${st}/><path d="M85 150 A15 15 0 0 1 115 150" ${st}/><path d="M12 157 A88 88 0 0 1 188 157" ${sa}/>`,
+   cloak:`<path d="M30 160 L70 30 H130 L170 160 Z" ${st}/><path d="M78 30 Q100 -5 122 30" ${st}/><path d="M22 166 L65 23 H135 L178 166 Z" ${sa}/>`,
+   circle:`<circle cx="100" cy="88" r="70" ${st}/><circle cx="100" cy="88" r="18" ${st}/><circle cx="100" cy="88" r="77" ${sa}/>`,
+   tulle:`<rect x="20" y="30" width="160" height="34" rx="2" ${st}/><rect x="28" y="70" width="144" height="34" rx="2" ${st}/><rect x="36" y="110" width="128" height="34" rx="2" ${st}/><path d="M14 24 H186 V150 H14 Z" ${sa}/>`,
+   dress:`<path d="M75 15 H125 L130 55 L165 160 H35 L70 55 Z" ${st}/><path d="M88 15 Q100 30 112 15" ${st}/><path d="M68 8 H132 L137 52 L174 167 H26 L63 52 Z" ${sa}/>`
+  };
+  const notches='<g fill="#1A1930"><path d="M40 85 l-6 -4 v8z"/><path d="M160 85 l6 -4 v8z"/></g>';
+  return `<svg viewBox="0 0 200 175" aria-hidden="true">${P[shape]}${shape==="circle"?"":grain}${shape==="tunic"||shape==="dress"?notches:""}</svg>`;
+}
+
+/* ============ VIEWS ============ */
+const V={};
+V.home=()=>`
+<section class="hero">
+  <svg class="pattern-mark" style="top:20px;left:-30px;width:300px" viewBox="0 0 300 300" aria-hidden="true"><path d="M20 40 H260 L280 260 H10 Z" fill="none" stroke="#1A1930" stroke-width="1.4" stroke-dasharray="7 5"/><text x="40" y="80" font-family="monospace" font-size="13" fill="#1A1930">גזרה 07 · חלק A</text><text x="40" y="100" font-family="monospace" font-size="11" fill="#6E6656">גזור 2 · כולל תפר 1 ס״מ</text><path d="M150 120 V230 M143 130 l7 -10 7 10 M143 220 l7 10 7 -10" stroke="#1A1930" fill="none"/></svg>
+  <div class="wrap grid">
+    <div>
+      <p class="kicker">יש תופרת טובה קרוב יותר ממה שנדמה לכם</p>
+      <h1 class="big">מצאו את התופרת<br>ש<em>באמת</em> תבין אתכם.</h1>
+      <p class="lead">מחפשים לפי עיר וסוג עבודה, קוראים ביקורות של לקוחות אמיתיים, ושולחים וואטסאפ ישר לתופרת. בלי תיווך ובלי עמלה.</p>
+      <form class="search" id="heroSearch">
+        <label><span>מה צריך לתפור?</span><select name="cat"><option value="">כל סוגי העבודה</option>${CATS.map(c=>`<option value="${c.s}">${c.n}</option>`).join("")}</select></label>
+        <label><span>איפה?</span><select name="city"><option value="">כל הארץ</option>${CITIES.filter(c=>T.some(t=>t.city===c.s)).map(c=>`<option value="${c.s}">${c.n}</option>`).join("")}</select></label>
+        <button class="btn btn-red">חפשו תופרת</button>
+      </form>
+      ${note("הערת אפיון","שני שדות בלבד: <b>מה</b> ו<b>איפה</b>. זה גם מבנה הכתובות לגוגל: <code>/tofrot/beer-sheva/tikunim</code>.")}
+    </div>
+    <div>${threadMap()}</div>
+  </div>
+</section>
+<div class="tape tilt" aria-hidden="true">${Array.from({length:40},(_,i)=>`<span style="right:${i*50+4}px">${i}</span>`).join("")}</div>
+<section><div class="wrap">
+  <div class="row"><div><h2 class="h2">מה צריך לתפור?</h2><p class="sub">שמונה תחומים. כל אחד עם תופרות שמתמחות בו.</p></div></div>
+  <div class="cats">${CATS.map((c,i)=>`<a class="cat reveal" style="animation-delay:${i*.05}s" href="#/search?cat=${c.s}"><span class="tex" style="${fabBg(c.f,i)}"></span><svg viewBox="0 0 48 48" aria-hidden="true">${c.ic}</svg><b>${c.n}</b><small>${c.d}</small></a>`).join("")}</div>
+</div></section>
+<section><div class="wrap">
+  <h2 class="h2">איך זה עובד</h2><p class="sub">שלושה צעדים. אנחנו לא שומרים את הטלפון שלכם.</p>
+  <div class="steps">
+    <div class="step"><h3>מוצאים</h3><p>בוחרים עיר וסוג עבודה. רואים תמונות עבודות, ציון לפי 5 מדדים וכל הביקורות, גם הרעות.</p></div>
+    <div class="step"><h3>שולחים וואטסאפ</h3><p>לחיצה אחת פותחת שיחה ישירה עם התופרת. בהודעה יש קוד פנייה, למשל <span class="code-chip">#T4821</span>.</p></div>
+    <div class="step"><h3>מדרגים</h3><p>רק מי שיש לו קוד פנייה יכול לכתוב ביקורת. כך כל ביקורת באה מלקוח אמיתי.</p></div>
+  </div>
+  ${note("הערת אפיון","זה המנגנון של מידרג, בלי לשמור טלפון: <b>הקוד</b> מחליף את אימות הנייד. כסף לא עובר דרך האתר.",true)}
+</div></section>
+<section><div class="wrap">
+  <div class="story">
+    <div class="scene" role="img" aria-label="מדפי בדים בחנות" style="${fabBg("כותנה",2)}"></div>
+    <div>
+      <p class="kicker">למה הקמנו את זה</p>
+      <h2 class="h2">כל יום מישהו נכנס לחנות ושואל: "אתם מכירים תופרת?"</h2>
+      <div class="handnote" style="margin-top:18px">
+        <p>אנחנו מוכרים בדים כבר שנים. ראינו כמה אנשים מתאהבים בבד, ואז נתקעים כי אין להם מי שיתפור. אז החלטנו לחבר בין כולם. בלי עמלות, בלי תיווך. רק תופרות טובות ואנשים שצריכים אותן.</p>
+        <span class="sig">הצוות של תפר החיים, אשקלון</span>
+        <small>החנות שמפעילה את חוט מקשר</small>
+      </div>
+    </div>
+  </div>
+  ${note("הערת אפיון","כאן תבוא תמונה אמיתית מהחנות, ואפשר שהחתימה תהיה של אנג'לה. זה הטאץ' האנושי: <b>אנשים אמיתיים מאחורי האתר</b>.",true)}
+</div></section>
+<section><div class="wrap">
+  <p class="kicker">מה אומרים אחרי</p><h2 class="h2">כתבו לנו בכתב יד, כמעט</h2><p class="sub">ביקורות לדוגמה, כמו שייראו באתר.</p>
+  <div class="voices">
+    <div class="handnote"><p>הבת שלי רצתה להיות אליס. סיגל שאלה עליה שאלות, לא רק מידות. ביום פורים היא לא הסכימה להוריד את השמלה.</p><span class="sig">מאיה, אשדוד</span></div>
+    <div class="handnote"><p>קניתי בד יפה לפני שנה והוא חיכה בארון. מצאתי פה תופרת שתי רחובות ממני. איך לא ידעתי עליה?</p><span class="sig">דנה, באר שבע</span></div>
+    <div class="handnote"><p>החליפה לחתונה של הבן ישבה בול. דוד אמר "תבוא עוד פעם למדידה", ובאמת זה עשה את ההבדל.</p><span class="sig">אבי, תל אביב</span></div>
+  </div>
+</div></section>
+<section><div class="wrap">
+  <div class="row"><div><h2 class="h2">על הלוח עכשיו</h2><p class="sub">אנשים שמחפשים תופרת. התופרות עונות עם הצעת מחיר.</p></div><a class="btn btn-ghost" href="#/board/new">פרסמו מודעה עם תמונה</a></div>
+  <div class="board">${POSTS.slice(0,3).map(postCard).join("")}</div>
+</div></section>
+<section><div class="wrap">
+  <a href="#/inspiration/purim" style="text-decoration:none;display:block" class="insp-hero">
+    <p class="kicker" style="color:var(--mustard)">השראה · פורים 2027</p>
+    <h2>שש צורות.<br>אינסוף תחפושות.</h2>
+    <p>טוניקה, שכמייה, גלימה, חצאית עיגול, טול ושמלה ארוכה. כמה בד צריך, איזה בד, ומי תתפור לכם.</p>
+    <span class="btn btn-red" style="position:relative">לעמוד ההשראה</span>
+  </a>
+</div></section>
+<section><div class="wrap">
+  <div class="row"><div><h2 class="h2">כמה זה עולה?</h2><p class="sub">מחירים ממוצעים מתשובות של לקוחות אחרי העבודה.</p></div><a class="btn btn-ghost" href="#/prices">לכל המחירון</a></div>
+  ${priceRows(PRICES.slice(0,4))}
+</div></section>`;
+
+function postCard(p){
+  return `<a class="post reveal" href="#/board/${p.id}"><span class="offers">${p.offers} הצעות</span>
+   <div class="ph" role="img" aria-label="תמונה שצירף המפרסם" style="${fabBg(p.fab,p.fi)}"></div><h3>${esc(p.t)}</h3>
+   <div class="meta"><span class="pill">${cityN(p.city)}</span><span class="pill warm">${p.when}</span><span class="pill ink"><bdi dir="ltr">${p.budget}</bdi></span></div>
+   <small style="color:var(--muted);display:block;margin-top:8px">${p.age} · נמחק אוטומטית אחרי 30 יום</small></a>`;
+}
+function priceRows(rows){
+  const max=Math.max(...rows.map(r=>r.hi)),min=10,P=v=>Math.log(v/min)/Math.log(max/min)*100;
+  return `<div class="ptable">${rows.map(r=>`<div class="prow reveal"><div><b>${r.j}</b><small>${r.n} תשובות</small></div>
+   <div class="range" aria-hidden="true"><i style="right:${P(r.lo)}%;width:${P(r.hi)-P(r.lo)}%"></i><b style="right:${P(r.mid)}%"></b></div>
+   <div class="val">₪${r.mid}<small><bdi dir="ltr">₪${r.lo}–${r.hi}</bdi></small></div></div>`).join("")}</div>`;
+}
+
+V.search=q=>{
+  const city=q.get("city")||"",cat=q.get("cat")||"",place=q.get("place")||"";
+  let list=T.filter(t=>(!city||t.city===city)&&(!cat||t.cats.includes(cat))&&(!place||t.place===place));
+  list.sort((a,b)=>(b.score||4.5)*Math.log(2+b.rc)-(a.score||4.5)*Math.log(2+a.rc));
+  const title=`${cat?catN(cat):"תופרות ותופרים"} ${city?"ב"+cityN(city):"בכל הארץ"}`;
+  const link=(k,v)=>{const p=new URLSearchParams(q);v?p.set(k,v):p.delete(k);return "#/search?"+p.toString()};
+  return `<div class="wrap">
+   <p class="crumbs"><a href="#/">ראשי</a> › <a href="${link("city","")}">${cat?catN(cat):"כל התחומים"}</a>${city?` › ${cityN(city)}`:""}</p>
+   <h1 class="pro-name" style="font-size:clamp(48px,7vw,96px)">${title}</h1>
+   <p class="sub">${list.length} תופרות · ממוינות לפי ציון ומספר ביקורות</p>
+   <div class="layout">
+    <aside class="side">
+      <div class="panel"><h2>סוג עבודה</h2><div class="chips">${CATS.map(c=>`<a class="chip${c.s===cat?" on":""}" href="${link("cat",c.s===cat?"":c.s)}">${c.n}</a>`).join("")}</div></div>
+      <div class="panel"><h2>איפה עובדים</h2><div class="chips">${Object.entries(PLACE).map(([k,v])=>`<a class="chip${k===place?" on":""}" href="${link("place",k===place?"":k)}">${v.split(" · ")[0]}</a>`).join("")}</div></div>
+      ${threadMap(city)}
+      <div class="pricebox"><h2 style="font-family:var(--f-head);font-weight:400;font-size:19px;margin:0 0 10px;color:var(--mustard)">מחירים ממוצעים${city?" ב"+cityN(city):""}</h2><ul>${PRICES.slice(0,5).map(p=>`<li>${p.j}<b>₪${p.mid}</b></li>`).join("")}</ul><small style="opacity:.7">נתוני דוגמה</small></div>
+    </aside>
+    <div>
+      <h2 class="sr">תוצאות</h2>
+      ${note("הערת אפיון","זה <b>העמוד החשוב לגוגל ולבינה מלאכותית</b>: עמוד לכל עיר × תחום, עם כותרת כמו <b>\"תיקוני בגדים בבאר שבע\"</b>, מחירון מקומי וסימון Schema.")}
+      ${list.length?`<div class="tags">${list.map(tagCard).join("")}</div>`:`<div class="empty"><p style="font-family:var(--f-head);font-size:24px;color:var(--ink)">עוד אין כאן תופרות.</p><p>פרסמו מודעה בלוח, ותופרות מהאזור יקבלו התראה.</p><a class="btn btn-red" href="#/board/new">לפרסם מודעה</a></div>`}
+    </div>
+   </div></div>`;
+};
+
+V.tailor=id=>{
+  const t=tailorBy(id)||T[0];
+  const rv=t.rc?REV:[];
+  return `<div class="wrap">
+   <p class="crumbs"><a href="#/">ראשי</a> › <a href="#/search?city=${t.city}">${cityN(t.city)}</a> › ${esc(t.n)}</p>
+   <div class="pro-hero">
+    <div class="gallery">${t.fab.slice(0,3).map((f,i)=>`<figure role="img" aria-label="${["עבודה אחרונה","פרט גימור","לפני ואחרי"][i]}: ${f}" style="${fabBg(f,i)}"><figcaption aria-hidden="true">${["עבודה אחרונה","פרט גימור","לפני ואחרי"][i]} · ${f}</figcaption></figure>`).join("")}</div>
+    <div>
+      <span class="pill ink">דוגמה · לא תופרת אמיתית</span>
+      <h1 class="pro-name">${esc(t.n)}</h1>
+      <div class="pills" style="margin-bottom:12px"><span class="pill warm">${PLACE[t.place]}</span><span class="pill">${cityN(t.city)} · ${esc(t.area)}</span><span class="pill">${t.yrs} שנות ניסיון</span>${t.lang.map(l=>`<span class="pill">${l}</span>`).join("")}</div>
+      <div class="handnote" style="margin:14px 0 6px"><p>${esc(t.bio)}</p><span class="sig">${esc(t.n.split(" · ")[0])}</span><small>במילים שלה או שלו, כמו שכתבו לנו</small></div>
+      ${t.score?`<div class="score"><span class="num" style="font-size:56px">${t.score.toFixed(1)}</span><div>${needles(t.score)}<br><small>${t.rc} ביקורות מאומתות · ממוצע 50 האחרונות</small></div></div>
+      <div class="crit">${CRIT.map((c,i)=>`<div>${c}<span class="bar"><i style="width:${t.crit[i]/5*100}%;animation-delay:${i*.1}s"></i></span><span>${t.crit[i].toFixed(1)}</span></div>`).join("")}</div>`
+      :`<p><span class="pill new">חדשה באתר</span> עוד אין ביקורות. הלקוחות הראשונים יקבעו את הציון.</p>`}
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <button class="btn btn-wa" data-wa="${t.id}">שלחו וואטסאפ ל${esc(t.n.split(" · ")[0])}</button>
+        <a class="btn btn-ghost" href="#/board/new">בקשו הצעה עם תמונה</a>
+      </div>
+      <p style="margin:10px 0 0;font-size:14px"><a href="#/terms" style="color:var(--muted)">⚑ דווחו על בעיה עם בעל המקצוע</a></p>
+      ${note("הערת אפיון","הכפתור <b>לא מגלה לנו את הטלפון שלכם</b>. האתר שומר רק קוד פנייה, שם התופרת ותאריך.",true)}
+    </div>
+   </div>
+   <div class="tape" aria-hidden="true">${Array.from({length:40},(_,i)=>`<span style="right:${i*50+4}px">${i}</span>`).join("")}</div>
+   <section style="padding-top:0"><div class="row"><div><h2 class="h2">ביקורות</h2><p class="sub">כל הביקורות מוצגות, עם תאריך. רק לקוחות עם קוד פנייה כותבים.</p></div></div>
+    ${rv.length?`<div class="reviews">${rv.map(r=>`<article class="review${r.low?" low":""}"><header><span>${r.who} ${needles(r.s)}</span><small><span class="verified">✓ פנייה דרך האתר</span> · ${r.d}</small></header>
+      <p>${esc(r.t)}</p><small style="color:var(--muted)">שילם/ה: ${r.paid} · הבד: ${r.fab}</small>${r.reply?`<div class="reply"><b>תגובת התופרת:</b> ${esc(r.reply)}</div>`:""}</article>`).join("")}</div>`
+     :`<div class="empty">עוד אין ביקורות.</div>`}
+   </section>
+   <section><h2 class="h2">בדים שאני אוהבת לעבוד איתם</h2><p class="sub"><span class="sponsor"><i></i> הבדים מ־תפר החיים, בחסות</span></p>
+    <div class="fab-strip">${t.fab.map((f,i)=>{const x=fab(f,i);return x?`<a class="fab" href="${x.u}${UTM}" target="_blank" rel="noopener"><span style="background-image:url('${x.i}')"></span><div>${esc(x.n)}<small>₪${x.p} למטר ›</small></div></a>`:""}).join("")}</div>
+    ${note("הערת אפיון","כאן ההכנסה: כל קישור יוצא עם תיוג UTM, והתופרת נותנת קופון אישי. המדידה בווקומרס.")}
+   </section></div>`;
+};
+
+V.board=()=>`<div class="wrap">
+  <div class="row" style="margin-top:30px"><div><p class="kicker">לוח מודעות</p><h1 class="pro-name">מחפשים תופרת?</h1><p class="sub">מעלים תמונה, כותבים מה צריך, ותופרות מהאזור שולחות הצעה.</p></div>
+   <a class="btn btn-red" href="#/board/new">פרסמו מודעה</a></div>
+  ${note("הערת אפיון","אין טלפונים גלויים בלוח. המפרסם מקבל <b>קישור פרטי</b> ורואה שם את ההצעות. הכול נמחק אחרי 30 יום.")}
+  <div class="chips" style="margin:10px 0 26px">${["הכול","תחפושות","תיקונים","ערב","בית"].map((c,i)=>`<button class="chip" aria-pressed="${i===0}">${c}</button>`).join("")}</div>
+  <h2 class="sr">כל המודעות</h2><div class="board">${POSTS.map(postCard).join("")}</div></div>`;
+
+V.post=id=>{
+  const p=POSTS.find(x=>x.id===id)||POSTS[0];
+  const offers=[["sigal-purim","₪220","5 ימים","יש לי בדיוק את הגזרה. אפשר מדידה אחת בבית."],["shir-new","₪160","שבוע","אשמח לעשות את זה! מחיר היכרות."],["noy-erev","₪260","4 ימים","אעשה סינר נפרד, שיהיה אפשר לכבס."]];
+  return `<div class="wrap">
+   <p class="crumbs"><a href="#/board">לוח מודעות</a> › המודעה שלי</p>
+   <div class="pro-hero">
+    <div class="gallery" style="grid-template-columns:1fr;grid-template-rows:1fr"><figure style="${fabBg(p.fab,p.fi)}"><figcaption>התמונה שהעליתם</figcaption></figure></div>
+    <div><span class="pill ink">קישור פרטי · רק אתם רואים את ההצעות</span>
+     <h1 class="pro-name" style="font-size:clamp(40px,5vw,68px)">${esc(p.t)}</h1>
+     <div class="pills"><span class="pill">${cityN(p.city)}</span><span class="pill warm">${p.when}</span><span class="pill ink"><bdi dir="ltr">${p.budget}</bdi></span></div>
+     <p>${esc(p.d)}</p>
+     <p style="color:var(--muted)">המודעה תימחק אוטומטית ב־28/12/2026.</p>
+     ${note("הערת אפיון","זה ההיפוך של מידרג, כמו ב־The Seam: <b>שולחים תמונה, מקבלים הצעות</b>. בחירה בהצעה פותחת וואטסאפ עם קוד פנייה.",true)}
+    </div></div>
+   <section><h2 class="h2">${offers.length} הצעות</h2><div class="reviews">
+    ${offers.map(([tid,pr,tm,msg])=>{const t=tailorBy(tid);return `<div class="offer reveal"><span class="avatar" style="${fabBg(t.fab[0],1)}">${t.n[0]}</span>
+      <div><b>${esc(t.n)}</b> ${t.score?`<small style="color:var(--muted)">· ${t.score.toFixed(1)} (${t.rc})</small>`:'<span class="pill new">חדשה</span>'}<br><span style="color:var(--ink-2)">${esc(msg)}</span><br><small style="color:var(--muted)">זמן: ${tm} · <a href="#/t/${t.id}">לפרופיל</a></small></div>
+      <div style="text-align:center"><div class="price">${pr}</div><button class="btn btn-wa btn-sm" data-wa="${t.id}">בחרו בהצעה</button></div></div>`}).join("")}
+   </div></section></div>`;
+};
+
+V.newpost=(q=new URLSearchParams())=>{const g=k=>esc(q.get(k)||""),fromFb=q.get("src")==="fb",city=q.get("city")||"";return `<div class="wrap" style="max-width:760px">
+  <p class="kicker" style="margin-top:30px">פרסום מודעה</p><h1 class="pro-name">${fromFb?"המודעה שלכם כבר מוכנה.":"צלמו. תארו. קבלו הצעות."}</h1>
+  ${fromFb?`<div class="club" style="cursor:default;margin-bottom:18px;border-color:var(--teal);background:var(--teal-soft)"><span aria-hidden="true" style="font-size:26px">✂</span><span><b>הכנו את המודעה לפי מה שכתבתם בקבוצה</b>בדקו שהכול נכון, הוסיפו מייל ולחצו "פרסמו". זה הכול.<small>לא פרסמנו כלום בשמכם. המודעה עולה רק אחרי הלחיצה שלכם.</small></span></div>`:""}
+  <form class="form" id="postForm">
+   <label class="drop" id="drop"><span><b style="font-family:var(--f-head);font-size:22px">צלמו את הבגד או העלו תמונה להשראה</b><br><small>התמונה נשארת בדפדפן בהדגמה הזו</small></span><input type="file" accept="image/*" id="photo" aria-label="תמונה"></label>
+   <label class="field"><span>מה צריך?</span><input class="input" required placeholder="לדוגמה: תחפושת אליס לבת 7" value="${g("t")}"></label>
+   <label class="field"><span>פרטים</span><textarea class="input" placeholder="מידות, צבע, האם יש כבר בד…">${g("d")}</textarea></label>
+   <div class="two">
+    <label class="field"><span>עיר</span><select class="input">${CITIES.map(c=>`<option${c.s===city?" selected":""}>${c.n}</option>`).join("")}</select></label>
+    <label class="field"><span>עד מתי?</span><input class="input" type="date"></label>
+   </div>
+   <div class="two">
+    <label class="field"><span>תקציב (לא חובה)</span><input class="input" placeholder="₪" value="${g("b")}"></label>
+    <label class="field"><span>יש כבר בד?</span><select class="input"><option>עוד לא, אשמח להמלצה</option><option${q.get("fab")==="yes"?" selected":""}>כן, יש לי</option></select></label>
+   </div>
+   <label class="field"><span>מייל לעדכון כשתופרת עונה <span class="req">*</span></span><input class="input" type="email" required placeholder="name@example.com" style="direction:ltr;text-align:right"><small>רק לעדכונים על המודעה. נמחק עם המודעה אחרי 30 יום.</small></label>
+   <label class="check"><input type="checkbox" required> הבנתי שהמודעה, התמונה וההצעות יימחקו אוטומטית אחרי 30 יום.</label>
+   <label class="club"><input type="checkbox"><span><b>וגם: 10% הנחה על הבד לעבודה הזו</b>הצטרפו למועדון של תפר החיים וקבלו הטבות ועדכונים במייל.<span class="ad">פרסומת</span><small>לא חובה. אפשר להסיר בכל רגע, בלחיצה אחת.</small></span></label>
+   <button class="btn btn-red">פרסמו מודעה</button>
+   <small style="color:var(--muted)">לא צריך טלפון ולא צריך סיסמה. תקבלו קישור פרטי לניהול המודעה.</small>
+  </form>
+  ${note("הערת אפיון","<b>שני מיילים, שתי מטרות.</b> מייל השירות (\"תופרת ענתה\") נמחק אחרי 30 יום. רק מי שסימן את התיבה הצהובה עובר למועדון של תפר החיים. מי שענה \"עוד אין לי בד\" הוא הליד הכי חם.")}
+  ${note("הערת אפיון","הגנה מבוטים (Turnstile), הקטנת תמונה ומחיקת נתוני מיקום מהתמונה לפני שמירה.",true)}
+ </div>`};
+
+V.inspiration=()=>`<div class="wrap">
+  <div class="insp-hero"><p class="kicker" style="color:var(--mustard)">השראה · פורים 2027 · 23 במרץ</p><h1>שש צורות.<br>אינסוף תחפושות.</h1>
+   <p>כל תחפושת טובה מתחילה מצורה פשוטה. בחרו צורה, ראו כמה בד צריך, ומצאו תופרת שתעשה את זה.</p></div>
+  ${note("הערת אפיון","ערכות לפי <b>צורה</b> ולא לפי דמות (מחקר פורים). שם של דמות מוגנת בכותרת = סיכון משפטי. כמויות הבד הן הערכה.")}
+  <section><h2 class="sr">ערכות לפי צורה</h2><div class="kits">${KITS.map((k,i)=>`<article class="kit reveal" style="animation-delay:${i*.06}s">
+    <div class="piece"><span class="pn">גזרה ${String(i+1).padStart(2,"0")} · ${k.lvl}</span>${piece(k.shape)}</div>
+    <div class="body"><h3>${k.n}</h3><span class="m"><bdi dir="ltr">${k.m}</bdi> ${k.u||"מטר בד"} · הערכה</span><p style="margin:0;color:var(--ink-2)">${k.tip}</p>
+     <div class="sw">${[0,1,2,3].map(j=>{const f=fab(k.fab,j);return f?`<a href="${f.u}${UTM}" target="_blank" rel="noopener" style="background-image:url('${f.i}')" title="${esc(f.n)} · ₪${f.p}" aria-label="${esc(f.n)}"></a>`:""}).join("")}</div>
+     <small class="sponsor"><i></i> בדים מתפר החיים</small>
+     <a class="btn btn-ink btn-sm" style="margin-top:auto" href="#/search?cat=purim">תופרות שעושות את זה</a></div></article>`).join("")}</div></section>
+ </div>`;
+
+V.prices=()=>`<div class="wrap">
+  <p class="kicker" style="margin-top:30px">מחירון</p><h1 class="pro-name">כמה עולה לתפור?</h1>
+  <p class="sub">כל מחיר כאן בא מתשובת לקוח אחרי העבודה. מציגים עבודה רק אחרי 5 תשובות לפחות. הקו השחור הוא החציון. הסולם לוגריתמי, כדי שגם עבודות קטנות ייראו.</p>
+  ${note("הערת אפיון","כמו המחירון של מידרג. זה התוכן ש<b>מנועי בינה מלאכותית הכי אוהבים לצטט</b> (\"כמה עולה לקצר מכנסיים?\"). המספרים כאן לדוגמה.",true)}
+  <div class="chips" style="margin:10px 0 20px">${["כל הארץ","באר שבע","תל אביב","ירושלים","חיפה"].map((c,i)=>`<button class="chip" aria-pressed="${i===0}">${c}</button>`).join("")}</div>
+  ${priceRows(PRICES)}</div>`;
+
+V.review=code=>`<div class="wrap" style="max-width:760px">
+  <p class="kicker" style="margin-top:30px">ביקורת · קוד <span class="code-chip">#${esc(code)}</span></p>
+  <h1 class="pro-name">איך היה אצל סטודיו מרים?</h1>
+  <form class="form" id="revForm">
+   ${CRIT.map((c,i)=>`<div class="rate"><b>${c}</b><div class="opts" data-i="${i}">${[1,2,3,4,5].map(n=>`<button type="button" aria-label="${c}: ${n}">${n}</button>`).join("")}</div></div>`).join("")}
+   <label class="field"><span>ספרו במילים שלכם</span><textarea class="input" placeholder="מה היה טוב? מה אפשר לשפר?"></textarea><small>בלי טלפונים ובלי שמות של אנשים אחרים. המערכת מסננת את זה אוטומטית.</small></label>
+   <div class="two">
+    <label class="field"><span>כמה שילמתם? (לא חובה)</span><input class="input" placeholder="₪"><small>בונה את המחירון לכולם</small></label>
+    <label class="field"><span>איפה קניתם את הבד? (לא חובה)</span><select class="input"><option>—</option><option>תפר החיים</option><option>חנות אחרת</option><option>התופרת הביאה</option><option>היה לי בבית</option></select></label>
+   </div>
+   <label class="field"><span>שם להצגה</span><input class="input" placeholder="שם פרטי או כינוי"></label>
+   <button class="btn btn-red">שלחו ביקורת</button>
+  </form>
+  ${note("הערת אפיון","הטופס נפתח <b>רק עם קוד פנייה</b>. קוד אחד = ביקורת אחת. הקוד פג אחרי 90 יום. השאלה על הבד היא המדד שלנו.")}
+ </div>`;
+
+V.join=()=>`<div class="wrap">
+  <div class="pro-hero" style="grid-template-columns:1.1fr .9fr">
+   <div><p class="kicker">לתופרות ולתופרים</p><h1 class="pro-name">לקוחות חדשים.<br>בלי לשלם על פרסום.</h1>
+    <p class="sub">ההצטרפות חינם. אין עמלה על עבודות. הלקוחות פונים אליכם ישירות בוואטסאפ, ואתם קובעים את המחיר.</p>
+    <form class="form" id="joinForm">
+     <div class="two"><label class="field"><span>שם או שם העסק</span><input class="input" id="jName" value="הסטודיו שלי"></label>
+      <label class="field"><span>עיר</span><select class="input" id="jCity">${CITIES.map(c=>`<option value="${c.s}"${c.s==="beer-sheva"?" selected":""}>${c.n}</option>`).join("")}</select></label></div>
+     <div class="field"><span>איפה עובדים?</span><div class="chips" id="jPlace">${Object.entries(PLACE).map(([k,v],i)=>`<button type="button" class="chip" data-v="${k}" aria-pressed="${i===0}">${v.split(" · ")[0]}</button>`).join("")}</div><small>עובדים מהבית? נציג רק את האזור, בלי כתובת.</small></div>
+     <div class="field"><span>תחומים</span><div class="chips" id="jCats">${CATS.map((c,i)=>`<button type="button" class="chip" data-v="${c.s}" aria-pressed="${i<2}">${c.n}</button>`).join("")}</div></div>
+     <label class="field"><span>וואטסאפ לפניות</span><input class="input" placeholder="05X-XXXXXXX" style="direction:ltr;text-align:right"></label>
+     <label class="field"><span>3–6 תמונות של עבודות</span><input class="input" type="file" accept="image/*" multiple></label>
+     <label class="field"><span>מייל לקבלת פניות והצעות עבודה <span class="req">*</span></span><input class="input" type="email" required placeholder="studio@example.com" style="direction:ltr;text-align:right"><small>לכאן נשלח מודעות מהלוח שמתאימות לך. גם קישור הכניסה לעריכת הפרופיל.</small></label>
+     <label class="check"><input type="checkbox" required> <span>אני מסכים/ה ל<a href="#/terms">תקנון</a> ולמדיניות הפרטיות. <span class="req">*</span></span></label>
+     <label class="check"><input type="checkbox" required> <span>אני מסכים/ה לפרסום הפרטים בפרופיל הציבורי. <span class="req">*</span></span></label>
+     <label class="check"><input type="checkbox" required> <span>אני מסכים/ה לקבל במייל פניות והצעות עבודה מלקוחות. <span class="req">*</span></span></label>
+     <label class="check"><input type="checkbox" required> <span>ידוע לי שהאתר לא צד לעסקה ולא ממליץ. הלקוחות מדרגים, ויש <a href="#/terms">מדיניות איכות</a>. <span class="req">*</span></span></label>
+     <label class="club"><input type="checkbox" checked><span><b>המועדון המקצועי של תפר החיים: 10% קבוע על בדים</b>וגם קרדיט על לקוחות שקונים עם הקופון שלך, ועדכונים על בדים חדשים במייל.<span class="ad">פרסומת</span><small>לא רוצים? הורידו את הסימון. ההופעה במדריך חינם גם בלי זה, ואפשר להסיר בכל רגע.</small></span></label>
+     <button class="btn btn-red">שלחו לאישור</button>
+    </form></div>
+   <div style="position:sticky;top:90px"><h2 class="kicker" style="font-size:26px;font-weight:700">כך הפרופיל שלכם ייראה:</h2><div id="jPreview"></div>
+    ${note("הערת אפיון","אחרי השליחה: טיוטת פרופיל נוצרת אוטומטית, ואנחנו לוחצים <b>\"אשר\"</b>. העריכה אחר כך עם קישור במייל, בלי סיסמה.",true)}
+    ${note("הערת אפיון: תיבת המועדון","<b>מסומנת מראש, ואפשר להוריד</b> (החלטת Ofir). לא חובה להצטרפות. המייל הראשון מאשר את ההצטרפות וכולל קישור הסרה. אצל לקוחות התיבה לא מסומנת.")}</div>
+  </div></div>`;
+
+V.about=()=>`<div class="wrap" style="max-width:900px">
+  <p class="kicker" style="margin-top:30px">אודות ושקיפות</p><h1 class="pro-name">מי אנחנו, ומה אנחנו לא שומרים.</h1>
+  <p style="font-size:19px">"חוט מקשר" הוא מדריך תופרות ותופרים <b>שמופעל על ידי תפר החיים</b>, חנות בדים. אנחנו לא ממליצים על אף תופרת. הלקוחות מדרגים. הכסף עובר ישירות בין הלקוח לתופרת, ואנחנו לא צד לעסקה.</p>
+  <h2 class="h2" style="margin-top:30px">איך מחושב הציון</h2>
+  <p>ממוצע 50 הביקורות האחרונות, לפי 5 מדדים: ${CRIT.join(", ")}. כל הביקורות מוצגות עם תאריך. אפשר לדווח על ביקורת שנראית מזויפת.</p>
+  <h2 class="h2" style="margin-top:30px">מה נשמר ולכמה זמן</h2>
+  <table class="store-table"><thead><tr><th>מידע</th><th>נשמר?</th><th>כמה זמן</th></tr></thead><tbody>
+   <tr><td>הטלפון שלכם כשאתם שולחים וואטסאפ</td><td class="no">לא</td><td>השיחה ישירה ביניכם לתופרת</td></tr>
+   <tr><td>קוד פנייה (תופרת + תאריך)</td><td class="yes">כן</td><td>90 יום</td></tr>
+   <tr><td>מייל לתזכורת ביקורת</td><td class="yes">רק אם בחרתם</td><td>נמחק אחרי שליחת התזכורת</td></tr>
+   <tr><td>מודעה ותמונה בלוח</td><td class="yes">כן</td><td>30 יום</td></tr>
+   <tr><td>מייל לעדכון "תופרת ענתה"</td><td class="yes">כן, רק לעדכונים</td><td>30 יום, עם המודעה</td></tr>
+   <tr><td>מייל למועדון של תפר החיים</td><td class="yes">רק אם סימנתם את התיבה</td><td>עד שתבקשו להסיר</td></tr>
+   <tr><td>פרופיל תופרת</td><td class="yes">כן, בהסכמה</td><td>עד בקשת מחיקה</td></tr>
+   <tr><td>פרטי אשראי ותשלומים</td><td class="no">לא קיימים באתר</td><td>—</td></tr>
+  </tbody></table>
+  ${note("הערת אפיון","שורת \"בחסות\" ועמוד השקיפות מגינים מפני טענה של <b>פרסומת סמויה</b>. לבדוק עם עורך דין לפני ההשקה.")}
+ </div>`;
+
+V.terms=()=>`<div class="wrap" style="max-width:1000px">
+  <p class="kicker" style="margin-top:30px">תקנון ומדיניות איכות · טיוטה</p><h1 class="pro-name">כללים גלויים.<br>לכולם.</h1>
+  <p style="font-size:19px">הלקוחות מדרגים, והמערכת פועלת לפי כללים שכולם רואים. אנחנו <b>לא מוחקים ביקורת רק כי היא שלילית</b>. אנחנו כן מוציאים מהמדריך מי שפוגע בלקוחות או במדריך.</p>
+  ${note("הערת אפיון","טיוטה לעורך דין, לא ייעוץ משפטי. הנוסח המלא בקובץ <code>tofrot/terms-draft.md</code>.")}
+  <h2 class="h2" style="margin-top:20px">כשיש בעיית איכות: ארבעה שלבים</h2>
+  <p class="sub">כל שלב כולל הודעה פרטית וזכות תגובה. המספרים לדוגמה, וכדאי לכייל אותם בפיילוט.</p>
+  <div class="ladder">
+   <div class="rung" style="--c:#E7B23A"><h3>תשומת לב</h3><p>ציון מתחת ל־3.8 אחרי 8 ביקורות, או 2 תלונות מאומתות ב־90 יום.</p><div class="you">↩ הודעה פרטית. אפשר להגיב ולתקן.</div></div>
+   <div class="rung" style="--c:#E08A2E"><h3>תקופת שיפור</h3><p>בלי שיפור אחרי 60 יום, הפרופיל יורד לתחתית הרשימה.</p><div class="you">↩ אפשר לבקש שיחה ולהראות תיקונים.</div></div>
+   <div class="rung" style="--c:#3346A8"><h3>השעיה</h3><p>ציון מתחת ל־3.3, או 4 תלונות מאומתות ב־90 יום. הפרופיל מוסתר.</p><div class="you">↩ ערעור תוך 14 יום.</div></div>
+   <div class="rung" style="--c:#1A1930"><h3>הוצאה</h3><p>בלי שיפור, או שהערעור נדחה. הפרופיל נמחק.</p><div class="you">↩ בקשה חוזרת אחרי 6 חודשים.</div></div>
+  </div>
+  <h2 class="h2" style="margin-top:30px">הוצאה מיידית</h2>
+  <p class="sub">עם הודעה בכתב, סיבה וזכות ערעור תוך 14 יום.</p>
+  <ul class="redlist"><li>ביקורות מזויפות או לחץ על לקוח למחוק ביקורת</li><li>הונאה: כסף בלי עבודה, בגדים שנעלמו</li><li>הטרדה, איומים או אפליה</li><li>מידע כוזב בפרופיל או תמונות של אחרים</li><li>פרסום כוזב או מבזה על האתר או על תפר החיים</li><li>פעילות לא חוקית</li></ul>
+  <h2 class="h2" style="margin-top:30px">הסעיף על פגיעה במוניטין</h2>
+  <div class="clause">המפעיל (תפר החיים) רשאי להפסיק את ההשתתפות של בעל מקצוע שפרסם, בכל ערוץ, טענות עובדתיות כוזבות או תוכן מבזה על האתר או על המפעיל, או שפעל באופן שפוגע במוניטין שלהם. לפני ההפסקה נשלח הודעה בכתב, ובעל המקצוע רשאי להגיב תוך 7 ימים.</div>
+  ${note("למה לא \"כל ביקורת על תפר החיים\"?","סעיף רחב מדי נראה כמו השתקה, פוגע באמינות של מדריך \"ניטרלי\", ועלול להיחשב <b>תנאי מקפח</b> בחוזה אחיד. הסעיף חל רק על תופרות. <b>ביקורות של לקוחות לא נמחקות</b> בגלל שהן מזכירות את תפר החיים.",true)}
+  <h2 class="h2" style="margin-top:30px">מועדון ודיוור לתופרות</h2>
+  <p>תופרת שלא הורידה את הסימון בתיבת המועדון מצטרפת למועדון המקצועי של תפר החיים ומקבלת עדכונים והטבות במייל. כל הודעה מסומנת "פרסומת" וכוללת קישור הסרה. ההסרה לא משפיעה על ההופעה במדריך.</p>
+  ${note("הערת אפיון","החלטת Ofir: התיבה <b>מסומנת מראש לתופרות בלבד</b>. להקטנת הסיכון: מייל אישור ראשון עם קישור הסרה, ותיעוד מה היה מסומן ברגע השליחה. בשלב המשפטי: לבדוק.")}
+  <h2 class="h2" style="margin-top:30px">בדיקה מול החוק הישראלי</h2>
+  <div class="law">
+   <div><b>חוק הגנת הצרכן, סעיף 2</b><span>אין הטעיה: שורת "מופעל על ידי תפר החיים" ועמוד שקיפות.</span><span class="risk lo">נמוך</span></div>
+   <div><b>הנחיות הרשות על ביקורות</b><span>ביקורת רק עם קוד פנייה, הכול מוצג עם תאריך, כפתור דיווח.</span><span class="risk lo">נמוך</span></div>
+   <div><b>חוק החוזים האחידים</b><span>עילות הסרה מוגדרות, התראה, ערעור, 30 יום לפני שינוי תקנון. לא "שיקול דעת בלעדי".</span><span class="risk md">בינוני</span></div>
+   <div><b>חוק התקשורת, סעיף 30א</b><span>לקוחות: תיבה נפרדת, לא מסומנת. תופרות: תיבה מסומנת מראש שאפשר להוריד, מייל אישור עם הסרה, "פרסומת" בנושא.</span><span class="risk hi">גבוה בתופרות</span></div>
+   <div><b>חוק הגנת הפרטיות, תיקון 13</b><span>מטרה לכל מידע, מחיקה אוטומטית, מדיניות פרטיות, אבטחת מידע.</span><span class="risk md">בינוני</span></div>
+   <div><b>חוק איסור לשון הרע</b><span>סינון אוטומטי, דיווח, הסרה מהירה של תוכן פוגעני.</span><span class="risk md">בינוני</span></div>
+   <div><b>תקנות נגישות השירות</b><span>קוד נגיש, תפריט נגישות ו<a href="#/accessibility">הצהרת נגישות</a>. חסר: רכז נגישות ובדיקה עם קורא מסך.</span><span class="risk lo">נמוך</span></div>
+  </div>
+ </div>`;
+
+V.accessibility=()=>`<div class="wrap" style="max-width:860px">
+  <p class="kicker" style="margin-top:30px">הצהרת נגישות</p><h1 class="pro-name">האתר בשביל כולם.</h1>
+  <p style="font-size:19px">תפר החיים, המפעילה של "חוט מקשר", רואה חשיבות בשירות שווה לכל אדם, גם לאנשים עם מוגבלות. האתר נבנה לפי תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ולפי תקן ישראלי 5568 (רמה AA).</p>
+  ${note("הערת אפיון","זו טיוטה. לפני ההשקה: למנות רכז נגישות, לבדוק עם קורא מסך, ולעדכן את התאריך והפרטים.")}
+  <h2 class="h2" style="margin-top:24px">מה עשינו באתר</h2>
+  <ul class="redlist" style="--x:0">
+   <li style="border-color:var(--teal)">ניווט מלא במקלדת, עם מסגרת פוקוס בולטת</li>
+   <li style="border-color:var(--teal)">קישור "דלגו לתוכן" בראש הדף</li>
+   <li style="border-color:var(--teal)">התאמה לקוראי מסך: כותרות, תוויות וטקסט חלופי</li>
+   <li style="border-color:var(--teal)">הודעה לקורא מסך בכל מעבר מסך</li>
+   <li style="border-color:var(--teal)">ניגודיות צבעים לפי רמה AA</li>
+   <li style="border-color:var(--teal)">התאמה לטלפון ולהגדלת תצוגה עד 200%</li>
+   <li style="border-color:var(--teal)">כיבוד הגדרת "הפחתת תנועה" במכשיר</li>
+   <li style="border-color:var(--teal)">תפריט נגישות: טקסט גדול, ניגודיות, קישורים, עצירת אנימציות, גופן קריא</li>
+  </ul>
+  <h2 class="h2" style="margin-top:24px">מה עוד לא נגיש</h2>
+  <p>תמונות שבעלי מקצוע ולקוחות מעלים לא תמיד כוללות תיאור מלא. אנחנו מבקשים מהם להוסיף תיאור, ומוסיפים תיאור כללי כשאין.</p>
+  <h2 class="h2" style="margin-top:24px">נתקלתם בבעיה?</h2>
+  <div class="panel"><p style="margin:0"><b>רכז/ת הנגישות:</b> [שם]<br><b>טלפון:</b> [טלפון]<br><b>מייל:</b> [מייל]<br>נחזור אליכם תוך 5 ימי עסקים.</p></div>
+  <p style="color:var(--muted);margin-top:16px">תאריך עדכון ההצהרה: [תאריך]. זו הדגמה, ולכן הפרטים חסרים.</p>
+ </div>`;
+
+/* ============ ROUTER ============ */
+const TOUR=[["#/","דף הבית"],["#/search?city=beer-sheva&cat=tikunim","עיר × תחום"],["#/t/miriam-studio","פרופיל תופרת"],["#/t/shir-new","תופרת חדשה"],["#/board","לוח מודעות"],["#/board/p1","הצעות למודעה"],["#/board/new","פרסום מודעה"],["#/board/new?src=fb&t=%D7%AA%D7%97%D7%A4%D7%95%D7%A9%D7%AA%20%D7%90%D7%9C%D7%99%D7%A1%20%D7%9C%D7%91%D7%AA%207&d=%D7%A9%D7%9E%D7%9C%D7%94%20%D7%9B%D7%97%D7%95%D7%9C%D7%94%20%D7%A2%D7%9D%20%D7%A1%D7%99%D7%A0%D7%A8%20%D7%9C%D7%91%D7%9F%2C%20%D7%A2%D7%93%20%D7%A4%D7%95%D7%A8%D7%99%D7%9D&city=ashdod&b=150-250","מודעה מוכנה מפייסבוק"],["#/inspiration/purim","השראה: פורים"],["#/prices","מחירון"],["#/review/T4821","כתיבת ביקורת"],["#/join","הצטרפות"],["#/terms","תקנון ואיכות"],["#/about","שקיפות"],["#/accessibility","נגישות"]];
+function route(){
+  const h=location.hash||"#/";const [path,qs]=h.slice(1).split("?");const q=new URLSearchParams(qs||"");const parts=path.split("/").filter(Boolean);
+  let html;
+  if(!parts.length)html=V.home();
+  else if(parts[0]==="search"||parts[0]==="tofrot")html=V.search(q);
+  else if(parts[0]==="t")html=V.tailor(parts[1]);
+  else if(parts[0]==="board"&&parts[1]==="new")html=V.newpost(q);
+  else if(parts[0]==="board"&&parts[1])html=V.post(parts[1]);
+  else if(parts[0]==="board")html=V.board();
+  else if(parts[0]==="inspiration")html=V.inspiration();
+  else if(parts[0]==="prices")html=V.prices();
+  else if(parts[0]==="review")html=V.review(parts[1]||"T4821");
+  else if(parts[0]==="join")html=V.join();
+  else if(parts[0]==="about")html=V.about();
+  else if(parts[0]==="terms")html=V.terms();
+  else if(parts[0]==="accessibility")html=V.accessibility();
+  else html=V.home();
+  const app=$("#app");app.innerHTML=html;window.scrollTo({top:0,behavior:"instant"});
+  const h1=app.querySelector("h1");const ttl=h1?h1.innerText.replace(/\s+/g," ").trim():"חוט מקשר";
+  document.title=ttl+" · חוט מקשר (הדגמה)";
+  if(route.loaded){$("#announcer").textContent="עברתם למסך: "+ttl;app.focus({preventScroll:true})}route.loaded=true;
+  document.querySelectorAll(".top nav a").forEach(a=>a.toggleAttribute("aria-current",h.startsWith(a.getAttribute("href").split("?")[0])));
+  $("#tourChips").innerHTML=TOUR.map(([u,n])=>`<a href="${u}"${(u===h||(u!=="#/"&&h.split("?")[0]===u.split("?")[0]))?' aria-current="page"':""}>${n}</a>`).join("");
+  const cur=$("#tourChips [aria-current]");if(cur)cur.scrollIntoView({inline:"center",block:"nearest"});
+  bind(app);layoutThread();
+}
+function bind(app){
+  bindMap(app);
+  const hs=$("#heroSearch",app);if(hs)hs.addEventListener("submit",e=>{e.preventDefault();const f=new FormData(hs);const p=new URLSearchParams();if(f.get("city"))p.set("city",f.get("city"));if(f.get("cat"))p.set("cat",f.get("cat"));location.hash="#/search?"+p})
+  app.querySelectorAll("[data-wa]").forEach(b=>b.addEventListener("click",()=>openWa(b.dataset.wa)));
+  app.querySelectorAll(".chips button.chip").forEach(b=>b.addEventListener("click",()=>{
+    const grp=b.parentElement;if(grp.id==="jCats"){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")}
+    else grp.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+    if(grp.id==="jCats"||grp.id==="jPlace")joinPreview()}));
+  app.querySelectorAll(".rate .opts").forEach(o=>o.querySelectorAll("button").forEach((b,i,all)=>{b.setAttribute("aria-pressed","false");b.addEventListener("click",()=>all.forEach((x,j)=>{x.classList.toggle("on",j<=i);x.setAttribute("aria-pressed",String(j===i))}))}));
+  const ph=$("#photo",app);if(ph)ph.addEventListener("change",()=>{const f=ph.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{let im=$("#drop img");if(!im){im=new Image();$("#drop").prepend(im)}im.src=r.result};r.readAsDataURL(f)});
+  const pf=$("#postForm",app);if(pf)pf.addEventListener("submit",e=>{e.preventDefault();pf.outerHTML=`<div class="form success"><div class="big-ok">✓</div><h2 class="h2">המודעה באוויר</h2><p>שמרו את הקישור הפרטי. רק בו תראו את ההצעות.</p><p class="keep"><a href="#/board/p1">chut-mekasher.co.il/m/8f3k-29qa</a></p><p style="color:var(--muted)">תופרות מהאזור קיבלו התראה. המודעה תימחק אוטומטית בעוד 30 יום.</p><a class="btn btn-ink" href="#/board/p1">לראות איך נראות הצעות</a></div>`});
+  const rf=$("#revForm",app);if(rf)rf.addEventListener("submit",e=>{e.preventDefault();rf.outerHTML=`<div class="form success"><div class="big-ok">✓</div><h2 class="h2">תודה! הביקורת עלתה.</h2><p>הקוד <span class="code-chip">#T4821</span> נוצל ולא יעבוד שוב.</p><label class="club" style="text-align:right;margin:16px 0"><input type="checkbox"><span><b>תודה שעזרתם לאחרים: 10% לבד לפרויקט הבא</b>הצטרפו למועדון של תפר החיים.<span class="ad">פרסומת</span><small>לא חובה. אפשר להסיר בכל רגע.</small></span></label><a class="btn btn-ink" href="#/t/miriam-studio">לפרופיל של מרים</a></div>`});
+  const jf=$("#joinForm",app);if(jf){["input","change"].forEach(ev=>jf.addEventListener(ev,joinPreview));joinPreview();jf.addEventListener("submit",e=>{e.preventDefault();jf.outerHTML=`<div class="form success"><div class="big-ok">✓</div><h2 class="h2">קיבלנו!</h2><p>הפרופיל נוצר כטיוטה. אחרי אישור תקבלו מייל עם קישור לעריכה.</p></div>`})}
+}
+function joinPreview(){
+  const pv=$("#jPreview");if(!pv)return;
+  const cats=[...document.querySelectorAll("#jCats [aria-pressed=true]")].map(b=>b.dataset.v);
+  const place=(document.querySelector("#jPlace [aria-pressed=true]")||{dataset:{v:"studio"}}).dataset.v;
+  const t={id:"preview",n:($("#jName")||{}).value||"הסטודיו שלי",city:($("#jCity")||{}).value||"beer-sheva",area:"האזור שלך",place,cats:cats.length?cats:["tikunim"],fab:["כותנה","פשתן","סאטן ומשי","טול ורשת"],score:null,rc:0};
+  pv.innerHTML=tagCard(t).replace('href="#/t/preview"','href="#/join" onclick="return false"');
+}
+function openWa(id){
+  const t=tailorBy(id);const code="T"+(codeSeq++);
+  $("#waBody").innerHTML=`<button class="close" aria-label="סגירה" onclick="this.closest('dialog').close()">×</button>
+   <h3>כך תיראה ההודעה</h3><p style="margin:0;color:var(--muted)">בהדגמה לא נפתח וואטסאפ אמיתי.</p>
+   <div class="wa-bubble">שלום ${esc(t.n.split(" · ")[0])}, ראיתי אותך ב"חוט מקשר". אני צריך/ה עזרה עם… <b>קוד פנייה: <bdi dir="ltr">#${code}</bdi></b><small>21:04 ✓✓</small></div>
+   <div class="keep">שמרו את הקישור לביקורת אחרי העבודה:<br><a href="#/review/${code}" onclick="this.closest('dialog').close()">chut-mekasher.co.il/r/${code}</a></div>
+   <p style="font-size:14px;margin:14px 0 4px"><b>רוצים תזכורת לדרג?</b> השאירו מייל. נשלח הודעה אחת בעוד שבועיים ונמחק אותו. (לא חובה)</p>
+   <div class="optin"><input type="email" placeholder="name@example.com" aria-label="מייל לתזכורת"><button class="btn btn-ink btn-sm" onclick="this.textContent='✓ נרשם';this.disabled=true">תזכירו לי</button></div>
+   <label class="club" style="margin-top:12px"><input type="checkbox"><span><b>10% על הבד לעבודה הזו</b>הצטרפו למועדון של תפר החיים.<span class="ad">פרסומת</span><small>לא חובה. אפשר להסיר בכל רגע.</small></span></label>
+   <p style="font-size:13px;color:var(--muted);margin-top:12px">האתר שמר: קוד <bdi dir="ltr">#${code}</bdi>, ${esc(t.n)}, תאריך. זה הכול.</p>`;
+  $("#waDlg").showModal();
+}
+$("#waDlg").addEventListener("click",e=>{if(e.target.id==="waDlg")e.target.close()});
+
+/* ============ SCROLL THREAD ============ */
+let tLen=0;
+function layoutThread(){
+  const svg=$("#thread"),p=$("#threadPath"),m=$("#threadMask");
+  let d="M17,0";for(let y=0;y<=1000;y+=50){const x=17+Math.sin(y/90)*9;d+=` Q${x+(y%100?8:-8)},${y-25} ${x},${y}`}
+  p.setAttribute("d",d);m.setAttribute("d",d);tLen=m.getTotalLength();m.style.strokeDasharray=tLen;onScroll();
+}
+function onScroll(){
+  const m=$("#threadMask");if(!tLen)return;const max=document.documentElement.scrollHeight-innerHeight;const pr=max>0?Math.min(1,scrollY/max):1;
+  m.style.strokeDashoffset=tLen*(1-Math.max(.04,pr));
+  const pt=m.getPointAtLength(tLen*Math.max(.04,pr));const nx=$("#needle");nx.setAttribute("transform",`translate(${pt.x},${pt.y}) rotate(${Math.sin(pt.y/90)*12})`);
+}
+addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",layoutThread);
+
+addEventListener("hashchange",route);
+(function(){
+  const btn=$("#a11yBtn"),pan=$("#a11yPanel"),KEY="chut-a11y";let st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+  const apply=()=>pan.querySelectorAll("[data-a]").forEach(b=>{const on=!!st[b.dataset.a];document.documentElement.classList.toggle(b.dataset.a,on);b.setAttribute("aria-pressed",String(on))});
+  apply();
+  btn.addEventListener("click",()=>{const open=pan.hidden;pan.hidden=!open;btn.setAttribute("aria-expanded",String(open));if(open)pan.querySelector("button").focus()});
+  pan.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;st[b.dataset.a]=!st[b.dataset.a];try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}apply();if(b.dataset.a==="a-still"||b.dataset.a==="a-big")layoutThread()});
+  pan.addEventListener("keydown",e=>{if(e.key==="Escape"){pan.hidden=true;btn.setAttribute("aria-expanded","false");btn.focus()}});
+  document.addEventListener("click",e=>{if(!pan.hidden&&!pan.contains(e.target)&&!btn.contains(e.target)){pan.hidden=true;btn.setAttribute("aria-expanded","false")}});
+})();
+
+fetch("fabrics-sample.json").then(r=>r.json()).then(j=>{FAB=j}).catch(()=>{}).finally(route);
+</script>
+</body>
+</html>
