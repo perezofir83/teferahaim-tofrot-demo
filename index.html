@@ -14,7 +14,7 @@
 :root{
   --paper:#F2E8D6; --paper-2:#E9DCC4; --paper-3:#FBF6EC; --ink:#1A1930; --ink-2:#3B3850;
   --muted:#6E6656; --line:#CDBEA3; --thread:#D23F2A; --thread-dark:#A82E1D;
-  --teal:#0E6A64; --teal-soft:#D5E7E2; --mustard:#E7B23A; --mustard-soft:#F6E3B3;
+  --teal:#0E6A64; --teal-soft:#D5E7E2; --thread-ink:#B0301C; --mustard:#E7B23A; --mustard-soft:#F6E3B3;
   --plum:#5B2A4E; --ok:#2F7D4F; --radius:18px;
   --f-display:"Karantina","Suez One",serif; --f-head:"Suez One",serif;
   --f-body:"Assistant",system-ui,sans-serif; --f-hand:"Amatic SC","Karantina",cursive;
@@ -48,7 +48,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .top .wrap{display:flex;align-items:center;gap:14px;height:64px}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none}
 .logo b{font-family:var(--f-display);font-size:38px;line-height:1;letter-spacing:.5px;font-weight:700}
-.logo small{font-family:var(--f-hand);font-size:20px;color:var(--thread);margin-top:8px}
+.logo small{font-family:var(--f-hand);font-size:20px;color:var(--thread-ink);margin-top:8px}
 .top nav{margin-inline-start:auto;display:flex;gap:4px}
 .top nav a{text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:600;font-size:15px}
 .top nav a:hover,.top nav a[aria-current]{background:var(--ink);color:var(--paper-3)}
@@ -59,12 +59,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn-ink:hover{background:var(--ink-2)}
 .btn-red{background:var(--thread);color:#fff;box-shadow:0 6px 0 var(--thread-dark)}
 .btn-red:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--thread-dark)}
-.btn-wa{background:#1F8F55;color:#fff;box-shadow:0 6px 0 #156B3F}
+.btn-wa{background:#17804A;color:#fff;box-shadow:0 6px 0 #0F5E36}
 .btn-wa:hover{transform:translateY(-2px);box-shadow:0 8px 0 #156B3F}
 .btn-ghost{background:transparent;border:2px dashed var(--ink);color:var(--ink)}
 .btn-ghost:hover{background:var(--paper-3)}
 .btn-sm{padding:8px 14px;font-size:14px}
-@media (max-width:860px){.top nav{display:none}}
+@media (max-width:860px){.top nav{display:none}.a11y-btn{margin-inline-start:auto}}
 
 /* ---------- tour bar ---------- */
 .tour{position:fixed;inset-inline:0;bottom:0;z-index:40;background:var(--ink);color:var(--paper-3);padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
@@ -98,9 +98,9 @@ body.hide-notes .note{display:none}
 /* ---------- hero ---------- */
 .hero{position:relative;padding:56px 0 26px;overflow:hidden}
 .hero .grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
-.kicker{font-family:var(--f-hand);font-size:30px;color:var(--thread);line-height:1;margin:0 0 6px}
+.kicker{font-family:var(--f-hand);font-size:30px;color:var(--thread-ink);line-height:1;margin:0 0 6px}
 h1.big{font-family:var(--f-display);font-weight:700;font-size:clamp(64px,10.5vw,148px);line-height:.86;margin:0;letter-spacing:-.5px}
-h1.big em{font-style:normal;color:var(--thread);position:relative;white-space:nowrap}
+h1.big em{font-style:normal;color:var(--thread-ink);position:relative;white-space:nowrap}
 h1.big em::after{content:"";position:absolute;inset-inline:0;bottom:.06em;height:.09em;
   background:repeating-linear-gradient(90deg,var(--thread) 0 14px,transparent 14px 22px);animation:stitch 1.6s .5s both}
 @keyframes stitch{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
@@ -123,13 +123,13 @@ h1.big em::after{content:"";position:absolute;inset-inline:0;bottom:.06em;height
 
 /* ---------- thread map ---------- */
 .map{position:relative;background:var(--paper-3);border:2px solid var(--ink);border-radius:28px;padding:14px 8px 8px;box-shadow:var(--shadow)}
-.map h3{font-family:var(--f-hand);font-size:28px;margin:0 12px;line-height:1}
+.map .maph{font-family:var(--f-hand);font-size:28px;margin:0 12px;line-height:1}
 .map svg{width:100%;height:auto;max-height:520px}
 .map .knot{cursor:pointer}
 .map .knot circle{transition:r .2s}
 .map .knot:hover circle.k,.map .knot.on circle.k{r:7}
 .map text{font:700 9.5px var(--f-body);fill:var(--ink)}
-.map .dim text{fill:#9B9180;font-weight:600}
+.map .dim text{fill:#6E6656;font-weight:600}
 .map .count{font:800 8px var(--f-body);fill:#fff}
 
 /* ---------- sections ---------- */
@@ -157,7 +157,7 @@ section{padding-block:28px}
 .step{position:relative;background:var(--paper-3);border-radius:var(--radius);padding:26px 22px 22px;border:2px dashed var(--ink)}
 .step::before{counter-increment:s;content:counter(s);position:absolute;top:-22px;right:18px;width:46px;height:46px;border-radius:50%;
   background:var(--thread);color:#fff;font:400 30px/46px var(--f-display);text-align:center;box-shadow:0 0 0 4px var(--paper)}
-.step h4{font-family:var(--f-head);font-weight:400;font-size:22px;margin:6px 0}
+.step h3{font-family:var(--f-head);font-weight:400;font-size:22px;margin:6px 0}
 .step p{margin:0;color:var(--ink-2)}
 .code-chip{display:inline-block;font:800 14px ui-monospace,Menlo,monospace;background:var(--ink);color:var(--mustard);padding:2px 8px;border-radius:6px;direction:ltr}
 
@@ -196,7 +196,7 @@ section{padding-block:28px}
 .side{position:sticky;top:84px;display:flex;flex-direction:column;gap:16px}
 @media (max-width:980px){.side{position:static}}
 .panel{background:var(--paper-3);border-radius:var(--radius);padding:18px;border:1px solid var(--line)}
-.panel h4{margin:0 0 10px;font-family:var(--f-head);font-weight:400;font-size:19px}
+.panel h2,.panel h4{margin:0 0 10px;font-family:var(--f-head);font-weight:400;font-size:19px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:2px solid var(--ink);background:transparent;padding:6px 12px;border-radius:999px;cursor:pointer;font-weight:700;font-size:14px;text-decoration:none}
 .chip[aria-pressed=true],.chip.on{background:var(--ink);color:var(--paper-3)}
@@ -232,14 +232,14 @@ section{padding-block:28px}
 .review p{margin:8px 0 0}
 .reply{margin-top:12px;background:var(--paper);border-radius:12px;padding:10px 14px;font-size:15px}
 .reply b{color:var(--teal)}
-.verified{font-size:12px;font-weight:800;color:var(--ok);background:#E1F1E6;padding:2px 8px;border-radius:999px}
+.verified{font-size:12px;font-weight:800;color:#256B42;background:#E1F1E6;padding:2px 8px;border-radius:999px}
 .fab-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 @media (max-width:700px){.fab-strip{grid-template-columns:repeat(2,1fr)}}
 .fab{text-decoration:none;background:var(--paper-3);border-radius:14px;overflow:hidden;border:1px solid var(--line);transition:transform .2s}
 .fab:hover{transform:translateY(-4px)}
 .fab span{display:block;aspect-ratio:1;background-size:cover;background-position:center}
 .fab div{padding:8px 10px;font-size:14px;font-weight:700;line-height:1.25}
-.fab small{display:block;color:var(--thread);font-weight:800}
+.fab small{display:block;color:var(--thread-ink);font-weight:800}
 .sponsor{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--muted)}
 .sponsor i{width:8px;height:8px;border-radius:50%;background:#db2777}
 
@@ -249,9 +249,9 @@ dialog::backdrop{background:rgba(26,25,48,.55);backdrop-filter:blur(3px)}
 .dlg{padding:24px}
 .dlg h3{font-family:var(--f-head);font-weight:400;font-size:26px;margin:0 0 8px}
 .wa-bubble{background:#DCF8C6;border-radius:14px 14px 4px 14px;padding:12px 14px;margin:14px 0;font-size:15px;box-shadow:0 1px 1px rgba(0,0,0,.1)}
-.wa-bubble small{display:block;text-align:left;color:#6b7c6a;font-size:11px;margin-top:4px}
+.wa-bubble small{display:block;text-align:left;color:#55664F;font-size:11px;margin-top:4px}
 .keep{border:2px dashed var(--thread);border-radius:14px;padding:12px 14px;font-size:15px}
-.keep a{font-weight:800;color:var(--thread);word-break:break-all}
+.keep a{font-weight:800;color:var(--thread-ink);word-break:break-all}
 .dlg .close{position:absolute;top:10px;left:12px;border:0;background:transparent;font-size:28px;cursor:pointer;line-height:1}
 .optin{display:flex;gap:8px;margin-top:12px}
 .optin input{flex:1;min-width:0;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;direction:ltr;text-align:right}
@@ -266,11 +266,11 @@ dialog::backdrop{background:rgba(26,25,48,.55);backdrop-filter:blur(3px)}
 .post:hover{transform:rotate(0) scale(1.02);z-index:2}
 .post::before{content:"";position:absolute;top:-10px;left:50%;margin-left:-28px;width:56px;height:20px;background:rgba(231,178,58,.75);transform:rotate(-3deg)}
 .post .ph{aspect-ratio:4/3;background-size:cover;background-position:center;border-radius:2px;margin-bottom:10px}
-.post h4{margin:0;font-family:var(--f-head);font-weight:400;font-size:20px;line-height:1.2}
+.post h3{margin:0;font-family:var(--f-head);font-weight:400;font-size:20px;line-height:1.2}
 .post .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .post .offers{position:absolute;top:22px;left:22px;background:var(--thread);color:#fff;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px}
 .offer{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:var(--paper-3);border-radius:var(--radius);padding:14px 16px;border:1px solid var(--line)}
-.offer .price{font:400 30px/1 var(--f-display);color:var(--thread)}
+.offer .price{font:400 30px/1 var(--f-display);color:var(--thread-ink)}
 @media (max-width:600px){.offer{grid-template-columns:auto 1fr}.offer .btn{grid-column:1/-1}}
 
 /* ---------- forms ---------- */
@@ -287,11 +287,11 @@ textarea.input{min-height:110px;resize:vertical}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media (max-width:600px){.two{grid-template-columns:1fr}}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:15px}
-.check input{width:20px;height:20px;accent-color:var(--thread);margin-top:3px;flex:none}
+.check input{width:20px;height:20px;accent-color:var(--thread-ink);margin-top:3px;flex:none}
 .rate{display:grid;grid-template-columns:140px 1fr;gap:10px;align-items:center}
 .rate .opts{display:flex;gap:6px}
 .rate button{width:40px;height:40px;border-radius:12px;border:2px solid var(--ink);background:#fff;cursor:pointer;font-weight:800}
-.rate button.on{background:var(--thread);border-color:var(--thread);color:#fff}
+.rate button.on{background:var(--thread);border-color:var(--thread-ink);color:#fff}
 @media (max-width:520px){.rate{grid-template-columns:1fr}}
 .success{text-align:center;padding:30px 10px}
 .success .big-ok{font:700 96px/1 var(--f-display);color:var(--ok)}
@@ -301,7 +301,7 @@ textarea.input{min-height:110px;resize:vertical}
 .insp-hero::before{content:"";position:absolute;inset:0;opacity:.35;background:
   radial-gradient(circle at 20% 30%,#E7B23A 0 2px,transparent 3px) 0 0/34px 34px,
   radial-gradient(circle at 70% 60%,#fff 0 1.5px,transparent 2.5px) 0 0/26px 26px}
-.insp-hero h1{position:relative;font-family:var(--f-display);font-size:clamp(70px,11vw,150px);line-height:.85;margin:0}
+.insp-hero h1,.insp-hero h2{position:relative;font-family:var(--f-display);font-size:clamp(70px,11vw,150px);line-height:.85;margin:0}
 .insp-hero p{position:relative;font-size:20px;max-width:560px}
 .kits{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 @media (max-width:980px){.kits{grid-template-columns:repeat(2,1fr)}}
@@ -312,7 +312,7 @@ textarea.input{min-height:110px;resize:vertical}
 .kit .piece .pn{position:absolute;top:10px;right:14px;font:700 11px ui-monospace,Menlo,monospace;color:var(--muted)}
 .kit .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
 .kit h3{margin:0;font-family:var(--f-head);font-weight:400;font-size:24px}
-.kit .m{font:400 22px var(--f-display);color:var(--thread)}
+.kit .m{font:400 22px var(--f-display);color:var(--thread-ink)}
 .kit .sw{display:flex;gap:8px}
 .kit .sw a{flex:1;aspect-ratio:1;border-radius:10px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);position:relative}
 .kit .sw a:hover{outline:3px solid var(--thread)}
@@ -334,15 +334,39 @@ textarea.input{min-height:110px;resize:vertical}
 .store-table tr td{background:var(--paper-3)}
 .store-table tr td:first-child{border-radius:0 12px 12px 0;font-weight:700}
 .store-table tr td:last-child{border-radius:12px 0 0 12px}
-.yes{color:var(--ok);font-weight:800}.no{color:var(--thread);font-weight:800}
+.yes{color:var(--ok);font-weight:800}.no{color:var(--thread-ink);font-weight:800}
 
+/* accessibility */
+.skip{position:absolute;top:-60px;right:12px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:0 0 12px 12px;font-weight:800;text-decoration:none}
+.skip:focus{top:0}
+.a11y-btn{margin-inline-start:8px;flex:none;width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);background:var(--paper-3);cursor:pointer;display:grid;place-items:center}
+.a11y-panel{position:fixed;top:72px;left:16px;z-index:60;width:min(300px,calc(100% - 32px));background:var(--paper-3);border:2px solid var(--ink);border-radius:20px;padding:16px;box-shadow:8px 8px 0 var(--ink)}
+.a11y-panel[hidden]{display:none}
+.a11y-panel h2{font-family:var(--f-head);font-weight:400;font-size:22px;margin:0 0 10px}
+.a11y-panel button{display:flex;justify-content:space-between;align-items:center;width:100%;margin:6px 0;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:700;text-align:right}
+.a11y-panel button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.a11y-panel a{font-weight:700}
+html.a-big{font-size:120%}
+html.a-big body{font-size:20px}
+html.a-contrast body{background:#fff;color:#000}
+html.a-contrast body::before,html.a-contrast body::after{display:none}
+html.a-contrast{--paper:#fff;--paper-2:#eee;--paper-3:#fff;--ink:#000;--ink-2:#000;--muted:#222;--line:#000;--thread:#9E1B0B;--thread-ink:#9E1B0B;--teal:#00453F;--teal-soft:#fff;--mustard-soft:#fff}
+html.a-contrast .cat .tex::after{background:rgba(0,0,0,.78)}
+html.a-contrast .pill{border:1px solid #000}
+html.a-links a{text-decoration:underline!important;text-underline-offset:3px;text-decoration-thickness:2px!important}
+html.a-links a:not(.btn){background:#FFF1A8!important;color:#000!important}
+html.a-still *,html.a-still *::before,html.a-still *::after{animation:none!important;transition:none!important}
+html.a-still .reveal{opacity:1;transform:none}
+html.a-still #thread{display:none}
+html.a-readable{--f-display:"Assistant",sans-serif;--f-head:"Assistant",sans-serif;--f-hand:"Assistant",sans-serif}
+html.a-readable h1.big,html.a-readable .pro-name,html.a-readable .insp-hero h1{font-weight:800;letter-spacing:0;line-height:1.1}
 /* club opt-in */
 .club{display:flex;gap:12px;align-items:flex-start;border:2px dashed var(--mustard);background:linear-gradient(135deg,#FFF6DA,#FBF6EC);border-radius:16px;padding:14px;font-size:15px;cursor:pointer}
-.club input{width:22px;height:22px;accent-color:var(--thread);margin-top:2px;flex:none}
+.club input{width:22px;height:22px;accent-color:var(--thread-ink);margin-top:2px;flex:none}
 .club b{font-family:var(--f-head);font-weight:400;font-size:18px;display:block;line-height:1.2}
 .club small{color:var(--muted);display:block;margin-top:2px}
 .club .ad{display:inline-block;font-size:11px;font-weight:800;border:1px solid var(--muted);border-radius:4px;padding:0 5px;margin-inline-start:6px;color:var(--muted);vertical-align:middle}
-.req{color:var(--thread)}
+.req{color:var(--thread-ink)}
 /* quality ladder */
 .ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:l;margin:20px 0}
 @media (max-width:800px){.ladder{grid-template-columns:1fr 1fr;gap:12px}}
@@ -350,7 +374,7 @@ textarea.input{min-height:110px;resize:vertical}
 .rung:first-child{border-radius:0 16px 16px 0}.rung:last-child{border-radius:16px 0 0 16px}
 @media (max-width:800px){.rung{border-radius:16px!important}}
 .rung::before{counter-increment:l;content:counter(l);font:400 44px/1 var(--f-display);color:var(--c)}
-.rung h4{margin:4px 0 6px;font-family:var(--f-head);font-weight:400;font-size:20px}
+.rung h3{margin:4px 0 6px;font-family:var(--f-head);font-weight:400;font-size:20px}
 .rung p{margin:0;font-size:14px;color:var(--ink-2)}
 .rung .you{margin-top:8px;font-size:13px;font-weight:700;color:var(--teal)}
 .redlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;padding:0;list-style:none}
@@ -370,6 +394,8 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 </style>
 </head>
 <body>
+<a class="skip" href="#app" onclick="event.preventDefault();document.getElementById('app').focus()">דלגו לתוכן</a>
+<div class="sr" aria-live="polite" id="announcer"></div>
 <svg id="thread" viewBox="0 0 34 1000" preserveAspectRatio="none" aria-hidden="true">
   <defs><mask id="tm"><path id="threadMask" d="" stroke="#fff" stroke-width="6" fill="none"/></mask></defs>
   <path id="threadPath" d="" stroke="#D23F2A" stroke-width="2.6" fill="none" stroke-dasharray="9 7" stroke-linecap="round" mask="url(#tm)"/>
@@ -389,16 +415,26 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
       <a href="#/prices">כמה זה עולה?</a>
       <a href="#/join">הצטרפות לתופרות</a>
     </nav>
+    <button class="a11y-btn" id="a11yBtn" aria-expanded="false" aria-controls="a11yPanel" aria-label="תפריט נגישות"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="#1A1930"><circle cx="12" cy="4" r="2.2"/><path d="M4 7.5l8 1.5 8-1.5.5 2-6 1.3V14l2.6 7-2 .8L12 15.5 8.9 21.8l-2-.8L9.5 14v-3.2l-6-1.3z"/></svg></button>
   </div>
 </header>
 
+<div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="תפריט נגישות" hidden>
+  <h2>נגישות</h2>
+  <button data-a="a-big" aria-pressed="false">הגדלת טקסט <span aria-hidden="true">A+</span></button>
+  <button data-a="a-contrast" aria-pressed="false">ניגודיות גבוהה <span aria-hidden="true">◐</span></button>
+  <button data-a="a-links" aria-pressed="false">הדגשת קישורים <span aria-hidden="true">🔗</span></button>
+  <button data-a="a-still" aria-pressed="false">עצירת אנימציות <span aria-hidden="true">⏸</span></button>
+  <button data-a="a-readable" aria-pressed="false">גופן קריא <span aria-hidden="true">Aa</span></button>
+  <p style="margin:10px 0 0;font-size:14px"><a href="#/accessibility">הצהרת נגישות</a></p>
+</div>
 <main id="app" tabindex="-1"></main>
 
 <footer>
   <div class="wrap">
-    <div><b style="font-family:var(--f-display);font-size:28px;color:var(--ink)">חוט מקשר</b><br>מדריך תופרות ותופרים. <span class="sponsor"><i></i> בחסות תפר החיים</span></div>
+    <div><b style="font-family:var(--f-display);font-size:28px;color:var(--ink)">חוט מקשר</b><br>מדריך תופרות ותופרים. <span class="sponsor"><i></i> מופעל על ידי תפר החיים</span></div>
     <div>זה דף הדגמה. כל השמות, הביקורות והמחירים הם <b>דוגמה בלבד</b>.<br>תמונות הבדים והקישורים: <a href="https://teferahaim.co.il/?utm_source=chut-mekasher&utm_medium=referral&utm_campaign=demo" target="_blank" rel="noopener">teferahaim.co.il</a></div>
-    <div><a href="#/about">אודות ושקיפות</a><br><a href="#/terms">תקנון ומדיניות איכות</a></div>
+    <div><a href="#/about">אודות ושקיפות</a><br><a href="#/terms">תקנון ומדיניות איכות</a><br><a href="#/accessibility">הצהרת נגישות</a></div>
   </div>
 </footer>
 
@@ -506,11 +542,11 @@ function tagCard(t){
   const sc=t.score?`<span class="num">${t.score.toFixed(1)}</span>${needles(t.score)}<small>${t.rc} ביקורות מאומתות</small>`:`<span class="pill new">חדשה באתר</span><small>עוד אין ביקורות</small>`;
   return `<div class="tag-wrap reveal"><a class="tag" href="#/t/${t.id}">
    <span class="demo-flag">דוגמה</span>
-   <div class="who"><span class="avatar" style="${fabBg(t.fab[0],1)}">${esc(t.n[0])}</span>
+   <div class="who"><span class="avatar" aria-hidden="true" style="${fabBg(t.fab[0],1)}">${esc(t.n[0])}</span>
      <div><h3>${esc(t.n)}</h3><div class="place">${cityN(t.city)} · ${esc(t.area)}</div></div></div>
    <div class="score">${sc}</div>
    <div class="pills"><span class="pill warm">${PLACE[t.place]}</span>${t.cats.slice(0,2).map(c=>`<span class="pill">${catN(c)}</span>`).join("")}</div>
-   <div class="mini-swatches">${t.fab.slice(0,4).map((f,i)=>`<span style="${fabBg(f,i)}" title="${esc(f)}"></span>`).join("")}</div>
+   <div class="mini-swatches" aria-hidden="true">${t.fab.slice(0,4).map((f,i)=>`<span style="${fabBg(f,i)}" title="${esc(f)}"></span>`).join("")}</div>
   </a></div>`;
 }
 
@@ -525,7 +561,7 @@ function threadMap(active){
       <circle class="k" cx="${c.x}" cy="${c.y}" r="${n?5.5:2.6}" fill="${n?(on?"#0E6A64":"#D23F2A"):"#B9AC93"}" stroke="#FBF6EC" stroke-width="1.5"/>
       ${n?`<text class="count" x="${c.x}" y="${c.y+2.8}" text-anchor="middle">${n}</text>`:""}
       <text x="${c.x+lx}" y="${c.y+3.2}" text-anchor="${anchor}">${c.n}</text></g>`}).join("");
-  return `<div class="map"><h3>החוט שעובר בכל הארץ</h3>
+  return `<div class="map"><h2 class="maph">החוט שעובר בכל הארץ</h2>
    <svg viewBox="-30 0 150 405" role="img" aria-label="מפת ערים עם תופרות">
     <path d="${d}" fill="none" stroke="#1A1930" stroke-opacity=".18" stroke-width="6" stroke-linecap="round"/>
     <path d="${d}" fill="none" stroke="#D23F2A" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="90" to="0" dur="6s" repeatCount="indefinite"/></path>
@@ -580,9 +616,9 @@ V.home=()=>`
 <section><div class="wrap">
   <h2 class="h2">איך זה עובד</h2><p class="sub">שלושה צעדים. אנחנו לא שומרים את הטלפון שלכם.</p>
   <div class="steps">
-    <div class="step"><h4>מוצאים</h4><p>בוחרים עיר וסוג עבודה. רואים תמונות עבודות, ציון לפי 5 מדדים וכל הביקורות, גם הרעות.</p></div>
-    <div class="step"><h4>שולחים וואטסאפ</h4><p>לחיצה אחת פותחת שיחה ישירה עם התופרת. בהודעה יש קוד פנייה, למשל <span class="code-chip">#T4821</span>.</p></div>
-    <div class="step"><h4>מדרגים</h4><p>רק מי שיש לו קוד פנייה יכול לכתוב ביקורת. כך כל ביקורת באה מלקוח אמיתי.</p></div>
+    <div class="step"><h3>מוצאים</h3><p>בוחרים עיר וסוג עבודה. רואים תמונות עבודות, ציון לפי 5 מדדים וכל הביקורות, גם הרעות.</p></div>
+    <div class="step"><h3>שולחים וואטסאפ</h3><p>לחיצה אחת פותחת שיחה ישירה עם התופרת. בהודעה יש קוד פנייה, למשל <span class="code-chip">#T4821</span>.</p></div>
+    <div class="step"><h3>מדרגים</h3><p>רק מי שיש לו קוד פנייה יכול לכתוב ביקורת. כך כל ביקורת באה מלקוח אמיתי.</p></div>
   </div>
   ${note("הערת אפיון","זה המנגנון של מידרג, בלי לשמור טלפון: <b>הקוד</b> מחליף את אימות הנייד. כסף לא עובר דרך האתר.",true)}
 </div></section>
@@ -593,7 +629,7 @@ V.home=()=>`
 <section><div class="wrap">
   <a href="#/inspiration/purim" style="text-decoration:none;display:block" class="insp-hero">
     <p class="kicker" style="color:var(--mustard)">השראה · פורים 2027</p>
-    <h1>שש צורות.<br>אינסוף תחפושות.</h1>
+    <h2>שש צורות.<br>אינסוף תחפושות.</h2>
     <p>טוניקה, שכמייה, גלימה, חצאית עיגול, טול ושמלה ארוכה. כמה בד צריך, איזה בד, ומי תתפור לכם.</p>
     <span class="btn btn-red" style="position:relative">לעמוד ההשראה</span>
   </a>
@@ -605,7 +641,7 @@ V.home=()=>`
 
 function postCard(p){
   return `<a class="post reveal" href="#/board/${p.id}"><span class="offers">${p.offers} הצעות</span>
-   <div class="ph" style="${fabBg(p.fab,p.fi)}"></div><h4>${esc(p.t)}</h4>
+   <div class="ph" role="img" aria-label="תמונה שצירף המפרסם" style="${fabBg(p.fab,p.fi)}"></div><h3>${esc(p.t)}</h3>
    <div class="meta"><span class="pill">${cityN(p.city)}</span><span class="pill warm">${p.when}</span><span class="pill ink"><bdi dir="ltr">${p.budget}</bdi></span></div>
    <small style="color:var(--muted);display:block;margin-top:8px">${p.age} · נמחק אוטומטית אחרי 30 יום</small></a>`;
 }
@@ -628,12 +664,13 @@ V.search=q=>{
    <p class="sub">${list.length} תופרות · ממוינות לפי ציון ומספר ביקורות</p>
    <div class="layout">
     <aside class="side">
-      <div class="panel"><h4>סוג עבודה</h4><div class="chips">${CATS.map(c=>`<a class="chip${c.s===cat?" on":""}" href="${link("cat",c.s===cat?"":c.s)}">${c.n}</a>`).join("")}</div></div>
-      <div class="panel"><h4>איפה עובדים</h4><div class="chips">${Object.entries(PLACE).map(([k,v])=>`<a class="chip${k===place?" on":""}" href="${link("place",k===place?"":k)}">${v.split(" · ")[0]}</a>`).join("")}</div></div>
+      <div class="panel"><h2>סוג עבודה</h2><div class="chips">${CATS.map(c=>`<a class="chip${c.s===cat?" on":""}" href="${link("cat",c.s===cat?"":c.s)}">${c.n}</a>`).join("")}</div></div>
+      <div class="panel"><h2>איפה עובדים</h2><div class="chips">${Object.entries(PLACE).map(([k,v])=>`<a class="chip${k===place?" on":""}" href="${link("place",k===place?"":k)}">${v.split(" · ")[0]}</a>`).join("")}</div></div>
       ${threadMap(city)}
-      <div class="pricebox"><h4>מחירים ממוצעים${city?" ב"+cityN(city):""}</h4><ul>${PRICES.slice(0,5).map(p=>`<li>${p.j}<b>₪${p.mid}</b></li>`).join("")}</ul><small style="opacity:.7">נתוני דוגמה</small></div>
+      <div class="pricebox"><h2 style="font-family:var(--f-head);font-weight:400;font-size:19px;margin:0 0 10px;color:var(--mustard)">מחירים ממוצעים${city?" ב"+cityN(city):""}</h2><ul>${PRICES.slice(0,5).map(p=>`<li>${p.j}<b>₪${p.mid}</b></li>`).join("")}</ul><small style="opacity:.7">נתוני דוגמה</small></div>
     </aside>
     <div>
+      <h2 class="sr">תוצאות</h2>
       ${note("הערת אפיון","זה <b>העמוד החשוב לגוגל ולבינה מלאכותית</b>: עמוד לכל עיר × תחום, עם כותרת כמו <b>\"תיקוני בגדים בבאר שבע\"</b>, מחירון מקומי וסימון Schema.")}
       ${list.length?`<div class="tags">${list.map(tagCard).join("")}</div>`:`<div class="empty"><p style="font-family:var(--f-head);font-size:24px;color:var(--ink)">עוד אין כאן תופרות.</p><p>פרסמו מודעה בלוח, ותופרות מהאזור יקבלו התראה.</p><a class="btn btn-red" href="#/board/new">לפרסם מודעה</a></div>`}
     </div>
@@ -646,7 +683,7 @@ V.tailor=id=>{
   return `<div class="wrap">
    <p class="crumbs"><a href="#/">ראשי</a> › <a href="#/search?city=${t.city}">${cityN(t.city)}</a> › ${esc(t.n)}</p>
    <div class="pro-hero">
-    <div class="gallery">${t.fab.slice(0,3).map((f,i)=>`<figure style="${fabBg(f,i)}"><figcaption>${["עבודה אחרונה","פרט גימור","לפני ואחרי"][i]} · ${f}</figcaption></figure>`).join("")}</div>
+    <div class="gallery">${t.fab.slice(0,3).map((f,i)=>`<figure role="img" aria-label="${["עבודה אחרונה","פרט גימור","לפני ואחרי"][i]}: ${f}" style="${fabBg(f,i)}"><figcaption aria-hidden="true">${["עבודה אחרונה","פרט גימור","לפני ואחרי"][i]} · ${f}</figcaption></figure>`).join("")}</div>
     <div>
       <span class="pill ink">דוגמה · לא תופרת אמיתית</span>
       <h1 class="pro-name">${esc(t.n)}</h1>
@@ -680,7 +717,7 @@ V.board=()=>`<div class="wrap">
    <a class="btn btn-red" href="#/board/new">פרסמו מודעה</a></div>
   ${note("הערת אפיון","אין טלפונים גלויים בלוח. המפרסם מקבל <b>קישור פרטי</b> ורואה שם את ההצעות. הכול נמחק אחרי 30 יום.")}
   <div class="chips" style="margin:10px 0 26px">${["הכול","תחפושות","תיקונים","ערב","בית"].map((c,i)=>`<button class="chip" aria-pressed="${i===0}">${c}</button>`).join("")}</div>
-  <div class="board">${POSTS.map(postCard).join("")}</div></div>`;
+  <h2 class="sr">כל המודעות</h2><div class="board">${POSTS.map(postCard).join("")}</div></div>`;
 
 V.post=id=>{
   const p=POSTS.find(x=>x.id===id)||POSTS[0];
@@ -703,19 +740,20 @@ V.post=id=>{
    </div></section></div>`;
 };
 
-V.newpost=()=>`<div class="wrap" style="max-width:760px">
-  <p class="kicker" style="margin-top:30px">פרסום מודעה</p><h1 class="pro-name">צלמו. תארו. קבלו הצעות.</h1>
+V.newpost=(q=new URLSearchParams())=>{const g=k=>esc(q.get(k)||""),fromFb=q.get("src")==="fb",city=q.get("city")||"";return `<div class="wrap" style="max-width:760px">
+  <p class="kicker" style="margin-top:30px">פרסום מודעה</p><h1 class="pro-name">${fromFb?"המודעה שלכם כבר מוכנה.":"צלמו. תארו. קבלו הצעות."}</h1>
+  ${fromFb?`<div class="club" style="cursor:default;margin-bottom:18px;border-color:var(--teal);background:var(--teal-soft)"><span aria-hidden="true" style="font-size:26px">✂</span><span><b>הכנו את המודעה לפי מה שכתבתם בקבוצה</b>בדקו שהכול נכון, הוסיפו מייל ולחצו "פרסמו". זה הכול.<small>לא פרסמנו כלום בשמכם. המודעה עולה רק אחרי הלחיצה שלכם.</small></span></div>`:""}
   <form class="form" id="postForm">
    <label class="drop" id="drop"><span><b style="font-family:var(--f-head);font-size:22px">צלמו את הבגד או העלו תמונה להשראה</b><br><small>התמונה נשארת בדפדפן בהדגמה הזו</small></span><input type="file" accept="image/*" id="photo" aria-label="תמונה"></label>
-   <label class="field"><span>מה צריך?</span><input class="input" required placeholder="לדוגמה: תחפושת אליס לבת 7"></label>
-   <label class="field"><span>פרטים</span><textarea class="input" placeholder="מידות, צבע, האם יש כבר בד…"></textarea></label>
+   <label class="field"><span>מה צריך?</span><input class="input" required placeholder="לדוגמה: תחפושת אליס לבת 7" value="${g("t")}"></label>
+   <label class="field"><span>פרטים</span><textarea class="input" placeholder="מידות, צבע, האם יש כבר בד…">${g("d")}</textarea></label>
    <div class="two">
-    <label class="field"><span>עיר</span><select class="input">${CITIES.map(c=>`<option>${c.n}</option>`).join("")}</select></label>
+    <label class="field"><span>עיר</span><select class="input">${CITIES.map(c=>`<option${c.s===city?" selected":""}>${c.n}</option>`).join("")}</select></label>
     <label class="field"><span>עד מתי?</span><input class="input" type="date"></label>
    </div>
    <div class="two">
-    <label class="field"><span>תקציב (לא חובה)</span><input class="input" placeholder="₪"></label>
-    <label class="field"><span>יש כבר בד?</span><select class="input"><option>עוד לא, אשמח להמלצה</option><option>כן, יש לי</option></select></label>
+    <label class="field"><span>תקציב (לא חובה)</span><input class="input" placeholder="₪" value="${g("b")}"></label>
+    <label class="field"><span>יש כבר בד?</span><select class="input"><option>עוד לא, אשמח להמלצה</option><option${q.get("fab")==="yes"?" selected":""}>כן, יש לי</option></select></label>
    </div>
    <label class="field"><span>מייל לעדכון כשתופרת עונה <span class="req">*</span></span><input class="input" type="email" required placeholder="name@example.com" style="direction:ltr;text-align:right"><small>רק לעדכונים על המודעה. נמחק עם המודעה אחרי 30 יום.</small></label>
    <label class="check"><input type="checkbox" required> הבנתי שהמודעה, התמונה וההצעות יימחקו אוטומטית אחרי 30 יום.</label>
@@ -725,13 +763,13 @@ V.newpost=()=>`<div class="wrap" style="max-width:760px">
   </form>
   ${note("הערת אפיון","<b>שני מיילים, שתי מטרות.</b> מייל השירות (\"תופרת ענתה\") נמחק אחרי 30 יום. רק מי שסימן את התיבה הצהובה עובר למועדון של תפר החיים. מי שענה \"עוד אין לי בד\" הוא הליד הכי חם.")}
   ${note("הערת אפיון","הגנה מבוטים (Turnstile), הקטנת תמונה ומחיקת נתוני מיקום מהתמונה לפני שמירה.",true)}
- </div>`;
+ </div>`};
 
 V.inspiration=()=>`<div class="wrap">
   <div class="insp-hero"><p class="kicker" style="color:var(--mustard)">השראה · פורים 2027 · 23 במרץ</p><h1>שש צורות.<br>אינסוף תחפושות.</h1>
    <p>כל תחפושת טובה מתחילה מצורה פשוטה. בחרו צורה, ראו כמה בד צריך, ומצאו תופרת שתעשה את זה.</p></div>
   ${note("הערת אפיון","ערכות לפי <b>צורה</b> ולא לפי דמות (מחקר פורים). שם של דמות מוגנת בכותרת = סיכון משפטי. כמויות הבד הן הערכה.")}
-  <section><div class="kits">${KITS.map((k,i)=>`<article class="kit reveal" style="animation-delay:${i*.06}s">
+  <section><h2 class="sr">ערכות לפי צורה</h2><div class="kits">${KITS.map((k,i)=>`<article class="kit reveal" style="animation-delay:${i*.06}s">
     <div class="piece"><span class="pn">גזרה ${String(i+1).padStart(2,"0")} · ${k.lvl}</span>${piece(k.shape)}</div>
     <div class="body"><h3>${k.n}</h3><span class="m"><bdi dir="ltr">${k.m}</bdi> ${k.u||"מטר בד"} · הערכה</span><p style="margin:0;color:var(--ink-2)">${k.tip}</p>
      <div class="sw">${[0,1,2,3].map(j=>{const f=fab(k.fab,j);return f?`<a href="${f.u}${UTM}" target="_blank" rel="noopener" style="background-image:url('${f.i}')" title="${esc(f.n)} · ₪${f.p}" aria-label="${esc(f.n)}"></a>`:""}).join("")}</div>
@@ -778,17 +816,17 @@ V.join=()=>`<div class="wrap">
      <label class="check"><input type="checkbox" required> <span>אני מסכים/ה לפרסום הפרטים בפרופיל הציבורי. <span class="req">*</span></span></label>
      <label class="check"><input type="checkbox" required> <span>אני מסכים/ה לקבל במייל פניות והצעות עבודה מלקוחות. <span class="req">*</span></span></label>
      <label class="check"><input type="checkbox" required> <span>ידוע לי שהאתר לא צד לעסקה ולא ממליץ. הלקוחות מדרגים, ויש <a href="#/terms">מדיניות איכות</a>. <span class="req">*</span></span></label>
-     <label class="club"><input type="checkbox"><span><b>המועדון המקצועי של תפר החיים: 10% קבוע על בדים</b>וגם קרדיט על לקוחות שקונים עם הקופון שלך, ועדכונים על בדים חדשים במייל.<span class="ad">פרסומת</span><small>לא חובה. ההופעה במדריך חינם גם בלי זה. אפשר להסיר בכל רגע.</small></span></label>
+     <label class="club"><input type="checkbox" checked><span><b>המועדון המקצועי של תפר החיים: 10% קבוע על בדים</b>וגם קרדיט על לקוחות שקונים עם הקופון שלך, ועדכונים על בדים חדשים במייל.<span class="ad">פרסומת</span><small>לא רוצים? הורידו את הסימון. ההופעה במדריך חינם גם בלי זה, ואפשר להסיר בכל רגע.</small></span></label>
      <button class="btn btn-red">שלחו לאישור</button>
     </form></div>
-   <div style="position:sticky;top:90px"><p class="kicker" style="font-size:26px">כך הפרופיל שלכם ייראה:</p><div id="jPreview"></div>
+   <div style="position:sticky;top:90px"><h2 class="kicker" style="font-size:26px;font-weight:700">כך הפרופיל שלכם ייראה:</h2><div id="jPreview"></div>
     ${note("הערת אפיון","אחרי השליחה: טיוטת פרופיל נוצרת אוטומטית, ואנחנו לוחצים <b>\"אשר\"</b>. העריכה אחר כך עם קישור במייל, בלי סיסמה.",true)}
-    ${note("למה הדיוור לא חובה?","חוק הספאם דורש הסכמה <b>מפורשת</b>, ולפי מקורות משניים היא לא יכולה להיות תנאי להרשמה. גם הסכמה שהיא חובה ניתנת לביטול בכל רגע. הפיצוי: עד ₪1,000 להודעה. לכן <b>לא מחייבים, אלא נותנים סיבה</b>: 10% קבוע וקרדיט. לבדוק עם עורך דין.")}</div>
+    ${note("הערת אפיון: תיבת המועדון","<b>מסומנת מראש, ואפשר להוריד</b> (החלטת Ofir). לא חובה להצטרפות. המייל הראשון מאשר את ההצטרפות וכולל קישור הסרה. אצל לקוחות התיבה לא מסומנת.")}</div>
   </div></div>`;
 
 V.about=()=>`<div class="wrap" style="max-width:900px">
   <p class="kicker" style="margin-top:30px">אודות ושקיפות</p><h1 class="pro-name">מי אנחנו, ומה אנחנו לא שומרים.</h1>
-  <p style="font-size:19px">"חוט מקשר" הוא מדריך תופרות ותופרים <b>בחסות תפר החיים</b>, חנות בדים. אנחנו לא ממליצים על אף תופרת. הלקוחות מדרגים. הכסף עובר ישירות בין הלקוח לתופרת, ואנחנו לא צד לעסקה.</p>
+  <p style="font-size:19px">"חוט מקשר" הוא מדריך תופרות ותופרים <b>שמופעל על ידי תפר החיים</b>, חנות בדים. אנחנו לא ממליצים על אף תופרת. הלקוחות מדרגים. הכסף עובר ישירות בין הלקוח לתופרת, ואנחנו לא צד לעסקה.</p>
   <h2 class="h2" style="margin-top:30px">איך מחושב הציון</h2>
   <p>ממוצע 50 הביקורות האחרונות, לפי 5 מדדים: ${CRIT.join(", ")}. כל הביקורות מוצגות עם תאריך. אפשר לדווח על ביקורת שנראית מזויפת.</p>
   <h2 class="h2" style="margin-top:30px">מה נשמר ולכמה זמן</h2>
@@ -812,38 +850,63 @@ V.terms=()=>`<div class="wrap" style="max-width:1000px">
   <h2 class="h2" style="margin-top:20px">כשיש בעיית איכות: ארבעה שלבים</h2>
   <p class="sub">כל שלב כולל הודעה פרטית וזכות תגובה. המספרים לדוגמה, וכדאי לכייל אותם בפיילוט.</p>
   <div class="ladder">
-   <div class="rung" style="--c:#E7B23A"><h4>תשומת לב</h4><p>ציון מתחת ל־3.8 אחרי 8 ביקורות, או 2 תלונות מאומתות ב־90 יום.</p><div class="you">↩ הודעה פרטית. אפשר להגיב ולתקן.</div></div>
-   <div class="rung" style="--c:#E08A2E"><h4>תקופת שיפור</h4><p>בלי שיפור אחרי 60 יום, הפרופיל יורד לתחתית הרשימה.</p><div class="you">↩ אפשר לבקש שיחה ולהראות תיקונים.</div></div>
-   <div class="rung" style="--c:#D23F2A"><h4>השעיה</h4><p>ציון מתחת ל־3.3, או 4 תלונות מאומתות ב־90 יום. הפרופיל מוסתר.</p><div class="you">↩ ערעור תוך 14 יום.</div></div>
-   <div class="rung" style="--c:#1A1930"><h4>הוצאה</h4><p>בלי שיפור, או שהערעור נדחה. הפרופיל נמחק.</p><div class="you">↩ בקשה חוזרת אחרי 6 חודשים.</div></div>
+   <div class="rung" style="--c:#E7B23A"><h3>תשומת לב</h3><p>ציון מתחת ל־3.8 אחרי 8 ביקורות, או 2 תלונות מאומתות ב־90 יום.</p><div class="you">↩ הודעה פרטית. אפשר להגיב ולתקן.</div></div>
+   <div class="rung" style="--c:#E08A2E"><h3>תקופת שיפור</h3><p>בלי שיפור אחרי 60 יום, הפרופיל יורד לתחתית הרשימה.</p><div class="you">↩ אפשר לבקש שיחה ולהראות תיקונים.</div></div>
+   <div class="rung" style="--c:#D23F2A"><h3>השעיה</h3><p>ציון מתחת ל־3.3, או 4 תלונות מאומתות ב־90 יום. הפרופיל מוסתר.</p><div class="you">↩ ערעור תוך 14 יום.</div></div>
+   <div class="rung" style="--c:#1A1930"><h3>הוצאה</h3><p>בלי שיפור, או שהערעור נדחה. הפרופיל נמחק.</p><div class="you">↩ בקשה חוזרת אחרי 6 חודשים.</div></div>
   </div>
   <h2 class="h2" style="margin-top:30px">הוצאה מיידית</h2>
   <p class="sub">עם הודעה בכתב, סיבה וזכות ערעור תוך 14 יום.</p>
-  <ul class="redlist"><li>ביקורות מזויפות או לחץ על לקוח למחוק ביקורת</li><li>הונאה: כסף בלי עבודה, בגדים שנעלמו</li><li>הטרדה, איומים או אפליה</li><li>מידע כוזב בפרופיל או תמונות של אחרים</li><li>פרסום כוזב או מבזה על האתר או על נותן החסות</li><li>פעילות לא חוקית</li></ul>
+  <ul class="redlist"><li>ביקורות מזויפות או לחץ על לקוח למחוק ביקורת</li><li>הונאה: כסף בלי עבודה, בגדים שנעלמו</li><li>הטרדה, איומים או אפליה</li><li>מידע כוזב בפרופיל או תמונות של אחרים</li><li>פרסום כוזב או מבזה על האתר או על תפר החיים</li><li>פעילות לא חוקית</li></ul>
   <h2 class="h2" style="margin-top:30px">הסעיף על פגיעה במוניטין</h2>
-  <div class="clause">המפעיל רשאי להפסיק את ההשתתפות של בעל מקצוע שפרסם, בכל ערוץ, טענות עובדתיות כוזבות או תוכן מבזה על האתר, על המפעיל או על נותן החסות, או שפעל באופן שפוגע במוניטין שלהם. לפני ההפסקה נשלח הודעה בכתב, ובעל המקצוע רשאי להגיב תוך 7 ימים.</div>
+  <div class="clause">המפעיל (תפר החיים) רשאי להפסיק את ההשתתפות של בעל מקצוע שפרסם, בכל ערוץ, טענות עובדתיות כוזבות או תוכן מבזה על האתר או על המפעיל, או שפעל באופן שפוגע במוניטין שלהם. לפני ההפסקה נשלח הודעה בכתב, ובעל המקצוע רשאי להגיב תוך 7 ימים.</div>
   ${note("למה לא \"כל ביקורת על תפר החיים\"?","סעיף רחב מדי נראה כמו השתקה, פוגע באמינות של מדריך \"ניטרלי\", ועלול להיחשב <b>תנאי מקפח</b> בחוזה אחיד. הסעיף חל רק על תופרות. <b>ביקורות של לקוחות לא נמחקות</b> בגלל שהן מזכירות את תפר החיים.",true)}
+  <h2 class="h2" style="margin-top:30px">מועדון ודיוור לתופרות</h2>
+  <p>תופרת שלא הורידה את הסימון בתיבת המועדון מצטרפת למועדון המקצועי של תפר החיים ומקבלת עדכונים והטבות במייל. כל הודעה מסומנת "פרסומת" וכוללת קישור הסרה. ההסרה לא משפיעה על ההופעה במדריך.</p>
+  ${note("הערת אפיון","החלטת Ofir: התיבה <b>מסומנת מראש לתופרות בלבד</b>. להקטנת הסיכון: מייל אישור ראשון עם קישור הסרה, ותיעוד מה היה מסומן ברגע השליחה. בשלב המשפטי: לבדוק.")}
   <h2 class="h2" style="margin-top:30px">בדיקה מול החוק הישראלי</h2>
   <div class="law">
-   <div><b>חוק הגנת הצרכן, סעיף 2</b><span>אין הטעיה: שורת "בחסות תפר החיים" ועמוד שקיפות.</span><span class="risk lo">נמוך</span></div>
+   <div><b>חוק הגנת הצרכן, סעיף 2</b><span>אין הטעיה: שורת "מופעל על ידי תפר החיים" ועמוד שקיפות.</span><span class="risk lo">נמוך</span></div>
    <div><b>הנחיות הרשות על ביקורות</b><span>ביקורת רק עם קוד פנייה, הכול מוצג עם תאריך, כפתור דיווח.</span><span class="risk lo">נמוך</span></div>
    <div><b>חוק החוזים האחידים</b><span>עילות הסרה מוגדרות, התראה, ערעור, 30 יום לפני שינוי תקנון. לא "שיקול דעת בלעדי".</span><span class="risk md">בינוני</span></div>
-   <div><b>חוק התקשורת, סעיף 30א</b><span>דיוור רק בתיבה נפרדת שלא מסומנת מראש. "פרסומת" בנושא. הסרה בלחיצה.</span><span class="risk hi">גבוה אם חובה</span></div>
+   <div><b>חוק התקשורת, סעיף 30א</b><span>לקוחות: תיבה נפרדת, לא מסומנת. תופרות: תיבה מסומנת מראש שאפשר להוריד, מייל אישור עם הסרה, "פרסומת" בנושא.</span><span class="risk hi">גבוה בתופרות</span></div>
    <div><b>חוק הגנת הפרטיות, תיקון 13</b><span>מטרה לכל מידע, מחיקה אוטומטית, מדיניות פרטיות, אבטחת מידע.</span><span class="risk md">בינוני</span></div>
    <div><b>חוק איסור לשון הרע</b><span>סינון אוטומטי, דיווח, הסרה מהירה של תוכן פוגעני.</span><span class="risk md">בינוני</span></div>
-   <div><b>תקנות נגישות השירות</b><span>אתר נגיש לפי ת"י 5568 והצהרת נגישות.</span><span class="risk md">בינוני</span></div>
+   <div><b>תקנות נגישות השירות</b><span>קוד נגיש, תפריט נגישות ו<a href="#/accessibility">הצהרת נגישות</a>. חסר: רכז נגישות ובדיקה עם קורא מסך.</span><span class="risk lo">נמוך</span></div>
   </div>
  </div>`;
 
+V.accessibility=()=>`<div class="wrap" style="max-width:860px">
+  <p class="kicker" style="margin-top:30px">הצהרת נגישות</p><h1 class="pro-name">האתר בשביל כולם.</h1>
+  <p style="font-size:19px">תפר החיים, המפעילה של "חוט מקשר", רואה חשיבות בשירות שווה לכל אדם, גם לאנשים עם מוגבלות. האתר נבנה לפי תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ולפי תקן ישראלי 5568 (רמה AA).</p>
+  ${note("הערת אפיון","זו טיוטה. לפני ההשקה: למנות רכז נגישות, לבדוק עם קורא מסך, ולעדכן את התאריך והפרטים.")}
+  <h2 class="h2" style="margin-top:24px">מה עשינו באתר</h2>
+  <ul class="redlist" style="--x:0">
+   <li style="border-color:var(--teal)">ניווט מלא במקלדת, עם מסגרת פוקוס בולטת</li>
+   <li style="border-color:var(--teal)">קישור "דלגו לתוכן" בראש הדף</li>
+   <li style="border-color:var(--teal)">התאמה לקוראי מסך: כותרות, תוויות וטקסט חלופי</li>
+   <li style="border-color:var(--teal)">הודעה לקורא מסך בכל מעבר מסך</li>
+   <li style="border-color:var(--teal)">ניגודיות צבעים לפי רמה AA</li>
+   <li style="border-color:var(--teal)">התאמה לטלפון ולהגדלת תצוגה עד 200%</li>
+   <li style="border-color:var(--teal)">כיבוד הגדרת "הפחתת תנועה" במכשיר</li>
+   <li style="border-color:var(--teal)">תפריט נגישות: טקסט גדול, ניגודיות, קישורים, עצירת אנימציות, גופן קריא</li>
+  </ul>
+  <h2 class="h2" style="margin-top:24px">מה עוד לא נגיש</h2>
+  <p>תמונות שבעלי מקצוע ולקוחות מעלים לא תמיד כוללות תיאור מלא. אנחנו מבקשים מהם להוסיף תיאור, ומוסיפים תיאור כללי כשאין.</p>
+  <h2 class="h2" style="margin-top:24px">נתקלתם בבעיה?</h2>
+  <div class="panel"><p style="margin:0"><b>רכז/ת הנגישות:</b> [שם]<br><b>טלפון:</b> [טלפון]<br><b>מייל:</b> [מייל]<br>נחזור אליכם תוך 5 ימי עסקים.</p></div>
+  <p style="color:var(--muted);margin-top:16px">תאריך עדכון ההצהרה: [תאריך]. זו הדגמה, ולכן הפרטים חסרים.</p>
+ </div>`;
+
 /* ============ ROUTER ============ */
-const TOUR=[["#/","דף הבית"],["#/search?city=beer-sheva&cat=tikunim","עיר × תחום"],["#/t/miriam-studio","פרופיל תופרת"],["#/t/shir-new","תופרת חדשה"],["#/board","לוח מודעות"],["#/board/p1","הצעות למודעה"],["#/board/new","פרסום מודעה"],["#/inspiration/purim","השראה: פורים"],["#/prices","מחירון"],["#/review/T4821","כתיבת ביקורת"],["#/join","הצטרפות"],["#/terms","תקנון ואיכות"],["#/about","שקיפות"]];
+const TOUR=[["#/","דף הבית"],["#/search?city=beer-sheva&cat=tikunim","עיר × תחום"],["#/t/miriam-studio","פרופיל תופרת"],["#/t/shir-new","תופרת חדשה"],["#/board","לוח מודעות"],["#/board/p1","הצעות למודעה"],["#/board/new","פרסום מודעה"],["#/board/new?src=fb&t=%D7%AA%D7%97%D7%A4%D7%95%D7%A9%D7%AA%20%D7%90%D7%9C%D7%99%D7%A1%20%D7%9C%D7%91%D7%AA%207&d=%D7%A9%D7%9E%D7%9C%D7%94%20%D7%9B%D7%97%D7%95%D7%9C%D7%94%20%D7%A2%D7%9D%20%D7%A1%D7%99%D7%A0%D7%A8%20%D7%9C%D7%91%D7%9F%2C%20%D7%A2%D7%93%20%D7%A4%D7%95%D7%A8%D7%99%D7%9D&city=ashdod&b=150-250","מודעה מוכנה מפייסבוק"],["#/inspiration/purim","השראה: פורים"],["#/prices","מחירון"],["#/review/T4821","כתיבת ביקורת"],["#/join","הצטרפות"],["#/terms","תקנון ואיכות"],["#/about","שקיפות"],["#/accessibility","נגישות"]];
 function route(){
   const h=location.hash||"#/";const [path,qs]=h.slice(1).split("?");const q=new URLSearchParams(qs||"");const parts=path.split("/").filter(Boolean);
   let html;
   if(!parts.length)html=V.home();
   else if(parts[0]==="search"||parts[0]==="tofrot")html=V.search(q);
   else if(parts[0]==="t")html=V.tailor(parts[1]);
-  else if(parts[0]==="board"&&parts[1]==="new")html=V.newpost();
+  else if(parts[0]==="board"&&parts[1]==="new")html=V.newpost(q);
   else if(parts[0]==="board"&&parts[1])html=V.post(parts[1]);
   else if(parts[0]==="board")html=V.board();
   else if(parts[0]==="inspiration")html=V.inspiration();
@@ -852,8 +915,12 @@ function route(){
   else if(parts[0]==="join")html=V.join();
   else if(parts[0]==="about")html=V.about();
   else if(parts[0]==="terms")html=V.terms();
+  else if(parts[0]==="accessibility")html=V.accessibility();
   else html=V.home();
   const app=$("#app");app.innerHTML=html;window.scrollTo({top:0,behavior:"instant"});
+  const h1=app.querySelector("h1");const ttl=h1?h1.innerText.replace(/\s+/g," ").trim():"חוט מקשר";
+  document.title=ttl+" · חוט מקשר (הדגמה)";
+  if(route.loaded){$("#announcer").textContent="עברתם למסך: "+ttl;app.focus({preventScroll:true})}route.loaded=true;
   document.querySelectorAll(".top nav a").forEach(a=>a.toggleAttribute("aria-current",h.startsWith(a.getAttribute("href").split("?")[0])));
   $("#tourChips").innerHTML=TOUR.map(([u,n])=>`<a href="${u}"${(u===h||(u!=="#/"&&h.split("?")[0]===u.split("?")[0]))?' aria-current="page"':""}>${n}</a>`).join("");
   const cur=$("#tourChips [aria-current]");if(cur)cur.scrollIntoView({inline:"center",block:"nearest"});
@@ -867,7 +934,7 @@ function bind(app){
     const grp=b.parentElement;if(grp.id==="jCats"){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")}
     else grp.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
     if(grp.id==="jCats"||grp.id==="jPlace")joinPreview()}));
-  app.querySelectorAll(".rate .opts").forEach(o=>o.querySelectorAll("button").forEach((b,i,all)=>b.addEventListener("click",()=>all.forEach((x,j)=>x.classList.toggle("on",j<=i)))));
+  app.querySelectorAll(".rate .opts").forEach(o=>o.querySelectorAll("button").forEach((b,i,all)=>{b.setAttribute("aria-pressed","false");b.addEventListener("click",()=>all.forEach((x,j)=>{x.classList.toggle("on",j<=i);x.setAttribute("aria-pressed",String(j===i))}))}));
   const ph=$("#photo",app);if(ph)ph.addEventListener("change",()=>{const f=ph.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{let im=$("#drop img");if(!im){im=new Image();$("#drop").prepend(im)}im.src=r.result};r.readAsDataURL(f)});
   const pf=$("#postForm",app);if(pf)pf.addEventListener("submit",e=>{e.preventDefault();pf.outerHTML=`<div class="form success"><div class="big-ok">✓</div><h2 class="h2">המודעה באוויר</h2><p>שמרו את הקישור הפרטי. רק בו תראו את ההצעות.</p><p class="keep"><a href="#/board/p1">chut-mekasher.co.il/m/8f3k-29qa</a></p><p style="color:var(--muted)">תופרות מהאזור קיבלו התראה. המודעה תימחק אוטומטית בעוד 30 יום.</p><a class="btn btn-ink" href="#/board/p1">לראות איך נראות הצעות</a></div>`});
   const rf=$("#revForm",app);if(rf)rf.addEventListener("submit",e=>{e.preventDefault();rf.outerHTML=`<div class="form success"><div class="big-ok">✓</div><h2 class="h2">תודה! הביקורת עלתה.</h2><p>הקוד <span class="code-chip">#T4821</span> נוצל ולא יעבוד שוב.</p><label class="club" style="text-align:right;margin:16px 0"><input type="checkbox"><span><b>תודה שעזרתם לאחרים: 10% לבד לפרויקט הבא</b>הצטרפו למועדון של תפר החיים.<span class="ad">פרסומת</span><small>לא חובה. אפשר להסיר בכל רגע.</small></span></label><a class="btn btn-ink" href="#/t/miriam-studio">לפרופיל של מרים</a></div>`});
@@ -910,6 +977,16 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",lay
 
 $("#notesToggle").addEventListener("click",e=>{const on=document.body.classList.toggle("hide-notes");e.currentTarget.setAttribute("aria-pressed",!on);e.currentTarget.textContent=on?"הערות אפיון ✗":"הערות אפיון ✓"});
 addEventListener("hashchange",route);
+(function(){
+  const btn=$("#a11yBtn"),pan=$("#a11yPanel"),KEY="chut-a11y";let st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+  const apply=()=>pan.querySelectorAll("[data-a]").forEach(b=>{const on=!!st[b.dataset.a];document.documentElement.classList.toggle(b.dataset.a,on);b.setAttribute("aria-pressed",String(on))});
+  apply();
+  btn.addEventListener("click",()=>{const open=pan.hidden;pan.hidden=!open;btn.setAttribute("aria-expanded",String(open));if(open)pan.querySelector("button").focus()});
+  pan.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;st[b.dataset.a]=!st[b.dataset.a];try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}apply();if(b.dataset.a==="a-still"||b.dataset.a==="a-big")layoutThread()});
+  pan.addEventListener("keydown",e=>{if(e.key==="Escape"){pan.hidden=true;btn.setAttribute("aria-expanded","false");btn.focus()}});
+  document.addEventListener("click",e=>{if(!pan.hidden&&!pan.contains(e.target)&&!btn.contains(e.target)){pan.hidden=true;btn.setAttribute("aria-expanded","false")}});
+})();
 
 fetch("fabrics-sample.json").then(r=>r.json()).then(j=>{FAB=j}).catch(()=>{}).finally(route);
 </script>
