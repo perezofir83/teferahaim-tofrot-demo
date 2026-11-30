@@ -801,15 +801,16 @@ V.review=code=>`<div class="wrap" style="max-width:760px">
   ${note("הערת אפיון","הטופס נפתח <b>רק עם קוד פנייה</b>. קוד אחד = ביקורת אחת. הקוד פג אחרי 90 יום. השאלה על הבד היא המדד שלנו.")}
  </div>`;
 
-V.join=()=>`<div class="wrap">
+V.join=(q=new URLSearchParams())=>{const g=k=>esc(q.get(k)||""),cats=(q.get("cats")||"").split(",").filter(Boolean),place=q.get("place")||"",city=q.get("city")||"beer-sheva",inv=q.get("src")==="invite";return `<div class="wrap">
   <div class="pro-hero" style="grid-template-columns:1.1fr .9fr">
    <div><p class="kicker">לתופרות ולתופרים</p><h1 class="pro-name">לקוחות חדשים.<br>בלי לשלם על פרסום.</h1>
     <p class="sub">ההצטרפות חינם. אין עמלה על עבודות. הלקוחות פונים אליכם ישירות בוואטסאפ, ואתם קובעים את המחיר.</p>
+    ${inv?`<div class="club" style="cursor:default;margin-bottom:18px;border-color:var(--teal);background:var(--teal-soft)"><span aria-hidden="true" style="font-size:26px">✂</span><span><b>הכנו לך פרופיל לפי מה שמצאנו</b>בדקו שהכול נכון, תקנו מה שצריך, הוסיפו תמונות של עבודות ושלחו.<small>שום דבר לא מתפרסם בלי האישור שלך.</small></span></div>`:""}
     <form class="form" id="joinForm">
-     <div class="two"><label class="field"><span>שם או שם העסק</span><input class="input" id="jName" value="הסטודיו שלי"></label>
-      <label class="field"><span>עיר</span><select class="input" id="jCity">${CITIES.map(c=>`<option value="${c.s}"${c.s==="beer-sheva"?" selected":""}>${c.n}</option>`).join("")}</select></label></div>
-     <div class="field"><span>איפה עובדים?</span><div class="chips" id="jPlace">${Object.entries(PLACE).map(([k,v],i)=>`<button type="button" class="chip" data-v="${k}" aria-pressed="${i===0}">${v.split(" · ")[0]}</button>`).join("")}</div><small>עובדים מהבית? נציג רק את האזור, בלי כתובת.</small></div>
-     <div class="field"><span>תחומים</span><div class="chips" id="jCats">${CATS.map((c,i)=>`<button type="button" class="chip" data-v="${c.s}" aria-pressed="${i<2}">${c.n}</button>`).join("")}</div></div>
+     <div class="two"><label class="field"><span>שם או שם העסק</span><input class="input" id="jName" value="${g("n")||"הסטודיו שלי"}"></label>
+      <label class="field"><span>עיר</span><select class="input" id="jCity">${CITIES.map(c=>`<option value="${c.s}"${c.s===city?" selected":""}>${c.n}</option>`).join("")}</select></label></div>
+     <div class="field"><span>איפה עובדים?</span><div class="chips" id="jPlace">${Object.entries(PLACE).map(([k,v],i)=>`<button type="button" class="chip" data-v="${k}" aria-pressed="${place?k===place:i===0}">${v.split(" · ")[0]}</button>`).join("")}</div><small>עובדים מהבית? נציג רק את האזור, בלי כתובת.</small></div>
+     <div class="field"><span>תחומים</span><div class="chips" id="jCats">${CATS.map((c,i)=>`<button type="button" class="chip" data-v="${c.s}" aria-pressed="${cats.length?cats.includes(c.s):i<2}">${c.n}</button>`).join("")}</div></div>
      <label class="field"><span>וואטסאפ לפניות</span><input class="input" placeholder="05X-XXXXXXX" style="direction:ltr;text-align:right"></label>
      <label class="field"><span>3–6 תמונות של עבודות</span><input class="input" type="file" accept="image/*" multiple></label>
      <label class="field"><span>מייל לקבלת פניות והצעות עבודה <span class="req">*</span></span><input class="input" type="email" required placeholder="studio@example.com" style="direction:ltr;text-align:right"><small>לכאן נשלח מודעות מהלוח שמתאימות לך. גם קישור הכניסה לעריכת הפרופיל.</small></label>
@@ -823,7 +824,7 @@ V.join=()=>`<div class="wrap">
    <div style="position:sticky;top:90px"><h2 class="kicker" style="font-size:26px;font-weight:700">כך הפרופיל שלכם ייראה:</h2><div id="jPreview"></div>
     ${note("הערת אפיון","אחרי השליחה: טיוטת פרופיל נוצרת אוטומטית, ואנחנו לוחצים <b>\"אשר\"</b>. העריכה אחר כך עם קישור במייל, בלי סיסמה.",true)}
     ${note("הערת אפיון: תיבת המועדון","<b>מסומנת מראש, ואפשר להוריד</b> (החלטת Ofir). לא חובה להצטרפות. המייל הראשון מאשר את ההצטרפות וכולל קישור הסרה. אצל לקוחות התיבה לא מסומנת.")}</div>
-  </div></div>`;
+  </div></div>`};
 
 V.about=()=>`<div class="wrap" style="max-width:900px">
   <p class="kicker" style="margin-top:30px">אודות ושקיפות</p><h1 class="pro-name">מי אנחנו, ומה אנחנו לא שומרים.</h1>
@@ -903,7 +904,7 @@ function route(){
   else if(parts[0]==="inspiration")html=V.inspiration();
   else if(parts[0]==="prices")html=V.prices();
   else if(parts[0]==="review")html=V.review(parts[1]||"T4821");
-  else if(parts[0]==="join")html=V.join();
+  else if(parts[0]==="join")html=V.join(q);
   else if(parts[0]==="about")html=V.about();
   else if(parts[0]==="terms")html=V.terms();
   else if(parts[0]==="accessibility")html=V.accessibility();
